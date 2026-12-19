@@ -84,8 +84,11 @@ header .wrap{position:relative;z-index:1}
 @media(max-width:699px){.art-b{display:none}}
 @media(min-width:700px){.art-bp{display:none}}
 /* phones: one art piece (leaf branch, two sparkles, cinnamon, star anise) set just left of the badge */
-.art-ph{display:none;bottom:0;right:92px;width:clamp(56px,calc(100vw - 276px),92px)}
-@media(max-width:699px){.art-t,.art-s,.art-bp{display:none}.art-ph{display:block}}
+.art-ph,.art-pbr{--aw:clamp(56px,calc(100vw - 276px),92px)}
+.art-ph{display:none;bottom:0;right:92px;width:var(--aw)}
+/* phones: leaf branch hangs from the top edge, a little right of the rest of the art */
+.art-pbr{display:none;top:-10px;right:calc(78px + var(--aw)*.2564);width:calc(var(--aw)*.7436)}
+@media(max-width:699px){.art-t,.art-s,.art-bp{display:none}.art-ph,.art-pbr{display:block}}
 .hd{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"brand badge";column-gap:10px;align-items:center}
 .brand{grid-area:brand;display:flex;flex-direction:column;align-items:flex-start;gap:10px}
 .badge{grid-area:badge;align-self:start;width:104px;margin:-4px -2px 0 0;background:var(--hd1);border-radius:50%;box-shadow:0 0 0 6px var(--hd1)}
@@ -319,6 +322,7 @@ body.lock .wafab{visibility:hidden}
   <img class="art art-b" src="images/art-bottom.webp" alt="" aria-hidden="true">
   <img class="art art-bp" src="images/art-bottom-phone.webp" alt="" aria-hidden="true">
   <img class="art art-ph" src="images/art-phone.webp" alt="" aria-hidden="true">
+  <img class="art art-pbr" src="images/art-phone-branch.webp" alt="" aria-hidden="true">
   <div class="wrap hd">
     <div class="brand">
       <div class="logo" id="logo" aria-hidden="true"></div>
