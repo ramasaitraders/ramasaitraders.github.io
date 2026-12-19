@@ -62,7 +62,7 @@ var THEME = "almond";
   document.documentElement.setAttribute("data-theme", THEME);
 })();
 </script>
-<meta name="claude:search" content="A shop page for dry fruits, nuts, seeds and biryani masala. Customers switch between category tabs, pick a type and pack size for each product, add it with plus and minus buttons, and send the cart as a neatly aligned WhatsApp order. It has a flat almond brown header with gold leaf and spice artwork from the shop's Gemini design, a gold laurel badge for 42 years, white picture cards on a cream background, an optional customer reviews section and a brown cart bar.">
+<meta name="claude:search" content="A shop page for dry fruits, nuts, seeds and biryani masala. Customers switch between category tabs, pick a type and pack size for each product, add it with plus and minus buttons, and send the cart as a neatly aligned WhatsApp order. It has a flat almond brown header with gold leaf and spice artwork from the shop's Gemini design, a round gold badge with dry fruits reading Serving health, Estd. 2004, white picture cards on a cream background, an optional customer reviews section and a brown cart bar.">
 <style>
 :root{color-scheme:light;--hd1:#fc8019;--hd2:#f26a10;--hd3:#e25a06;--glow1:255,226,140;--glow2:255,190,120;--tsh:120,40,0;--chipbg:rgba(120,40,0,.16);--chipline:rgba(255,255,255,.55);--deep:#8a3603;--exptx:#a84204;--bgtop:#ffeedd;--bgend:#fffaf5;--topbg:rgba(255,247,240,.95);--cardline:#f3e6da;--gorgb:201,79,6;--shrgb:140,70,10;--cart1:#e8650a;--cart2:#c24a04;--veil:rgba(40,20,5,.45);--dash:#e6c9b0;--field:#fffdfb;--suntx:#3a2600;--bg:#fff7f0;--card:#ffffff;--ink:#282c3f;--mute:#686b78;--line:#f1e2d5;--brand:#fc8019;--brand2:#c94f06;--brandsoft:#fff0e3;--go:#c94f06;--go2:#ffffff;--tile:#fff6ea;--sun:#ffc93c;--gold:#f2c66d;--golddk:#b8862e;--sunsoft:#fff3d6;--red:#b3261e;--shadow:0 2px 10px rgba(var(--shrgb),.08),0 1px 2px rgba(var(--shrgb),.06)}
 *{box-sizing:border-box;min-width:0}
@@ -83,12 +83,16 @@ header .wrap{position:relative;z-index:1}
 .art-bp{bottom:0;right:0;width:59px}
 @media(max-width:699px){.art-b{display:none}}
 @media(min-width:700px){.art-bp{display:none}}
+/* phones: one art piece (leaf branch, two sparkles, cinnamon, star anise) set just left of the badge */
+.art-ph{display:none;bottom:0;right:116px;width:clamp(56px,calc(100vw - 300px),92px)}
+@media(max-width:699px){.art-t,.art-s,.art-bp{display:none}.art-ph{display:block}}
 .hd{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"brand badge";column-gap:10px;align-items:center}
 .brand{grid-area:brand;display:flex;flex-direction:column;align-items:flex-start;gap:10px}
 .badge{grid-area:badge;align-self:start;width:104px;margin:-4px -2px 0 0;background:var(--hd1);border-radius:50%;box-shadow:0 0 0 6px var(--hd1)}
 .laurel{display:block;width:100%;height:auto}
 .badge.pic{background:none;box-shadow:none;width:96px;margin:-6px 0 0;align-self:start}
 .badge.pic img{display:block;width:100%;height:auto}
+@media(max-width:699px){.badge.pic{width:104px;margin:-7px -4px -7px 0}}
 .laurel .ly{font:700 30px/1 Georgia,"Times New Roman",serif;fill:var(--gold)}
 .laurel .lw{font:700 9px/1 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:2px;fill:var(--gold)}
 .laurel .lr{font:800 6.6px/1 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:.8px;fill:var(--deep)}
@@ -314,6 +318,7 @@ body.lock .wafab{visibility:hidden}
   <img class="art art-s" src="images/art-side.webp" alt="" aria-hidden="true">
   <img class="art art-b" src="images/art-bottom.webp" alt="" aria-hidden="true">
   <img class="art art-bp" src="images/art-bottom-phone.webp" alt="" aria-hidden="true">
+  <img class="art art-ph" src="images/art-phone.webp" alt="" aria-hidden="true">
   <div class="wrap hd">
     <div class="brand">
       <div class="logo" id="logo" aria-hidden="true"></div>
@@ -427,9 +432,9 @@ const SHOP = {
   phone: "919440582082",
   phoneShown: "+91 94405-82082",
   years: "22",
-  experience: "Rama Sai Traders, established 2004",
+  experience: "Serving health, Estd. 2004",
   badgeRibbon: "ESTD. 2004",
-  badgeImage: "images/logo-22-years.webp",  // round shop logo (RAMA SAI TRADERS, 22 YEARS, ESTD. 2004); "" uses the drawn badge with years and badgeRibbon above
+  badgeImage: "images/badge-serving-health.webp",  // round shop badge (SERVING HEALTH, ESTD. 2004); "" uses the drawn badge with years and badgeRibbon above
   logo: "images/logo.webp",  // shop logo picture ("" uses the built-in placeholder mark)
   logoHasName: true           // true when the logo picture already shows the shop name
 };
@@ -992,7 +997,7 @@ const ICO = {
 };
 $("shopName").textContent = SHOP.name;
 const LAUREL = '<svg class="laurel" viewBox="0 0 120 112" role="img" aria-label="EXP"><g fill="none" stroke="var(--gold)" stroke-width="1.6" stroke-linecap="round"><path d="M47.3 89L37.4 84.2L29.1 76.9L23 67.7L19.6 57.1L19.2 46.1L21.7 35.3L27 25.6L34.8 17.7"/><path d="M72.7 89L82.6 84.2L90.9 76.9L97 67.7L100.4 57.1L100.8 46.1L98.3 35.3L93 25.6L85.2 17.7"/></g><g fill="var(--gold)"><path d="M37.4 84.2Q32.3 80.7 26.8 85Q32.9 88.4 37.4 84.2ZM37.4 84.2Q38.5 79 33.3 76Q32.5 82 37.4 84.2ZM29.1 76.9Q25.3 72.4 19 74.9Q23.8 79.7 29.1 76.9ZM29.1 76.9Q31.5 72.4 27.4 68.2Q25.1 73.6 29.1 76.9ZM23 67.7Q20.6 62.5 14.2 63.3Q17.5 68.9 23 67.7ZM23 67.7Q26.4 64.1 23.7 59.2Q20.2 63.6 23 67.7ZM19.6 57.1Q18.7 51.8 12.6 50.8Q14.2 56.8 19.6 57.1ZM19.6 57.1Q23.7 54.7 22.4 49.4Q18.1 52.6 19.6 57.1ZM19.2 46.1Q19.8 40.9 14.3 38.5Q14.3 44.4 19.2 46.1ZM19.2 46.1Q23.6 44.8 23.8 39.7Q18.9 41.5 19.2 46.1ZM21.7 35.3Q23.6 30.7 19.2 27Q17.6 32.5 21.7 35.3ZM21.7 35.3Q26.1 35.3 27.6 30.6Q22.6 31.1 21.7 35.3ZM27 25.6Q29.9 21.8 26.8 17.4Q24 22 27 25.6ZM27 25.6Q31 26.7 33.6 22.7Q29 22 27 25.6ZM34.8 17.7Q38.3 14.9 36.7 10.1Q32.9 13.6 34.8 17.7ZM34.8 17.7Q38.2 19.7 41.6 16.7Q37.5 14.8 34.8 17.7Z"/><path d="M82.6 84.2Q87.1 88.4 93.2 85Q87.7 80.7 82.6 84.2ZM82.6 84.2Q87.5 82 86.7 76Q81.5 79 82.6 84.2ZM90.9 76.9Q96.2 79.7 101 74.9Q94.7 72.4 90.9 76.9ZM90.9 76.9Q94.9 73.6 92.6 68.2Q88.5 72.4 90.9 76.9ZM97 67.7Q102.5 68.9 105.8 63.3Q99.4 62.5 97 67.7ZM97 67.7Q99.8 63.6 96.3 59.2Q93.6 64.1 97 67.7ZM100.4 57.1Q105.8 56.8 107.4 50.8Q101.3 51.8 100.4 57.1ZM100.4 57.1Q101.9 52.6 97.6 49.4Q96.3 54.7 100.4 57.1ZM100.8 46.1Q105.7 44.4 105.7 38.5Q100.2 40.9 100.8 46.1ZM100.8 46.1Q101.1 41.5 96.2 39.7Q96.4 44.8 100.8 46.1ZM98.3 35.3Q102.4 32.5 100.8 27Q96.4 30.7 98.3 35.3ZM98.3 35.3Q97.4 31.1 92.4 30.6Q93.9 35.3 98.3 35.3ZM93 25.6Q96 22 93.2 17.4Q90.1 21.8 93 25.6ZM93 25.6Q91 22 86.4 22.7Q89 26.7 93 25.6ZM85.2 17.7Q87.1 13.6 83.3 10.1Q81.7 14.9 85.2 17.7ZM85.2 17.7Q82.5 14.8 78.4 16.7Q81.8 19.7 85.2 17.7Z"/><path d="M60 1.4L61.2 4.4L64.4 4.6L61.9 6.6L62.7 9.7L60 8L57.3 9.7L58.1 6.6L55.6 4.6L58.8 4.4ZM48 6.1L48.9 8.3L51.2 8.4L49.4 10L50 12.3L48 11L46 12.3L46.6 10L44.8 8.4L47.1 8.3ZM72 6.1L72.9 8.3L75.2 8.4L73.4 10L74 12.3L72 11L70 12.3L70.6 10L68.8 8.4L71.1 8.3Z"/></g><text x="60" y="60" text-anchor="middle" class="ly">YRS</text><text x="60" y="73" text-anchor="middle" class="lw">YEARS</text><path d="M14 82H106L100 90L106 98H14L20 90Z" fill="var(--gold)"/><path d="M14 98L22 104V98Z M106 98L98 104V98Z" fill="var(--golddk)"/><text x="60" y="93.4" text-anchor="middle" class="lr">RIBBON</text></svg>';
-if (SHOP.years && SHOP.badgeImage) { $("badge").hidden = false; $("badge").classList.add("pic"); $("badge").innerHTML = '<img src="' + esc(SHOP.badgeImage) + '" alt="' + esc(SHOP.experience || SHOP.years + " years") + '" width="300" height="281">'; }
+if (SHOP.years && SHOP.badgeImage) { $("badge").hidden = false; $("badge").classList.add("pic"); $("badge").innerHTML = '<img src="' + esc(SHOP.badgeImage) + '" alt="' + esc(SHOP.experience || SHOP.years + " years") + '" width="300" height="300">'; }
 else if (SHOP.years) { $("badge").hidden = false; $("badge").innerHTML = LAUREL.replace("EXP", esc(SHOP.experience || SHOP.years + " years")).replace("YRS", esc(SHOP.years)).replace("RIBBON", esc(SHOP.badgeRibbon || "")); }
 const MARK = '<svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="24" fill="#6e4523"/><circle cx="50" cy="50" r="34" fill="#fff" opacity=".1"/><path d="M60 26c-4 9-3 12 1 15" stroke="#ffe08a" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M61 41c7-9 18-10 22-6-4 8-14 12-22 6Z" fill="#9be3a3"/><path d="M46 22C66 36 70 62 56 80c-5 7-13 7-18 0C24 62 28 36 46 22Z" fill="#d9a35a" stroke="#7a3a08" stroke-opacity=".25" stroke-width="1.5"/><path d="M46 30c-3 16-3 34 1 46M39 42c-2 11-1 22 2 30M53 42c2 11 2 21-1 29" stroke="#7a4a1e" stroke-width="2.2" fill="none" opacity=".45" stroke-linecap="round"/></svg>';
 $("logo").innerHTML = SHOP.logo ? '<img src="' + esc(SHOP.logo) + '" alt="">' : MARK;
