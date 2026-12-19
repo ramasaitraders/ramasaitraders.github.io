@@ -1,5 +1,5 @@
 # Rama-Sai-Traders
-Rama Sai Traders web app (static HTML + images), hosted on GitHub Pages
+Rama Sai Traders web app (static HTML + images), hosted on GitHub Pages at https://ramasaitraders.github.io/ (moved from srujan721.github.io/Rama-Sai-Traders on 19 Dec 2026)
 
 WhatsApp order IDs (RST-DDMMYY-NNN): see [tools/ORDER-ID-SETUP.md](tools/ORDER-ID-SETUP.md).
 
