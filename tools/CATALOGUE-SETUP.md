@@ -50,14 +50,17 @@ never empty.
 | Column | What to enter |
 | --- | --- |
 | Code | What the customer types or taps, e.g. LAUNCH10 (letters, numbers, - or _) |
-| Offer text | Shown in the moving offer line and in the cart |
+| Offer text | Shown in the moving offer line and in the cart. The website adds the minimum order and the maximum discount by itself, unless the text already gives the amount. |
 | Type | Dropdown: **Percent off**, **Flat ₹ off**, **Free delivery** |
 | Value | Percent, or rupees. Blank for Free delivery. |
 | Max discount ₹ | Upper limit for Percent off. Blank: no limit. |
 | Minimum items total ₹ | Offer works only from this items total. Blank: any order. |
-| Start date / End date | Optional. The offer is on only between these dates (India time). |
+| Start date / End date | Optional. The offer is on only between these dates (India time). Type the date itself, not a formula such as `=TODAY()`. |
 | Active | Dropdown: **Yes** turns the offer on, **No** turns it off. |
 | Show in cart | **No**: not listed in the cart; works only when the customer types the code. |
+
+If the sheet cannot be read, the website uses the copy of LAUNCH10 in section 1c of
+`index.html`, so keep its minimum, maximum and end date the same as here.
 
 To end the launch offer: set **Active** of LAUNCH10 to **No**. To start a new
 offer: add a row, or set **Active** of one of the prepared rows (INTRO10,
@@ -76,6 +79,10 @@ The count is the number of orders that included the product, read from the
 **Items** column of the **Orders** tab. Out-of-stock products never show the
 badge. The count is refreshed about every 5 minutes. Test orders also count;
 delete their rows in the Orders tab to remove them.
+
+You can add columns of your own to the right of **Notes** in the Orders tab, for
+example Payment received and Order status. Use dropdowns, not tick boxes: a tick box
+fills its cell, and new orders would then be written below the last tick box.
 
 ## "Pairs with" column (optional): what the cart suggests
 
