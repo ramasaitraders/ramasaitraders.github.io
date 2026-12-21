@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#fc8019">
+<meta name="format-detection" content="telephone=no, date=no, address=no, email=no">
+<meta name="apple-mobile-web-app-title" content="Rama Sai Traders">
+<link rel="manifest" href="site.webmanifest">
 <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
 <link rel="icon" href="icon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -177,35 +180,34 @@ var THEME = "almond";
 </script>
 <meta name="claude:search" content="A shop page for dry fruits, nuts, seeds and biryani masala. Customers switch between category tabs, pick a type and pack size for each product, add it with plus and minus buttons, and send the cart as a neatly aligned WhatsApp order. It has a flat almond brown header with gold leaf and spice artwork from the shop's Gemini design, a round gold badge with dry fruits reading Serving health, Estd. 2004, white picture cards on a cream background, an optional customer reviews section and a brown cart bar.">
 <style>
-:root{color-scheme:light;--hd1:#fc8019;--hd2:#f26a10;--hd3:#e25a06;--glow1:255,226,140;--glow2:255,190,120;--tsh:120,40,0;--chipbg:rgba(120,40,0,.16);--chipline:rgba(255,255,255,.55);--deep:#8a3603;--exptx:#a84204;--bgtop:#ffeedd;--bgend:#fffaf5;--topbg:rgba(255,247,240,.95);--cardline:#f3e6da;--gorgb:201,79,6;--shrgb:140,70,10;--cart1:#e8650a;--cart2:#c24a04;--veil:rgba(40,20,5,.45);--dash:#e6c9b0;--field:#fffdfb;--suntx:#3a2600;--bg:#fff7f0;--card:#ffffff;--ink:#282c3f;--mute:#686b78;--line:#f1e2d5;--brand:#fc8019;--brand2:#c94f06;--brandsoft:#fff0e3;--go:#c94f06;--go2:#ffffff;--tile:#fff6ea;--sun:#ffc93c;--gold:#f2c66d;--golddk:#b8862e;--sunsoft:#fff3d6;--red:#b3261e;--shadow:0 2px 10px rgba(var(--shrgb),.08),0 1px 2px rgba(var(--shrgb),.06)}
+:root{color-scheme:light;color-scheme:only light;--hd1:#fc8019;--hd2:#f26a10;--hd3:#e25a06;--glow1:255,226,140;--glow2:255,190,120;--tsh:120,40,0;--chipbg:rgba(120,40,0,.16);--chipline:rgba(255,255,255,.55);--deep:#8a3603;--exptx:#a84204;--bgtop:#ffeedd;--bgend:#fffaf5;--topbg:rgba(255,247,240,.95);--cardline:#f3e6da;--gorgb:201,79,6;--shrgb:140,70,10;--cart1:#e8650a;--cart2:#c24a04;--veil:rgba(40,20,5,.45);--dash:#e6c9b0;--field:#fffdfb;--suntx:#3a2600;--bg:#fff7f0;--card:#ffffff;--ink:#282c3f;--mute:#686b78;--line:#f1e2d5;--brand:#fc8019;--brand2:#c94f06;--brandsoft:#fff0e3;--go:#c94f06;--go2:#ffffff;--tile:#fff6ea;--sun:#ffc93c;--gold:#f2c66d;--golddk:#b8862e;--sunsoft:#fff3d6;--red:#b3261e;--shadow:0 2px 10px rgba(var(--shrgb),.08),0 1px 2px rgba(var(--shrgb),.06)}
 *{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans","Noto Sans Telugu",sans-serif;overflow-x:clip;padding-bottom:calc(90px + env(safe-area-inset-bottom))}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans","Noto Sans Telugu",sans-serif;overflow-x:hidden;overflow-x:clip;padding-bottom:calc(90px + env(safe-area-inset-bottom))}
 body.lock{overflow:hidden}
 button,input,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
+a,button,label,summary{touch-action:manipulation}
 :focus-visible{outline:3px solid var(--sun);outline-offset:2px}
-.wrap{max-width:1240px;margin:0 auto;padding-inline:max(14px,env(safe-area-inset-left)) max(14px,env(safe-area-inset-right))}
+.wrap{max-width:1240px;margin:0 auto;padding-left:14px;padding-right:14px;padding-left:max(14px,env(safe-area-inset-left));padding-right:max(14px,env(safe-area-inset-right))}
 header{position:relative;overflow:hidden;background:var(--hd1);color:#fff;padding:16px 0 16px;border-radius:0 0 22px 22px}
 header .wrap{position:relative;z-index:1}
 .art{position:absolute;pointer-events:none;z-index:0;height:auto;user-select:none}
 .art-t{top:0;right:104px;width:88px}
-.art-s{top:104px;right:0;width:50px}
+.art-s{display:none}
 .art-b{bottom:0;right:0;width:130px}
-/* phones: same art without the star anise, cinnamon at the right end */
-.art-bp{bottom:0;right:0;width:59px}
 @media(max-width:699px){.art-b{display:none}}
-@media(min-width:700px){.art-bp{display:none}}
 /* phones: one art piece (leaf branch, two sparkles, cinnamon, star anise) set just left of the badge */
 .art-ph,.art-pbr{--aw:clamp(56px,calc(100vw - 276px),92px)}
 .art-ph{display:none;bottom:0;right:92px;width:var(--aw)}
 /* phones: leaf branch hangs from the top edge, a little right of the rest of the art */
 .art-pbr{display:none;top:-10px;right:calc(78px + var(--aw)*.2564);width:calc(var(--aw)*.7436)}
-@media(max-width:699px){.art-t,.art-s,.art-bp{display:none}.art-ph,.art-pbr{display:block}}
+@media(max-width:699px){.art-t{display:none}.art-ph,.art-pbr{display:block}}
 .hd{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"brand badge";column-gap:10px;align-items:center}
 .brand{grid-area:brand;display:flex;flex-direction:column;align-items:flex-start;gap:10px}
 .badge{grid-area:badge;align-self:start;width:104px;margin:-4px -2px 0 0;background:var(--hd1);border-radius:50%;box-shadow:0 0 0 6px var(--hd1)}
 .laurel{display:block;width:100%;height:auto}
+.badge[hidden]{display:none}
 .badge.pic{background:none;box-shadow:none;width:96px;margin:-6px 0 0;align-self:start}
 .badge.pic img{display:block;width:100%;height:auto}
 @media(max-width:699px){.badge.pic{width:80px;margin:5px -4px 5px 0}}
@@ -231,14 +233,15 @@ h1{font-size:23px;line-height:1.15;margin:0;letter-spacing:-.01em;text-shadow:0 
 .chip.ph{border-style:dashed;color:#fff;font-weight:500;background:transparent}
 /* scrolling offer strip just under the header */
 .ticker{margin-top:10px}
-.tick{overflow:hidden;border-radius:999px;background:var(--gold);color:var(--suntx);font-size:13.5px;font-weight:700;padding:8px 0}
+.tick{display:block;width:100%;border:0;margin:0;text-align:start;overflow:hidden;border-radius:999px;background:var(--gold);color:var(--suntx);font-size:13.5px;font-weight:700;padding:8px 0}
 .trail{display:flex;width:max-content;animation:tick 80s linear infinite}
-.tick:hover .trail{animation-play-state:paused}
+.tick[aria-pressed=true] .trail{animation-play-state:paused}
+@media(hover:hover){.tick:hover .trail{animation-play-state:paused}}
 .trail span{display:inline-flex;align-items:center;gap:7px;padding-right:56px;white-space:nowrap}
 .trail svg{flex:none}
 @keyframes tick{to{transform:translateX(-50%)}}
 @media(prefers-reduced-motion:reduce){.trail{animation:none;width:auto;justify-content:center;flex-wrap:wrap;padding:0 14px;text-align:center}.trail span{white-space:normal;padding-right:0}.trail span+span{display:none}}
-.top{position:sticky;top:0;z-index:20;background:var(--topbg);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:10px 0 0}
+.top{position:-webkit-sticky;position:sticky;top:0;z-index:20;background:var(--topbg);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:10px 0 0}
 .search{width:100%;height:44px;padding:0 14px;font-size:16px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);box-shadow:var(--shadow)}
 .search:focus{border-color:var(--go);outline:0}
 .tabs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:10px 0;scroll-snap-type:x proximity}
@@ -247,12 +250,13 @@ h1{font-size:23px;line-height:1.15;margin:0;letter-spacing:-.01em;text-shadow:0 
 .tab svg{width:32px;height:32px;border-radius:50%;background:var(--tile)}
 .tab.on{background:var(--go);color:#fff;border-color:var(--go);box-shadow:0 4px 12px rgba(var(--gorgb),.3)}
 .tab.on svg{background:#fff}
-.tab .n{font-weight:400;opacity:.7;font-size:13px}
+.tab .n{font-weight:400;opacity:.75;font-size:13px}.tab.on .n{opacity:.92}
 h2{font-size:19px;margin:20px 0 10px;display:flex;align-items:center;gap:8px}
 h2::before{content:"";width:6px;height:20px;border-radius:3px;background:var(--brand)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
 .card{position:relative;background:var(--card);border:1px solid var(--cardline);border-radius:16px;padding:8px;display:flex;flex-direction:column;box-shadow:var(--shadow);transition:transform .15s,box-shadow .15s}
 .pic{aspect-ratio:1;border-radius:12px;background:var(--tile);display:grid;place-items:center;overflow:hidden;border:0;padding:0;width:100%}
+@supports not (aspect-ratio:1){.pic::before{content:"";grid-area:1/1;width:0;padding-top:100%}.pic>*{grid-area:1/1}}
 .pic svg{width:82%;height:82%}
 .pic img{width:100%;height:100%;object-fit:cover}
 .pic.ph0{background:#fff}
@@ -260,17 +264,18 @@ h2::before{content:"";width:6px;height:20px;border-radius:3px;background:var(--b
 .te{font-size:13px;color:var(--mute);margin:1px 2px 0}
 .opt{align-self:flex-start;margin:6px 0 0;padding:4px 8px;border-radius:8px;border:1px solid var(--line);background:var(--brandsoft);font-size:12.5px;color:var(--mute);min-height:30px;text-align:start}
 .opt b{color:var(--go);font-weight:800}
-.foot{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:auto;padding-top:10px}
-.price{font-weight:700;font-size:15px}
+.foot{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:auto;padding-top:10px;min-height:50px}
+.price{font-weight:700;font-size:15px;line-height:1.2}
+.price small{display:block;font-weight:400;font-size:12px;color:var(--mute)}
 .price.req{font-weight:500;font-size:12.5px;color:var(--mute);line-height:1.2}
-.add{height:38px;min-width:76px;padding:0 12px;border-radius:10px;border:1.5px solid var(--go);background:var(--go2);color:var(--go);font-weight:800;letter-spacing:.02em;box-shadow:0 2px 6px rgba(var(--gorgb),.15)}
+.add{height:40px;min-width:76px;padding:0 12px;border-radius:10px;border:1.5px solid var(--go);background:var(--go2);color:var(--go);font-weight:800;letter-spacing:.02em;box-shadow:0 2px 6px rgba(var(--gorgb),.15)}
 .add:hover{background:var(--brandsoft)}
 .oos{flex:none;padding:6px 9px;border-radius:10px;background:var(--brandsoft);color:var(--mute);font-weight:700;font-size:12.5px;text-align:center;line-height:1.2}
 .card.out .pic{opacity:.55}
 .topb{position:absolute;z-index:1;top:14px;left:14px;padding:3px 8px;border-radius:999px;background:var(--sun);color:var(--suntx);font-weight:800;font-size:11.5px;box-shadow:0 1px 4px rgba(0,0,0,.18);pointer-events:none}
-.step{display:inline-flex;align-items:center;height:38px;border-radius:10px;background:var(--go);color:#fff;font-weight:800;flex:none}
-.step button{width:34px;height:38px;border:0;background:transparent;color:#fff;font-size:20px;line-height:1}
-.step span{min-width:22px;text-align:center}
+.step{display:inline-flex;align-items:center;height:40px;border-radius:10px;background:var(--go);color:#fff;font-weight:800;flex:none}
+.step button{width:36px;height:40px;padding:0;border:0;background:transparent;color:#fff;font-size:20px;line-height:1}
+.step span{min-width:20px;text-align:center}
 .empty{color:var(--mute);padding:24px 0;text-align:center}
 .bar{position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px 0 calc(10px + env(safe-area-inset-bottom));pointer-events:none}
 .bar .wrap{pointer-events:auto}
@@ -280,9 +285,9 @@ h2::before{content:"";width:6px;height:20px;border-radius:3px;background:var(--b
 .cartbtn .go{font-weight:800;white-space:nowrap}
 .bar[hidden]{display:none}
 body.lock .bar{visibility:hidden}
-.veil{position:fixed;inset:0;z-index:40;background:var(--veil);display:flex;align-items:flex-end;justify-content:center}
+.veil{position:fixed;top:0;right:0;bottom:0;left:0;z-index:40;background:var(--veil);display:flex;align-items:flex-end;justify-content:center;touch-action:none}
 .veil[hidden]{display:none}
-.sheet{width:100%;max-width:560px;max-height:88vh;max-height:88dvh;overflow:auto;background:var(--card);border-radius:20px 20px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom));overscroll-behavior:contain}
+.sheet{width:100%;max-width:560px;max-height:88vh;max-height:88dvh;overflow:auto;background:var(--card);border-radius:20px 20px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom));overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y}
 .shead{display:flex;align-items:center;gap:12px;margin-bottom:6px}
 .grab{width:44px;height:5px;border-radius:3px;background:var(--line);margin:-6px auto 10px}
 .sheet.drag{transition:none!important;animation:none}
@@ -295,12 +300,15 @@ body.lock .bar{visibility:hidden}
 .orow .l{display:flex;flex-direction:column}
 .orow .l small{color:var(--mute);font-size:12.5px}
 .done{width:100%;height:50px;margin-top:16px;border:0;border-radius:12px;background:var(--go);color:#fff;font-weight:700;font-size:16px}
-.line{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
-.line .pic{width:48px;flex:none}
-.line .l{flex:1}
-.line .l small{display:block;color:var(--mute);font-size:12.5px}
-.line .l small b{color:var(--ink);font-weight:800}
-.line .amt{font-weight:700;font-size:14px;text-align:end;min-width:64px}
+.line{display:grid;grid-template-columns:52px minmax(0,1fr) auto;grid-template-areas:"pic name amt" "pic meta step";column-gap:10px;row-gap:4px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.line .pic{grid-area:pic;width:52px;align-self:start}
+.line .l{grid-area:name;font-weight:700;line-height:1.25}
+.line .m{grid-area:meta;align-self:start}
+.line .step{grid-area:step;justify-self:end}
+.line .m small{display:block;color:var(--mute);font-size:13px;line-height:1.4}
+.line .m small b{color:var(--ink);font-weight:800}
+.line .amt{grid-area:amt;align-self:start;font-weight:700;font-size:15px;text-align:end}
+.line .amt small{font-weight:400;font-size:12.5px;color:var(--mute)}
 .bill{margin:14px 0 0;padding:12px 14px;border-radius:14px;background:var(--bg);border:1px solid var(--line)}
 .bill h4{margin:0 0 6px;font-size:14px}
 .brow{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:3px 0;font-size:14px}
@@ -336,10 +344,18 @@ label{display:block;font-size:13.5px;font-weight:700;margin:14px 0 4px}
 .upi{margin-top:16px;padding:14px;border-radius:14px;border:1.5px solid var(--go);background:var(--brandsoft);text-align:center}
 .upi[hidden]{display:none}
 .upi h4{margin:0 0 4px;font-size:16px;color:var(--deep)}
-.upi .qr{position:relative;width:230px;max-width:76%;margin:14px auto 0;padding:10px;border-radius:18px;background:#fff;border:2px solid var(--go);box-shadow:0 0 0 4px var(--brandsoft),0 6px 16px rgba(var(--shrgb),.12)}
+.upi .qr{width:240px;width:clamp(200px,36vh,270px);max-width:100%;margin:12px auto 0;padding:2px;border-radius:18px;overflow:hidden;background:#fff;border:2px solid var(--go);box-shadow:0 0 0 4px var(--brandsoft),0 6px 16px rgba(var(--shrgb),.12)}
 .upi .qr svg{display:block;width:100%;height:auto}
 .paynow{display:flex;align-items:center;justify-content:center;min-height:48px;margin-top:12px;border-radius:12px;background:#fff;border:1.5px solid var(--go);color:var(--go);font-weight:800;font-size:15.5px;text-decoration:none}
 .upi .note{margin:8px 0 0}
+.payapps{display:grid;grid-template-columns:repeat(auto-fit,minmax(5.1em,1fr));gap:8px;margin-top:8px;font-size:13.5px}
+.payapps[hidden]{display:none}
+.payapps a{display:flex;align-items:center;justify-content:center;min-height:48px;padding:4px 2px;border-radius:12px;background:#fff;border:1.5px solid var(--go);color:var(--go);font-weight:800;line-height:1.15;text-align:center;text-decoration:none}
+@media(max-width:359px){.payapps{grid-template-columns:1fr 1fr}}
+.upirow{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;padding:8px 8px 8px 12px;border-radius:12px;background:var(--bg);border:1px solid var(--line);text-align:start}
+.upirow small{display:block;color:var(--mute);font-size:12.5px;line-height:1.35}
+.upirow b{display:block;font-size:14.5px;word-break:break-word}
+.upirow button{flex:none;min-height:44px;min-width:76px;padding:0 14px;border-radius:10px;border:1.5px solid var(--go);background:#fff;color:var(--go);font-weight:800}
 .seg input:disabled+span{opacity:.5}
 .seg label:has(input:disabled){cursor:not-allowed;background:var(--bg)}
 .row2{display:flex;gap:8px;margin-top:10px}
@@ -357,9 +373,10 @@ label{display:block;font-size:13.5px;font-weight:700;margin:14px 0 4px}
 .seg input{accent-color:var(--go);width:18px;height:18px;margin:0;flex:none}
 .seg label:has(input:checked){border-color:var(--go);background:var(--brandsoft);color:var(--deep)}
 .seg label:has(input:focus-visible){outline:2px solid var(--go);outline-offset:2px}
-.locrow{display:flex;gap:8px;margin-top:4px}
-.locrow .in{flex:1;min-width:0}
-.locrow button{flex:none;min-height:44px;padding:0 12px;border-radius:10px;border:1.5px solid var(--go);background:#fff;color:var(--go);font-weight:800;font-size:13.5px}
+.locbtn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:48px;margin:2px 0 8px;border-radius:12px;border:1.5px solid var(--go);background:var(--brandsoft);color:var(--go);font-weight:800}
+.locbtn svg{width:20px;height:20px;flex:none}
+.locbtn:disabled{opacity:.65}
+.note a{color:var(--go);font-weight:700}
 .about[hidden]{display:none}
 .acard{background:var(--card);border:1px solid var(--cardline);border-radius:16px;padding:6px 18px 16px;box-shadow:var(--shadow);font-size:15px;line-height:1.6}
 .acard p{margin:12px 0 0}
@@ -370,7 +387,7 @@ footer{color:var(--mute);font-size:12.5px;padding:26px 0 10px}
 .acard .acall{display:inline-flex;align-items:center;gap:8px;margin-top:12px;min-height:44px;padding:0 16px;border-radius:10px;border:1.5px solid var(--go);color:var(--go);font-weight:800;text-decoration:none}
 .acard .acall svg{width:20px;height:20px}
 /* round WhatsApp button, bottom right on every screen; it moves up above the cart bar and hides while a sheet is open */
-.wafab{position:fixed;right:16px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:31;width:56px;height:56px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.wafab{position:fixed;right:16px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:31;width:56px;height:56px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 6px 18px rgba(0,0,0,.25);transition:transform .18s ease-out}
 .wafab svg{width:32px;height:32px}
 .bar:not([hidden]) ~ .wafab{bottom:calc(88px + env(safe-area-inset-bottom))}
 body.lock .wafab{visibility:hidden}
@@ -385,9 +402,10 @@ body.lock .wafab{visibility:hidden}
 .tcard figcaption b{display:block;font-size:14.5px}
 .tcard figcaption small{display:block;color:var(--mute);font-size:12.5px}
 .tstars{color:var(--golddk);letter-spacing:2px;font-size:14px}
+@media(max-width:345px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.card{padding:6px}.nm{font-size:14px}.opt{padding:4px 6px;font-size:11.5px}.foot{gap:4px}.add{min-width:62px;padding:0 8px}.step button{width:29px}.step span{min-width:16px}.price{font-size:14px}}
 @media(hover:hover){.card:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(var(--shrgb),.14)}}
 /* tablets and small laptops */
-@media(min-width:700px){.grid{grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px}h1{font-size:26px}.logo{width:62px;height:62px}.logo.wide{width:auto;height:auto}.logo.wide img{height:58px}.badge{width:116px}.badge.pic{width:114px}.art-t{width:112px;right:128px}.art-s{width:62px;top:116px}.art-b{width:160px}}
+@media(min-width:700px){.grid{grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px}h1{font-size:26px}.logo{width:62px;height:62px}.logo.wide{width:auto;height:auto}.logo.wide img{height:58px}.badge{width:116px}.badge.pic{width:114px}/* the art stays left of the round badge */.art-t{width:112px;right:150px}.art-b{width:150px;right:132px}}
 /* computer screens: bigger cards and pictures, header kept compact */
 @media(min-width:1000px){
   body{font-size:16px}
@@ -416,27 +434,29 @@ body.lock .wafab{visibility:hidden}
   .badge.pic{width:106px;margin:12px -6px 12px 0;align-self:center}
   /* gold art sits in the open space between the shop name and the badge, as in the Gemini design */
   .art-t{width:140px;top:-16px;right:calc(max(0px,50% - 620px) + 310px)}
-  .art-s{display:none}
   .art-b{width:190px;right:calc(max(0px,50% - 620px) + 146px)}
   .tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));overflow:visible}
   .tcard{flex:none}
 }
-@media(min-width:1200px){.art-s{display:block;width:56px;top:auto;bottom:-10px;right:calc(max(0px,50% - 620px) + 422px)}}
-@media(min-width:1200px){.top .wrap{display:flex;align-items:center;gap:16px}.search{flex:0 0 270px}.tabs{flex:1}}
-@media(min-width:1500px){.art-t{right:calc(50% - 680px + 310px)}.art-s{right:calc(50% - 680px + 422px)}.art-b{right:calc(50% - 680px + 146px)}}
+/* this sprig grows from the bottom edge of the header */
+@media(min-width:1200px){.art-s{display:block;width:104px;bottom:0;right:calc(max(0px,50% - 620px) + 398px)}}
+@media(min-width:1200px){.top .wrap{display:flex;align-items:center;gap:14px}.search{flex:0 0 280px}.tabs{flex:1}}
+@media(min-width:1200px) and (max-width:1299px){.top .wrap{gap:10px}.search{flex-basis:262px}.tabs{gap:6px}.tab{gap:6px;padding-right:11px;font-size:15px}}
+@media(min-width:1500px){.art-t{right:calc(50% - 680px + 310px)}.art-s{right:calc(50% - 680px + 398px)}.art-b{right:calc(50% - 680px + 146px)}}
 @media(min-width:1500px){.wrap{max-width:1360px}.grid{grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}}
 @media(prefers-reduced-motion:no-preference){.sheet{animation:up .18s ease-out}@keyframes up{from{transform:translateY(30px);opacity:.6}}}
 /* checkout: four full-screen steps (Cart, Delivery, Payment, Done) in the style of food-delivery apps */
-.co{position:fixed;inset:0;z-index:42;display:flex;flex-direction:column;background:var(--bg);height:100vh;height:100dvh}
+/* top and bottom, not a height: on iPhones 100vh runs under the browser bar and would hide the Proceed button */
+.co{position:fixed;top:0;right:0;bottom:0;left:0;z-index:42;display:flex;flex-direction:column;background:var(--bg)}
 .co[hidden]{display:none}
-.cowrap{width:100%;max-width:600px;margin:0 auto;padding-inline:max(14px,env(safe-area-inset-left)) max(14px,env(safe-area-inset-right))}
+.cowrap{width:100%;max-width:600px;margin:0 auto;padding-left:14px;padding-right:14px;padding-left:max(14px,env(safe-area-inset-left));padding-right:max(14px,env(safe-area-inset-right))}
 .cotop{flex:none;background:var(--card);border-bottom:1px solid var(--line);box-shadow:0 2px 8px rgba(var(--shrgb),.06);padding-top:env(safe-area-inset-top)}
 .cohead{display:flex;align-items:center;gap:8px;min-height:56px}
 .coback{flex:none;width:44px;height:44px;margin-left:-8px;border:0;border-radius:50%;background:transparent;color:var(--ink);display:grid;place-items:center}
 .coback svg{width:24px;height:24px}
 .coback:hover{background:var(--bg)}
 .cotitle h3{margin:0;font-size:17px;line-height:1.2}
-.cotitle small{display:block;color:var(--mute);font-size:12.5px}
+.cotitle small{display:block;white-space:nowrap;color:var(--mute);font-size:12.5px}
 .costeps{display:flex;gap:6px;list-style:none;margin:0 auto;padding-top:0;padding-bottom:10px;counter-reset:st}
 .costeps li{flex:1;counter-increment:st;font-size:12px;font-weight:700;color:var(--mute);padding-top:7px;border-top:3px solid var(--line);text-align:center}
 .costeps li::before{content:counter(st) ". "}
@@ -476,14 +496,14 @@ fieldset.cocard .payopts{clear:both}
 .asub{margin:2px 0 0;color:var(--mute);font-size:13px}
 .arow{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x proximity;padding:10px 2px 6px;margin:0 -2px;scrollbar-width:none;overscroll-behavior-x:contain}
 .arow::-webkit-scrollbar{display:none}
-.aon{flex:0 0 132px;scroll-snap-align:start;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--cardline);border-radius:14px;padding:7px;box-shadow:var(--shadow);position:relative}
+.aon{flex:0 0 142px;scroll-snap-align:start;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--cardline);border-radius:14px;padding:7px;box-shadow:var(--shadow);position:relative}
 .aon .pic{border-radius:10px}
 .aon .an{font-weight:700;font-size:13.5px;line-height:1.25;margin:6px 1px 0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.5em}
 .aon .ap{font-size:12px;color:var(--mute);margin:1px 1px 0}
 .aon .af{display:flex;align-items:center;justify-content:space-between;gap:4px;margin-top:auto;padding-top:8px}
 .aon .af b{font-size:14px}
-.aon .add{height:32px;min-width:58px;padding:0 8px;font-size:13px}
-.aon .step{height:32px}.aon .step button{width:26px;height:32px;font-size:17px}.aon .step span{min-width:16px}
+.aon .add{height:36px;min-width:60px;padding:0 8px;font-size:13px}
+.aon .step{height:36px}.aon .step button{width:30px;height:36px;font-size:18px}.aon .step span{min-width:16px}
 .aon .topb{top:11px;left:11px;font-size:10px;padding:2px 6px}
 .co .bill{background:var(--card);border-color:var(--cardline);box-shadow:var(--shadow);margin-top:14px}
 .co .row2{margin-top:14px}
@@ -493,7 +513,7 @@ fieldset.cocard .payopts{clear:both}
 .popt span{display:flex;flex-direction:column;gap:2px}
 .popt b{font-size:15px}
 .popt small{color:var(--mute);font-size:12.5px;line-height:1.35}
-.popt:has(input:checked){border-color:var(--go);background:var(--brandsoft)}
+.popt.on{border-color:var(--go);background:var(--brandsoft)}
 .popt[hidden]{display:none}
 .co .oid{margin-top:14px;font-size:15px}
 .co .upi{background:var(--card);box-shadow:var(--shadow)}
@@ -518,19 +538,25 @@ fieldset.cocard .payopts{clear:both}
 .ctal:empty{display:none}
 .ctal:empty+.ctar{margin:0 auto}
 .cobar .send{justify-content:center;margin-top:0}
+@media(max-width:374px){.cta{padding:6px 12px;font-size:15px}.ctal small{font-size:11px;white-space:nowrap}.cobar .send{gap:6px}}
 body.co-on{overflow:hidden}
-body.co-on .bar,body.co-on .wafab{visibility:hidden}
-@media(min-width:1000px){.cobody{padding-bottom:24px}.cotop{box-shadow:none}}
+body.co-on>*:not(.co){visibility:hidden}
+#coTitle:focus{outline:0}
+@media(min-width:1000px){.cobody{padding-bottom:24px}.cotop{box-shadow:none}.upi .qr{width:300px}}
+/* iPhones before iOS 14.5 and Chrome before 84 ignore gap in flex rows: the script then sets .nogap and margins do the same job */
+.nogap .tabs>*+*,.nogap .promo>*+*,.nogap .row2>*+*,.nogap .sachips>*+*,.nogap .costeps>*+*{margin-left:8px}
+.nogap .shead>*+*:not(.x),.nogap .ocard>*+*,.nogap .arow>*+*,.nogap .popt>*+*,.nogap .upirow>*+*,.nogap .saacts>*+*,.nogap .cohead>*+*{margin-left:10px}
+.nogap .tab svg,.nogap h2::before,.nogap .trail svg,.nogap .send svg,.nogap .areview svg,.nogap .acall svg,.nogap .locbtn svg{margin-right:8px}
+.nogap .tab .n{margin-left:6px}.nogap .salabels>*{margin:0 8px 8px 0}.nogap .payopts>*+*,.nogap .otx>*+*{margin-top:6px}
 </style>
 </head>
 <body>
 <header>
-  <img class="art art-t" src="images/art-top.webp" alt="" aria-hidden="true">
-  <img class="art art-s" src="images/art-side.webp" alt="" aria-hidden="true">
-  <img class="art art-b" src="images/art-bottom-clear.webp" alt="" aria-hidden="true">
-  <img class="art art-bp" src="images/art-bottom-phone.webp" alt="" aria-hidden="true">
-  <img class="art art-ph" src="images/art-phone-rest.webp" alt="" aria-hidden="true">
-  <img class="art art-pbr" src="images/art-phone-leaf.webp" alt="" aria-hidden="true">
+  <img class="art art-t" src="images/art-top.webp" alt="" aria-hidden="true" loading="lazy">
+  <img class="art art-s" src="images/art-sprig-bottom.webp" alt="" aria-hidden="true" loading="lazy">
+  <img class="art art-b" src="images/art-bottom-clear.webp" alt="" aria-hidden="true" loading="lazy">
+  <img class="art art-ph" src="images/art-phone-rest.webp" alt="" aria-hidden="true" loading="lazy">
+  <img class="art art-pbr" src="images/art-phone-leaf.webp" alt="" aria-hidden="true" loading="lazy">
   <div class="wrap hd">
     <div class="brand">
       <div class="logo" id="logo" aria-hidden="true"></div>
@@ -540,14 +566,14 @@ body.co-on .bar,body.co-on .wafab{visibility:hidden}
   </div>
 </header>
 
-<div class="wrap ticker"><div class="tick" id="tick" role="marquee" aria-label="Offers"><div class="trail" id="trail"></div></div></div>
+<section class="wrap ticker" aria-label="Offers"><button class="tick" id="tick" type="button" aria-pressed="false" title="Tap to pause or play"><span class="trail" id="trail"></span></button></section>
 
-<div class="top">
+<nav class="top" aria-label="Search and categories">
   <div class="wrap">
-    <input class="search" type="search" id="q" placeholder="Search almonds, యాలకులు, masala…" aria-label="Search products" autocomplete="off">
-    <div class="tabs" id="tabs" role="tablist" aria-label="Categories"></div>
+    <input class="search" type="search" id="q" placeholder="Search badam, kaju, బాదం…" aria-label="Search products" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="search">
+    <div class="tabs" id="tabs" role="group" aria-label="Categories"></div>
   </div>
-</div>
+</nav>
 
 <main class="wrap" id="main"></main>
 <noscript><div class="wrap about"><div class="acard">
@@ -569,23 +595,25 @@ body.co-on .bar,body.co-on .wafab{visibility:hidden}
 
 <div class="wrap"><footer>Packaging may vary depending on stock availability and the time of ordering. Product quality remains the same. Prices and stock are confirmed by the shop on WhatsApp before delivery. Pictures are for illustration purposes only.</footer></div>
 
+<aside aria-label="Cart and WhatsApp">
 <div class="bar" id="bar" hidden>
   <div class="wrap">
     <button class="cartbtn" id="openCart" type="button">
-      <span><strong id="barCount"></strong><small id="barTotal"></small></span>
+      <span role="status"><strong id="barCount"></strong><small id="barTotal"></small></span>
       <span class="go">View cart</span>
     </button>
   </div>
 </div>
 
 <a class="wafab" id="waFab" href="#" aria-label="Chat with us on WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#fff" d="M16 3.2A12.7 12.7 0 0 0 5.1 22.4L3.4 28.6l6.4-1.7A12.7 12.7 0 1 0 16 3.2Zm0 23.2a10.5 10.5 0 0 1-5.4-1.5l-.4-.2-3.8 1 1-3.7-.2-.4A10.5 10.5 0 1 1 16 26.4Zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a8.6 8.6 0 0 1-2.5-1.6 9.6 9.6 0 0 1-1.8-2.2c-.2-.3 0-.5.1-.6l.5-.6.3-.5a.6.6 0 0 0 0-.5c0-.2-.7-1.7-1-2.3-.2-.6-.5-.5-.7-.5h-.6a1.1 1.1 0 0 0-.8.4 3.4 3.4 0 0 0-1.1 2.5 5.9 5.9 0 0 0 1.2 3.1 13.4 13.4 0 0 0 5.2 4.6c1.9.8 2.7.9 3.6.7a3.1 3.1 0 0 0 2-1.4 2.5 2.5 0 0 0 .2-1.4c-.1-.1-.3-.2-.6-.3Z"/></svg></a>
+</aside>
 
 <div class="veil" id="optVeil" hidden><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="optTitle" id="optSheet"></div></div>
 <div class="co" id="co" hidden role="dialog" aria-modal="true" aria-labelledby="coTitle">
   <div class="cotop">
     <div class="cowrap cohead">
       <button class="coback" id="coBack" type="button" data-coback aria-label="Back"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M15.4 4.6 8 12l7.4 7.4-1.4 1.4L5.2 12l8.8-8.8z"/></svg></button>
-      <div class="cotitle"><h3 id="coTitle">Your cart</h3><small id="coSub"></small></div>
+      <div class="cotitle"><h3 id="coTitle" tabindex="-1">Your cart</h3><small id="coSub"></small></div>
     </div>
     <ol class="cowrap costeps" id="coSteps" aria-label="Checkout steps"><li data-s="1">Cart</li><li data-s="2">Delivery</li><li data-s="3">Payment</li></ol>
   </div>
@@ -627,8 +655,10 @@ body.co-on .bar,body.co-on .wafab{visibility:hidden}
           <p class="note" id="areaNote"></p>
           <div id="delBox">
             <label for="cmap">Google Maps location <span class="req" aria-hidden="true">*</span></label>
-            <div class="locrow"><input class="in" id="cmap" type="url" inputmode="url" autocomplete="off" spellcheck="false" placeholder="Paste a Google Maps link" required aria-required="true" aria-describedby="eaddr"><button type="button" id="cloc">Use my location</button></div>
+            <button type="button" class="locbtn" id="cloc"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.3 7 13 7 13s7-7.7 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg><span>Use my location</span></button>
+            <input class="in" id="cmap" type="url" inputmode="url" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="or paste a Google Maps link" required aria-required="true" aria-describedby="eaddr locfar">
             <p class="note" id="locmsg" aria-live="polite"></p>
+            <p class="nudge" id="locfar" role="status" hidden></p>
             <p class="err" id="eaddr" hidden></p>
             <label for="caddr">House or flat number, street and area <span class="req" aria-hidden="true">*</span></label>
             <textarea class="in" id="caddr" rows="2" autocomplete="street-address" required aria-required="true" aria-describedby="ehome"></textarea>
@@ -656,12 +686,12 @@ body.co-on .bar,body.co-on .wafab{visibility:hidden}
           </div>
           <label for="saName" id="saNameL" hidden>Name for this address</label>
           <input class="in" id="saName" maxlength="24" autocomplete="off" placeholder="For example Mom's house, Shop" hidden>
-          <p class="note">Kept only in this browser on this phone, so you need not type it again next time.</p>
+          <p class="note">Kept only in this browser on this device, so you need not type it again next time.</p>
         </div>
         <fieldset class="cocard mode" id="payBox">
           <legend class="ch">Payment</legend>
           <div class="payopts">
-            <label class="popt"><input type="radio" name="pay" value="upi" checked><span><b>Pay by UPI</b><small>PhonePe, Google Pay, Paytm or any UPI app. You pay on the next screen.</small></span></label>
+            <label class="popt on"><input type="radio" name="pay" value="upi" checked><span><b>Pay by UPI</b><small>PhonePe, Google Pay, Paytm or any UPI app. You pay on the next screen.</small></span></label>
             <label class="popt" id="codOpt"><input type="radio" name="pay" value="cod"><span><b id="codLabel">Cash on delivery</b></span></label>
           </div>
           <p class="note" id="payNote"></p>
@@ -669,21 +699,23 @@ body.co-on .bar,body.co-on .wafab{visibility:hidden}
       </section>
       <!-- step 3: order ID, UPI QR and the WhatsApp message -->
       <section class="cs" data-step="3" hidden>
-        <p class="oid" id="oid" hidden></p>
-        <div class="upi" id="upiPay" hidden aria-live="polite">
+        <p class="nudge ok" id="sentNote" hidden>You have already sent this order. Pay only if you have not paid yet.</p>
+        <div class="upi" id="upiPay" hidden>
           <h4>Pay <span id="payAmt"></span> by UPI</h4>
           <p class="note" id="payFor"></p>
           <div class="qr" id="qr" role="img" aria-label="UPI payment QR code"></div>
-          <p class="note">Scan this QR code with any UPI app, or on this phone tap the button below.</p>
-          <a class="paynow" id="payNow" href="#">Pay now in a UPI app</a>
-          <p class="note" id="payId"></p>
+          <p class="note" id="qrTip"></p>
+          <div class="payapps" id="payApps" role="group" aria-label="Pay with a UPI app on this phone" hidden></div>
+          <p class="nudge" id="payTip" role="status" hidden></p>
+          <div class="upirow"><span><small>UPI ID</small><b id="payId"></b><small id="payName"></small></span><button type="button" id="copyUpi" aria-label="Copy the UPI ID">Copy</button></div>
           <p class="note"><b>Please pay first, then send your order on WhatsApp</b> with the button below.</p>
         </div>
         <div class="cocard later" id="payLater" hidden>
           <h4 class="ch">Pay by UPI after the shop confirms</h4>
           <p class="note" id="payLaterTx"></p>
         </div>
-        <div class="row2"><button type="button" id="copy">Copy order text</button></div>
+        <p class="oid" id="oid" hidden></p>
+        <div class="row2"><button type="button" id="saveQr" hidden>Save QR picture</button><button type="button" id="copy">Copy order text</button></div>
       </section>
       <!-- step 4: done -->
       <section class="cs" data-step="4" hidden>
@@ -740,6 +772,8 @@ const SHOP = {
 const DELIVERY = { freeFrom: 899, payText: "Rider fare, paid by the customer to the delivery partner on receipt",
   short: "rider fare on receipt",
   area: "Home delivery is available only for locations in Vijayawada at the moment.",
+  // the customer is warned (not stopped) when the map location is more than farKm km from this point in the city
+  city: "Vijayawada", centre: [16.51, 80.63], farKm: 25,
   note: "Delivery charges are paid separately to the delivery partner on receipt. We do not inflate prices to cover delivery." };
 
 /* ================================================================
@@ -755,15 +789,18 @@ const ORDER_ID_URL = "https://script.google.com/macros/s/AKfycbwG8sXQDdzYsZ2AMDc
 
 /* ================================================================
    1g. UPI PAYMENT
-   Customers can choose "Pay now by UPI" or "Cash on delivery" in the
-   cart. For UPI the site shows a QR code and a Pay now button for the
-   amount to pay, with the order ID as the payment note. name must be
-   the name the UPI ID is registered under. The money
-   goes straight to this UPI ID; check the UPI app (for example
+   The Payment screen shows a QR code for the amount to pay, with the
+   order ID as the payment note, the UPI ID with a Copy button and, on
+   a phone, buttons that open the UPI app. An iPhone has no "choose an
+   app" list for UPI links, so each button there uses that app's own
+   link. name must be the name the UPI ID is registered under. The
+   money goes straight to this UPI ID; check the UPI app (for example
    PhonePe) for the payment before sending the order. id: "" hides
    the UPI option.
+   linkMax: above this amount the screen adds that some UPI apps do not
+   take a payment link or a saved QR picture, and to pay the UPI ID.
    ================================================================ */
-const UPI = { id: "9440582082-3@ibl", name: "Murali Krishna Murthy Chalavadi" };   // name as registered on the UPI ID
+const UPI = { id: "9440582082-3@ibl", name: "Murali Krishna Murthy Chalavadi", linkMax: 2000 };   // name as registered on the UPI ID
 /* Cash on delivery: false hides it, so customers pay online by UPI.
    true shows "Cash on delivery" as a second choice on the Delivery screen. */
 const COD = false;
@@ -843,11 +880,12 @@ const ABOUT_REVIEW_BUTTON = true;
 
 /* ================================================================
    2. CATEGORIES (tabs across the top), in display order.
+   find: what customers type to see the whole category.
    ================================================================ */
 const CATS = [
-  { id: "dry",    name: "Dry fruits",       icon: "almond" },
-  { id: "nuts",   name: "Nuts and seeds",   icon: "peanut" },
-  { id: "spice",  name: "Whole spices",     icon: "star" },
+  { id: "dry",    name: "Dry fruits",       icon: "almond", find: "dry fruits, fruits" },
+  { id: "nuts",   name: "Nuts and seeds",   icon: "peanut", find: "nuts and seeds, nuts seeds" },
+  { id: "spice",  name: "Whole spices",     icon: "star",   find: "whole spices, spices" },
   { id: "masala", name: "Masala and more",  icon: "heap:#8a4a24" }
 ];
 
@@ -1176,7 +1214,31 @@ const PRODUCTS = [
     ] }
 ];
 
+/* ================================================================
+   3b. SEARCH WORDS: other names customers type for a product, in
+   English letters (Hindi, Telugu, other spellings). Product name:
+   words. The Telugu name and the grades are searched as well.
+   ================================================================ */
+const SEARCH_WORDS = {
+  "Almonds": "badam pappu nuts", "Cashews": "kaju jeedi pappu jidi pappu cashew nuts", "Pistachios": "pista pappu nuts", "Walnuts": "akhrot akrot", "Raisins": "kishmish kismis dry grapes endu draksha",
+  "Dates": "khajur kharjuram karjuram", "Dry dates (Chuhara)": "kharik endu kharjuram karjuram", "Anjeer (dry figs)": "anjir fig athi pandu", "Dry apricots": "khubani jardalu apricot", "Prunes": "dried plum aloo bukhara",
+  "Dried cranberries": "cranberry", "Dry coconut": "kopra copra endu kobbari nariyal", "Makhana (fox nuts)": "phool makhana lotus seeds foxnut", "Mixed dry fruits": "mix dryfruit",
+  "Peanuts": "groundnut palli verusanaga moongphali mungfali", "Chironji (Sara pappu)": "charoli sarapappu", "Melon seeds (Magaz)": "magaj kharbuja karbuja", "Pumpkin seeds": "gummadi ginjalu kaddu", "Sunflower seeds": "surajmukhi poddu tirugudu ginjalu",
+  "Watermelon seeds": "puchakaya puccha ginjalu tarbooj", "Flax seeds": "alsi avisa avise ginjalu linseed", "Chia seeds": "chia ginjalu", "Sabja (basil seeds)": "sabza tukmaria", "Sesame seeds": "til nuvvulu gingelly", "Areca nut (Vakkalu)": "supari betel nut vakka", "Halim seeds (garden cress)": "aliv haleem asaliya",
+  "Green cardamom": "elaichi ilaichi elachi yalakulu elakulu", "Black cardamom": "badi elaichi pedda yalakulu", "Cinnamon": "dalchini dalchina chekka", "Cloves": "lavangam lavangalu laung", "Bay leaf (Biryani leaf)": "tej patta biryani aku masala aku", "Star anise": "anasa puvvu chakra phool biryani puvvu",
+  "Mace (Japatri)": "javitri japathri", "Nutmeg": "jajikaya jaiphal", "Black stone flower": "kalpasi dagad phool rathi puvvu", "Marathi moggu": "marati moggu kapok buds", "Shahi jeera": "sajeera shajeera caraway", "Cumin (Jeera)": "jeelakarra zeera", "Fennel (Sompu)": "saunf",
+  "Mustard seeds (Aavalu)": "avalu rai sarson", "Fenugreek seeds (Menthulu)": "methi mentulu", "Ajwain (Vaamu)": "vamu omam carom", "Black pepper": "miriyalu kali mirch peppercorn", "Coriander seeds": "dhaniyalu dhania", "Poppy seeds (Khus khus)": "gasagasalu khaskhas", "Dry red chillies": "endu mirchi mirapakayalu lal mirch",
+  "Kasuri methi": "kasoori methi fenugreek leaves", "Saffron (Kesar)": "kumkuma puvvu zafran", "Biryani masala powder": "biriyani podi", "Garam masala powder": "podi", "Turmeric powder": "pasupu haldi", "Red chilli powder (Karam)": "kaaram mirchi podi lal mirch", "Coriander powder": "dhaniyala podi dhania", "Cumin powder": "jeera powder jeelakarra podi",
+  "Ginger garlic paste": "allam vellulli adrak lahsun", "Fried onions (Birista)": "brown onions ullipayalu", "Patika bellam chips (rock sugar)": "mishri misri kalkandu rock candy", "Kewra water": "kevda mogali", "Rose water": "gulab jal paneeru", "Food colour (biryani orange)": "food color biriyani kesari", "Biryani whole spice kit": "biriyani dinusulu"
+};
+
 /* ---------------- nothing below needs editing ---------------- */
+const UA = navigator.userAgent || "";
+const IOS = /iP(hone|ad|od)/.test(UA) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+const INAPP = /FBAN|FBAV|FB_IAB|Instagram|Line\/|Snapchat|LinkedInApp|musical_ly|BytedanceWebview/i.test(UA);
+const PHONE = IOS || /Android|Mobile/i.test(UA) || !!(window.matchMedia && matchMedia("(pointer:coarse)").matches && navigator.maxTouchPoints);   // a phone or tablet: UPI apps can be opened on it
+/* phones without gap in flex rows (iPhone before iOS 14.5): the style sheet then uses margins */
+{ const d = document.createElement("div"); d.style.cssText = "display:flex;flex-direction:column;row-gap:1px;position:absolute"; d.appendChild(document.createElement("div")); d.appendChild(document.createElement("div")); document.body.appendChild(d); if (d.scrollHeight !== 1) document.documentElement.classList.add("nogap"); d.parentNode.removeChild(d); }
 /* Drawn product pictures (no photos needed). Each draws on a 100 x 100 square. */
 const rep = (s, at) => at.map(([x, y, r, k]) => '<g transform="translate(' + x + ' ' + y + ') rotate(' + r + ') scale(' + k + ') translate(-50 -50)">' + s + '</g>').join("");
 const ICONS = {
@@ -1296,17 +1358,35 @@ let cart = {};
 try { cart = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) { cart = {}; }
 for (const k of Object.keys(cart)) if (!OPT[k] || OPT[k].o.out || !(cart[k] > 0)) delete cart[k];
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(cart)); } catch (e) {} };
+/* Values for this tab only (sessionStorage). Browsers built into some apps, and browsers with all
+   cookies blocked, have no storage: a copy in memory keeps the checkout working for the visit. */
+const tabMem = {};
+const tabStore = {
+  get: k => { let v = null; try { v = sessionStorage.getItem(k); } catch (e) {} return v === null && k in tabMem ? tabMem[k] : v; },
+  set: (k, v) => { tabMem[k] = v; try { sessionStorage.setItem(k, v); } catch (e) {} },
+  del: k => { delete tabMem[k]; try { sessionStorage.removeItem(k); } catch (e) {} }
+};
 
-const pic = p => p.photo ? '<img src="' + esc(p.photo) + '" alt="' + esc(p.name) + '" loading="lazy" data-i="' + p.i + '">' : iconSVG(p.icon);
+const pic = (p, now) => p.photo ? '<img src="' + esc(p.photo) + '" alt="' + esc(p.name) + '"' + (now ? "" : ' loading="lazy"') + ' data-i="' + p.i + '">' : iconSVG(p.icon);   // now: inside the checkout or the pack sheet, where Safari can leave lazy pictures blank
 document.addEventListener("error", e => { const im = e.target; if (im.tagName === "IMG" && im.dataset.i) { const p = PRODUCTS[im.dataset.i]; im.parentNode.classList.remove("ph0"); im.outerHTML = iconSVG(p.icon); } }, true);
 const qtyOf = p => p.opts.reduce((s, o) => s + (cart[o.key] || 0), 0);
 const priceText = p => {
   const ps = p.opts.filter(o => p.out || !o.out).map(o => o.price).filter(x => x > 0);
   if (!ps.length) return '<span class="price req">Price on<br>request</span>';
   const min = Math.min(...ps);
-  return '<span class="price">' + (p.opts.length > 1 ? '<small style="font-weight:400;font-size:12px">from </small>' : '') + inr(min) + '</span>';
+  return '<span class="price">' + (p.opts.length > 1 ? '<small>from </small>' : '') + inr(min) + '</span>';
 };
 const stepper = (q, act, label) => '<span class="step" role="group" aria-label="' + esc(label) + '"><button type="button" data-act="' + esc(act) + '-" aria-label="Remove one">−</button><span>' + q + '</span><button type="button" data-act="' + esc(act) + '+" aria-label="Add one">+</button></span>';
+
+/* Redraws part of the page and puts the focus back on the button that was used (keyboards and screen readers lose their place otherwise). */
+function redraw(box, draw) {
+  const key = b => b.dataset.act || b.dataset.offer || b.dataset.tab, a = document.activeElement, was = a && box.contains(a) ? key(a) : "";
+  draw();
+  if (!was) return;
+  const all = Array.from(box.querySelectorAll("[data-act],[data-offer],[data-tab]")), find = k => all.find(b => key(b) === k);
+  const b = find(was) || find(was.replace(/-$/, "+")) || (step ? $("coTitle") : null);
+  if (b) b.focus({ preventScroll: true });
+}
 
 /* header */
 const ICO = {
@@ -1317,9 +1397,11 @@ const ICO = {
 };
 $("shopName").textContent = SHOP.name;
 const LAUREL = '<svg class="laurel" viewBox="0 0 120 112" role="img" aria-label="EXP"><g fill="none" stroke="var(--gold)" stroke-width="1.6" stroke-linecap="round"><path d="M47.3 89L37.4 84.2L29.1 76.9L23 67.7L19.6 57.1L19.2 46.1L21.7 35.3L27 25.6L34.8 17.7"/><path d="M72.7 89L82.6 84.2L90.9 76.9L97 67.7L100.4 57.1L100.8 46.1L98.3 35.3L93 25.6L85.2 17.7"/></g><g fill="var(--gold)"><path d="M37.4 84.2Q32.3 80.7 26.8 85Q32.9 88.4 37.4 84.2ZM37.4 84.2Q38.5 79 33.3 76Q32.5 82 37.4 84.2ZM29.1 76.9Q25.3 72.4 19 74.9Q23.8 79.7 29.1 76.9ZM29.1 76.9Q31.5 72.4 27.4 68.2Q25.1 73.6 29.1 76.9ZM23 67.7Q20.6 62.5 14.2 63.3Q17.5 68.9 23 67.7ZM23 67.7Q26.4 64.1 23.7 59.2Q20.2 63.6 23 67.7ZM19.6 57.1Q18.7 51.8 12.6 50.8Q14.2 56.8 19.6 57.1ZM19.6 57.1Q23.7 54.7 22.4 49.4Q18.1 52.6 19.6 57.1ZM19.2 46.1Q19.8 40.9 14.3 38.5Q14.3 44.4 19.2 46.1ZM19.2 46.1Q23.6 44.8 23.8 39.7Q18.9 41.5 19.2 46.1ZM21.7 35.3Q23.6 30.7 19.2 27Q17.6 32.5 21.7 35.3ZM21.7 35.3Q26.1 35.3 27.6 30.6Q22.6 31.1 21.7 35.3ZM27 25.6Q29.9 21.8 26.8 17.4Q24 22 27 25.6ZM27 25.6Q31 26.7 33.6 22.7Q29 22 27 25.6ZM34.8 17.7Q38.3 14.9 36.7 10.1Q32.9 13.6 34.8 17.7ZM34.8 17.7Q38.2 19.7 41.6 16.7Q37.5 14.8 34.8 17.7Z"/><path d="M82.6 84.2Q87.1 88.4 93.2 85Q87.7 80.7 82.6 84.2ZM82.6 84.2Q87.5 82 86.7 76Q81.5 79 82.6 84.2ZM90.9 76.9Q96.2 79.7 101 74.9Q94.7 72.4 90.9 76.9ZM90.9 76.9Q94.9 73.6 92.6 68.2Q88.5 72.4 90.9 76.9ZM97 67.7Q102.5 68.9 105.8 63.3Q99.4 62.5 97 67.7ZM97 67.7Q99.8 63.6 96.3 59.2Q93.6 64.1 97 67.7ZM100.4 57.1Q105.8 56.8 107.4 50.8Q101.3 51.8 100.4 57.1ZM100.4 57.1Q101.9 52.6 97.6 49.4Q96.3 54.7 100.4 57.1ZM100.8 46.1Q105.7 44.4 105.7 38.5Q100.2 40.9 100.8 46.1ZM100.8 46.1Q101.1 41.5 96.2 39.7Q96.4 44.8 100.8 46.1ZM98.3 35.3Q102.4 32.5 100.8 27Q96.4 30.7 98.3 35.3ZM98.3 35.3Q97.4 31.1 92.4 30.6Q93.9 35.3 98.3 35.3ZM93 25.6Q96 22 93.2 17.4Q90.1 21.8 93 25.6ZM93 25.6Q91 22 86.4 22.7Q89 26.7 93 25.6ZM85.2 17.7Q87.1 13.6 83.3 10.1Q81.7 14.9 85.2 17.7ZM85.2 17.7Q82.5 14.8 78.4 16.7Q81.8 19.7 85.2 17.7Z"/><path d="M60 1.4L61.2 4.4L64.4 4.6L61.9 6.6L62.7 9.7L60 8L57.3 9.7L58.1 6.6L55.6 4.6L58.8 4.4ZM48 6.1L48.9 8.3L51.2 8.4L49.4 10L50 12.3L48 11L46 12.3L46.6 10L44.8 8.4L47.1 8.3ZM72 6.1L72.9 8.3L75.2 8.4L73.4 10L74 12.3L72 11L70 12.3L70.6 10L68.8 8.4L71.1 8.3Z"/></g><text x="60" y="60" text-anchor="middle" class="ly">YRS</text><text x="60" y="73" text-anchor="middle" class="lw">YEARS</text><path d="M14 82H106L100 90L106 98H14L20 90Z" fill="var(--gold)"/><path d="M14 98L22 104V98Z M106 98L98 104V98Z" fill="var(--golddk)"/><text x="60" y="93.4" text-anchor="middle" class="lr">RIBBON</text></svg>';
-if (SHOP.years && SHOP.badgeImage) { $("badge").hidden = false; $("badge").classList.add("pic"); $("badge").innerHTML = '<img src="' + esc(SHOP.badgeImage) + '" alt="' + esc(SHOP.experience || SHOP.years + " years") + '" width="300" height="300">'; }
+if (SHOP.years && SHOP.badgeImage) { $("badge").hidden = false; $("badge").classList.add("pic"); $("badge").innerHTML = '<img src="' + esc(SHOP.badgeImage) + '" alt="' + esc(SHOP.experience || SHOP.years + " years") + '" width="300" height="300">'; $("badge").querySelector("img").addEventListener("error", () => { $("badge").hidden = true; }); }   // very old phones cannot show the picture
 else if (SHOP.years) { $("badge").hidden = false; $("badge").innerHTML = LAUREL.replace("EXP", esc(SHOP.experience || SHOP.years + " years")).replace("YRS", esc(SHOP.years)).replace("RIBBON", esc(SHOP.badgeRibbon || "")); }
-const MARK = '<svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="24" fill="#6e4523"/><circle cx="50" cy="50" r="34" fill="#fff" opacity=".1"/><path d="M60 26c-4 9-3 12 1 15" stroke="#ffe08a" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M61 41c7-9 18-10 22-6-4 8-14 12-22 6Z" fill="#9be3a3"/><path d="M46 22C66 36 70 62 56 80c-5 7-13 7-18 0C24 62 28 36 46 22Z" fill="#d9a35a" stroke="#7a3a08" stroke-opacity=".25" stroke-width="1.5"/><path d="M46 30c-3 16-3 34 1 46M39 42c-2 11-1 22 2 30M53 42c2 11 2 21-1 29" stroke="#7a4a1e" stroke-width="2.2" fill="none" opacity=".45" stroke-linecap="round"/></svg>';
+/* the almond and leaf of images/logo.webp, redrawn as lines so they stay sharp at any size (box 75.3 wide, 100 high) */
+const ALMOND = '<path fill="#137c41" d="M27.1 24.9c-.1 0-.3 0-.4-.1c-.5-.3-2.6-4-3.3-4.8c-2.3-2.8-8.3-9-11.8-9.6c.9 1.5 2.7 2.8 4 4.2c2.5 2.8 7.6 9.7 8 13.3c-1.5 .5-3.3 .3-5 .1c-6.4-.6-12-3.9-15.1-9.7c-.8-1.7-1.5-3.5-2-5.3c-.5-1.7-2.1-11.7-1-12.7c.9-.9 25.2-.8 27.1 17.8c.2 2.1 .4 5-.5 6.8z"/><path fill="#d99945" d="M2.1 83.5c-9.2-23.9 13.7-47.4 32.4-58.7c7.4-4.4 15.8-7.9 24.2-9.6c3.4-.7 7.9-1.5 11.1 .3c3.2 1.8 4 6.4 4.6 9.7c4.5 24.7-9.5 59.3-32.5 71c-6.9 3.5-14.6 4.9-22.1 2.9c-7.8-2.1-14.8-8-17.7-15.6z"/><path fill="#c27f36" d="M69.8 15.5c3.2 1.8 4 6.4 4.6 9.7c4.5 24.7-9.5 59.3-32.5 71c-6.9 3.5-14.6 4.9-22.1 2.9c-7.8-2.1-14.8-8-17.7-15.6c.9 .7 1.9 1.4 2.9 2c13.4 6.7 30.5-11.6 37.6-21.2c.9-1.1 5.4-7.9 5.9-8.3c.3-.2 .4-.1 .7-.2c.1 .1 .2 .2 .3 .4c.2 .8-.8 2.4-1.1 3.2c-1.2 2.9-2.7 5.7-4.5 8.3c-1.5 2.1-7 8.6-7.6 10c3.2-.7 7.8-5.4 10.1-7.8c2.9-3.2 5.8-6.3 8.3-9.7c4.5-6.1 10.4-18.3 12.5-25.6c.6-2.1 1.1-4.2 1.7-6.4c.8-3.3 1.7-6.9 1.4-10.4c-.1-.7-.4-1.6-.5-2.3z"/><path fill="#d99945" d="M61.7 59.2c-.2 .1-.3 0-.6 .2c-.4 .3-3.7 5.8-4.2 6.7c-3.4 6-9.3 12.3-14.6 16.7c-3 2.5-6.2 4.6-9.7 6.4c-.4 .2-2.7 1.1-2.8 1.4c-1.1 2 2.6 .6 3.3 .4c5-1.7 11.5-5.5 15.3-9.2c5-4.8 11-13.7 13.1-20.4c.2-.5 .6-1.3 .5-1.8c-.1-.2-.2-.3-.3-.4z"/><path fill="#eeba75" d="M22.1 67.2c0-.1-.2-.2-.2-.4c-.1-.7 1.4-3.9 1.7-4.7c.6-1.4 1.1-2.8 1.9-4.2c3.7-7.1 11.7-15.4 18.7-19.2c.6-.3 2.6-1.5 3.2-1.5c.2 0 .3 .2 .5 .2c-.2 .8 0 .3-.5 1c-.9 1.1-4.1 3.6-5.3 4.9c-1.7 1.6-3.4 3.2-5 4.8c-4.4 4.5-8.8 10.6-12.2 15.9c-.4 .7-1.6 3-2.2 3.2c-.2 .1-.4 0-.6 0zM29.5 41.3c-.5-.1-.6-.3-.5-.8c0-.3 1.1-1.6 1.3-1.9c4.8-6.8 13.7-12.9 21.6-15.5c.8-.3 2.7-1.1 3.6-1c.2 .1 .4 .1 .5 .3c.2 .3 .1 .6-.1 .9c-.3 .4-9.3 5.5-10.5 6.3c-1.5 .9-3 1.9-4.4 3c-1.4 1-10.8 8.8-11.5 8.7zM8.7 79c-.5 .1-.5-.3-.7-.6c-.4-.7-.4-2.6-.5-3.4c-.1-3.5 .6-8 1.9-11.2c1.7-4.5 4.6-8.4 7.7-12c.4-.5 1.8-2.5 2.5-2.2c.4 .1 .5 .5 .4 .9c0 .4-2.2 3.4-2.5 4.1c-3.6 6.5-6.4 13.4-7.8 20.6c-.1 .7-.4 3.7-1 3.8z"/>';
+const MARK = '<svg viewBox="-20 -8 115 116" aria-hidden="true">' + ALMOND + '</svg>';
 $("logo").innerHTML = SHOP.logo ? '<img src="' + esc(SHOP.logo) + '" alt="">' : MARK;
 const wideLogo = !!(SHOP.logo && SHOP.logoHasName);
 const setWide = on => { $("logo").classList.toggle("wide", on); $("shopName").classList.toggle("sr", on); };
@@ -1327,7 +1409,7 @@ setWide(wideLogo);
 const logoImg = $("logo").querySelector("img"); if (logoImg) logoImg.addEventListener("error", () => { setWide(false); $("logo").innerHTML = MARK; });
 
 /* offers: free-delivery rule and any running promo */
-const today = (() => { const d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); })();
+const today = new Date(Date.now() + 330 * 60000).toISOString().slice(0, 10);   // the date in India, whatever the phone's time zone
 const isLive = x => x && x.code && (!x.from || today >= x.from) && (!x.until || today <= x.until);
 let livePromos = PROMOS.filter(isLive);
 const findPromo = code => livePromos.find(x => x.code.toUpperCase() === String(code).trim().toUpperCase());
@@ -1340,6 +1422,7 @@ const tickText = TRUCK + esc("Free home delivery in Vijayawada on orders of " + 
 $("trail").innerHTML = '<span>' + tickText + '</span>' + ('<span aria-hidden="true">' + tickText + '</span>').repeat(7);
 }
 drawTicker();
+$("tick").addEventListener("click", () => { const b = $("tick"); b.setAttribute("aria-pressed", String(b.getAttribute("aria-pressed") !== "true")); });
 $("areaNote").textContent = DELIVERY.area;
 
 /* customer reviews */
@@ -1366,8 +1449,9 @@ if (ABOUT.length) {
 $("contactBody").innerHTML = '<p>Call us to ask about products, prices or your order.</p>' +
   '<a class="acall" href="tel:+' + esc(SHOP.phone) + '" aria-label="Call ' + esc(SHOP.phoneShown) + '">' + ICO.call + esc(SHOP.phoneShown) + '</a>';
 
-/* floating WhatsApp button */
+/* floating WhatsApp button; on a computer WhatsApp opens in a new tab, so the shop page stays open */
 $("waFab").href = "https://wa.me/" + SHOP.phone;
+if (!PHONE) for (const id of ["waFab", "send", "waAgain"]) { $(id).target = "_blank"; $(id).rel = "noopener"; }
 
 /* tabs */
 let tab = "all";
@@ -1375,7 +1459,7 @@ function drawTabs() {
   const all = [{ id: "all", name: "All", icon: "mixed" }].concat(CATS);
   $("tabs").innerHTML = all.map(c => {
     const n = c.id === "all" ? PRODUCTS.length : PRODUCTS.filter(p => p.cat === c.id).length;
-    return '<button class="tab' + (tab === c.id ? ' on' : '') + '" role="tab" type="button" data-tab="' + c.id + '" aria-selected="' + (tab === c.id) + '">' + iconSVG(c.icon) + esc(c.name) + ' <span class="n">' + n + '</span></button>';
+    return '<button class="tab' + (tab === c.id ? ' on' : '') + '" type="button" data-tab="' + c.id + '" aria-pressed="' + (tab === c.id) + '">' + iconSVG(c.icon) + esc(c.name) + ' <span class="n">' + n + '</span></button>';
   }).join("");
 }
 
@@ -1397,19 +1481,34 @@ function card(p) {
     '<div class="nm">' + esc(p.name) + '</div>' + (p.te ? '<div class="te" lang="te">' + esc(p.te) + '</div>' : '') +
     opt + '<div class="foot">' + cardFoot(p) + '</div></article>';
 }
+/* one spelling for sounds that people write in several ways: baadam, badam; elaichee, elaichi; jeera, jira */
+const sound = s => String(s).toLowerCase().replace(/ee|ii/g, "i").replace(/oo|uu/g, "u").replace(/([bcdgjpst])h/g, "$1").replace(/w/g, "v").replace(/z/g, "j").replace(/([a-z])\1+/g, "$1");
+const extraWords = {}; for (const k in SEARCH_WORDS) extraWords[k.toLowerCase()] = SEARCH_WORDS[k];
+const flat = s => sound(s).replace(/[\s(),]+/g, "").replace(/s$/, "");
+const wholeCat = (c, q) => flat(q).length > 4 && !!c.find && c.find.split(",").some(x => flat(x).startsWith(flat(q)));   // "dry fruits" or "spices" lists the whole category
+const hay = p => sound([p.name, p.te, p.types.map(t => t.type).join(" "), extraWords[p.name.toLowerCase()] || ""].join(" "));
 function drawGrid() {
-  const q = $("q").value.trim().toLowerCase();
-  const match = p => !q || (p.name + " " + p.te + " " + p.types.map(t => t.type).join(" ")).toLowerCase().includes(q);
+  const q = $("q").value.trim().toLowerCase(), words = sound(q).split(/[\s,]+/).filter(Boolean);
+  const match = p => { if (!words.length) return true; const h = hay(p), run = h.replace(/[\s(),]+/g, ""); return words.every(w => h.includes(w) || run.includes(w)); };   // "jeedipappu" finds "jeedi pappu"
   const cats = (q || tab === "all") ? CATS : CATS.filter(c => c.id === tab);
   let html = "", any = false;
   for (const c of cats) {
-    const ps = PRODUCTS.filter(p => p.cat === c.id && match(p));
+    const whole = wholeCat(c, q), ps = PRODUCTS.filter(p => p.cat === c.id && (whole || match(p)));
     if (!ps.length) continue; any = true;
     html += '<h2 data-sec="' + c.id + '">' + esc(c.name) + '</h2><div class="grid">' + ps.map(card).join("") + '</div>';
   }
   $("main").innerHTML = any ? html : '<p class="empty">Nothing matches “' + esc(q) + '”. You can type it in the notes when you send the order.</p>';
-  spyCat = null; spy();
+  spyCat = null; spy(); fabClear();
 }
+/* The round WhatsApp button moves up a little when it would come to rest on an ADD or + / - button. */
+let fabT = 0;
+function fabClear() {
+  const f = $("waFab"), h = f.offsetHeight, x0 = f.offsetLeft - 4, x1 = x0 + f.offsetWidth + 8; let top = f.offsetTop;
+  const under = Array.from(document.querySelectorAll("#main .foot [data-act],#main .opt[data-act]")).map(b => b.getBoundingClientRect()).filter(r => r.right > x0 && r.left < x1).sort((a, b) => b.top - a.top);
+  for (const r of under) if (r.bottom > top - 4 && r.top < top + h + 4) top = r.top - h - 8;
+  const up = f.offsetTop - top; f.style.transform = up > 0 && up < 170 ? "translateY(-" + Math.round(up) + "px)" : "";
+}
+const fabSoon = () => { clearTimeout(fabT); fabT = setTimeout(fabClear, 130); };
 /* scroll-spy: on the All tab the highlighted chip follows the category in view */
 let spyCat = null, spyQueued = false;
 function spy() {
@@ -1422,7 +1521,7 @@ function spy() {
   spyCat = cur;
   const want = cur || tab;
   let el = null;
-  document.querySelectorAll("#tabs .tab").forEach(b => { const on = b.dataset.tab === want; b.classList.toggle("on", on); if (on) el = b; });
+  document.querySelectorAll("#tabs .tab").forEach(b => { const on = b.dataset.tab === want; b.classList.toggle("on", on); b.setAttribute("aria-pressed", String(on)); if (on) el = b; });
   const row = $("tabs");
   if (el && row.scrollWidth > row.clientWidth) {   // keep the highlighted chip visible in the sideways chip row
     const r = row.getBoundingClientRect(), b = el.getBoundingClientRect();
@@ -1430,10 +1529,11 @@ function spy() {
   }
 }
 window.addEventListener("scroll", () => { if (spyQueued) return; spyQueued = true; requestAnimationFrame(() => { spyQueued = false; spy(); }); }, { passive: true });
-window.addEventListener("resize", () => { spyCat = null; spy(); });
+window.addEventListener("scroll", fabSoon, { passive: true });
+window.addEventListener("resize", () => { spyCat = null; spy(); fabSoon(); });
 function refreshCard(p) {
   const el = document.querySelector('.card[data-p="' + p.i + '"] .foot');
-  if (el) el.innerHTML = cardFoot(p);
+  if (el) redraw(el, () => { el.innerHTML = cardFoot(p); });
 }
 
 /* totals */
@@ -1447,13 +1547,14 @@ function drawBar() {
   $("bar").hidden = !s.items;
   $("barCount").textContent = s.items + (s.items === 1 ? " item" : " items");
   $("barTotal").textContent = (s.total ? inr(s.total) : "") + (s.onReq ? (s.total ? " + " : "") + s.onReq + " on request" : "");
+  fabSoon();
 }
 
 /* option sheet (types and pack sizes) */
 let openP = null;
 function drawOpt() {
   const p = PRODUCTS[openP];
-  let h = '<div class="grab" aria-hidden="true"></div><div class="shead"><span class="pic' + (p.photo ? ' ph0' : '') + '">' + pic(p) + '</span><div><h3 id="optTitle">' + esc(p.name) + '</h3>' + (p.te ? '<div class="te" lang="te">' + esc(p.te) + '</div>' : '') + '</div><button class="x" type="button" data-close aria-label="Close">×</button></div>';
+  let h = '<div class="grab" aria-hidden="true"></div><div class="shead"><span class="pic' + (p.photo ? ' ph0' : '') + '">' + pic(p, true) + '</span><div><h3 id="optTitle">' + esc(p.name) + '</h3>' + (p.te ? '<div class="te" lang="te">' + esc(p.te) + '</div>' : '') + '</div><button class="x" type="button" data-close aria-label="Close">×</button></div>';
   for (const t of p.types) {
     if (p.types.length > 1) h += '<div class="vt">' + esc(t.type) + '</div>';
     for (const o of p.opts.filter(o => o.type === t.type)) {
@@ -1464,13 +1565,13 @@ function drawOpt() {
   }
   const q = qtyOf(p);
   h += '<button class="done" type="button" data-close>' + (q ? "Done · " + q + " in cart" : "Done") + '</button>';
-  $("optSheet").innerHTML = h;
+  redraw($("optSheet"), () => { $("optSheet").innerHTML = h; });
 }
 function openOpt(i) { openP = i; drawOpt(); show("optVeil"); pushSheet("optVeil"); }
 
 /* cart sheet */
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-const dateIN = (d = new Date()) => d.getDate() + " " + MONTHS[d.getMonth()] + " " + d.getFullYear();
+const dateIN = (t = Date.now()) => { const d = new Date(t + 330 * 60000); return d.getUTCDate() + " " + MONTHS[d.getUTCMonth()] + " " + d.getUTCFullYear(); };   // India time, as in the order ID
 const plain = t => String(t).replace(/[*_~`]/g, "").replace(/\s+/g, " ").trim();   // keep WhatsApp formatting marks out of customer text
 function buildText(id) {
   /* Sections are split by a rule line. The bill sits in a WhatsApp
@@ -1490,7 +1591,7 @@ function buildText(id) {
   const FIG = "\u2007";
   const L = [];
   if (id) L.push("*Order ID: " + id + "*");
-  L.push("*New order from " + (plain(f.name) || "customer") + "*", "Date: " + dateIN());
+  L.push("*New order from " + (plain(f.name) || "customer") + "*", "Date: " + dateIN(id ? orderTime(id) : undefined));
   if (f.phoneShown) L.push("Phone: " + f.phoneShown);
   let n = 0;
   for (const c of CATS) {
@@ -1537,11 +1638,11 @@ function buildText(id) {
 function drawCart() {
   const keys = Object.keys(cart);
   if (!keys.length) { closeCo(); return; }
-  $("lines").innerHTML = keys.map(k => {
+  redraw($("lines"), () => { $("lines").innerHTML = keys.map(k => {
     const { p, o } = OPT[k], q = cart[k];
-    return '<div class="line"><span class="pic' + (p.photo ? ' ph0' : '') + '">' + pic(p) + '</span><span class="l"><b>' + esc(p.name) + '</b><small>' + (p.types.length > 1 ? '<b>' + esc(o.type) + '</b> · ' : '') + esc(o.pack) + (o.price ? " · " + inr(o.price) + " each" : "") + '</small></span>' +
-      stepper(q, "k:" + k, p.name + " " + o.pack) + '<span class="amt">' + (o.price ? inr(o.price * q) : '<small style="font-weight:400;color:var(--mute)">on request</small>') + '</span></div>';
-  }).join("");
+    return '<div class="line"><span class="pic' + (p.photo ? ' ph0' : '') + '">' + pic(p, true) + '</span><span class="l">' + esc(p.name) + '</span><span class="m"><small>' + (p.types.length > 1 ? '<b>' + esc(o.type) + '</b> · ' : '') + esc(o.pack) + '</small>' + (o.price ? '<small>' + inr(o.price) + ' each</small>' : '') + '</span>' +
+      '<span class="amt">' + (o.price ? inr(o.price * q) : '<small>on request</small>') + '</span>' + stepper(q, "k:" + k, p.name + " " + o.pack) + '</div>';
+  }).join(""); });
   drawAddons();
   drawBill();
 }
@@ -1577,13 +1678,13 @@ function drawAddons() {
   if (!ks.length) { $("arow").innerHTML = ""; return; }
   $("addTitle").textContent = ADDONS.title; $("addSub").textContent = ADDONS.sub; $("addSub").hidden = !ADDONS.sub;
   const keep = $("arow").scrollLeft;
-  $("arow").innerHTML = ks.map(k => {
+  redraw($("arow"), () => { $("arow").innerHTML = ks.map(k => {
     const { p, o } = OPT[k], q = cart[k] || 0;
     const top = TOP.has(p.name.toLowerCase()) ? '<span class="topb">★ Most ordered</span>' : '';
-    return '<div class="aon" role="listitem">' + top + '<span class="pic' + (p.photo ? ' ph0' : '') + '">' + pic(p) + '</span>' +
+    return '<div class="aon" role="listitem">' + top + '<span class="pic' + (p.photo ? ' ph0' : '') + '">' + pic(p, true) + '</span>' +
       '<div class="an">' + esc(p.name) + '</div><div class="ap">' + (p.types.length > 1 ? esc(o.type) + ' · ' : '') + esc(o.pack) + '</div>' +
       '<div class="af"><b>' + inr(o.price) + '</b>' + (q ? stepper(q, "k:" + k, p.name + " " + o.pack) : '<button class="add" type="button" data-act="k:' + esc(k) + '+" aria-label="Add ' + esc(p.name + " " + o.pack) + '">ADD</button>') + '</div></div>';
-  }).join("");
+  }).join(""); });
   $("arow").scrollLeft = keep;
 }
 function drawBill() {
@@ -1599,6 +1700,8 @@ function drawBill() {
 
 /* bill: items total, promo, delivery and amount to pay */
 let promo = null;   // the applied promo, if any
+let pendingCat = "";   // a new price list that arrived while the customer was paying
+const SENT_KEY = "rst-sent-cart";   // the cart as it was last sent on WhatsApp
 function bill() {
   const s = summary(), known = !s.onReq;
   const rows = [];
@@ -1652,16 +1755,39 @@ function drawPay(b) {
     upi.disabled = false; upi.checked = true; cod.checked = false;
     $("payNote").textContent = !ok ? "Some items have no price yet. The shop will confirm the amount on WhatsApp, then you pay by UPI." : "";
   }
+  document.querySelectorAll(".popt").forEach(l => l.classList.toggle("on", l.querySelector("input").checked));
 }
 /* customer details and checks */
 function cleanPhone(v) {
   let d = String(v).replace(/[^\d+]/g, "");
-  if (d.startsWith("+")) d = d.slice(1); else if (d.length === 11 && d.startsWith("0")) d = d.slice(1);
+  if (d.startsWith("+")) d = d.slice(1); else if (d.startsWith("0091")) d = d.slice(2); else if (d.length === 11 && d.startsWith("0")) d = d.slice(1);
   d = d.replace(/\D/g, "");
   if (d.length === 12 && d.startsWith("91")) d = d.slice(2);
   return /^[6-9]\d{9}$/.test(d) ? d : "";
 }
 const isMapLink = v => /^https?:\/\/(maps\.app\.goo\.gl|goo\.gl\/maps|(www\.)?google\.[a-z.]+\/maps|maps\.google\.[a-z.]+)/i.test(v.trim());
+const mapUrl = (la, lo) => "https://maps.google.com/?q=" + Number(la).toFixed(6) + "," + Number(lo).toFixed(6);
+function mapPoint(u) {   // [latitude, longitude] when the link has them in it, else null (short links do not)
+  let t = String(u); try { t = decodeURIComponent(t); } catch (e) {}
+  const m = t.match(/(?:[?&](?:q|ll|query|center|destination|coordinate)=(?:loc:)?|@)(-?\d{1,2}\.\d+),\s*(-?\d{1,3}\.\d+)/) || t.match(/!3d(-?\d{1,2}\.\d+)!4d(-?\d{1,3}\.\d+)/);
+  return m ? [Number(m[1]), Number(m[2])] : null;
+}
+/* Google Maps shares "Place name https://maps.app.goo.gl/..."; people also paste bare coordinates or, on an iPhone, an Apple Maps link */
+function mapClean(v) {
+  const t = String(v).trim(), c = t.match(/^\(?(-?\d{1,2}\.\d{3,})\s*,\s*(-?\d{1,3}\.\d{3,})\)?$/);
+  if (c) return mapUrl(c[1], c[2]);
+  const m = t.match(/https?:\/\/\S+/i) || t.match(/(?:maps\.app\.goo\.gl|goo\.gl\/maps|(?:www\.)?google\.[a-z.]+\/maps|maps\.google\.[a-z.]+)\S*/i);
+  if (!m) return t;
+  const u = /^http/i.test(m[0]) ? m[0] : "https://" + m[0], p = /^https?:\/\/maps\.apple\.com/i.test(u) && mapPoint(u);
+  return p ? mapUrl(p[0], p[1]) : u;
+}
+function drawFar() {
+  const v = $("cmap").value.trim(), p = isMapLink(v) ? mapPoint(v) : null, rad = Math.PI / 180, c = DELIVERY.centre;
+  const km = p ? 111.2 * Math.hypot(p[0] - c[0], (p[1] - c[1]) * Math.cos(c[0] * rad)) : 0, far = km > DELIVERY.farKm;
+  $("locfar").hidden = !far;
+  $("locfar").textContent = far ? "This place is about " + inr(Math.round(km)).slice(1) + " km from " + DELIVERY.city + ". We deliver only within " + DELIVERY.city + " at the moment, so please check the location before you pay." : "";
+}
+function tidyMap() { const f = $("cmap"), v = mapClean(f.value); if (v !== f.value) f.value = v; drawFar(); }
 function form() {
   const ph = cleanPhone($("cphone").value);
   return {
@@ -1690,6 +1816,7 @@ function check(show) {
   return errs;
 }
 function guard(e) {
+  tidyMap();
   if (!buildText()) { if (e) e.preventDefault(); return false; }
   tried = true;
   const errs = check(true);
@@ -1707,15 +1834,19 @@ const OID_KEY = "rst-order-id";
 const istParts = () => { const d = new Date(Date.now() + 330 * 60000), p = n => String(n).padStart(2, "0");
   return { day: p(d.getUTCDate()) + p(d.getUTCMonth() + 1) + String(d.getUTCFullYear()).slice(-2), time: p(d.getUTCHours()) + p(d.getUTCMinutes()) + p(d.getUTCSeconds()) }; };
 const localId = () => { const t = istParts(); return "RST-" + t.day + "-T" + t.time; };
-function savedId(body) {   // the same order sent again on the same day keeps its ID
-  try { const o = JSON.parse(sessionStorage.getItem(OID_KEY) || "null"); return o && o.body === body && o.day === istParts().day ? o.id : ""; } catch (e) { return ""; }
+const sameOrder = t => String(t).replace(/^Date: .*$/m, "");
+function savedOid() { try { return JSON.parse(tabStore.get(OID_KEY) || "null") || {}; } catch (e) { return {}; } }
+function savedId(body) {   // the same order sent again keeps its ID: on the same day, and for three hours when the payment runs past midnight
+  const o = savedOid();
+  return o.id && sameOrder(o.body) === sameOrder(body) && (o.day === istParts().day || Date.now() - o.t < 3 * 3600e3) ? o.id : "";
 }
+const orderTime = id => { const o = savedOid(); return o.id === id && o.t ? o.t : Date.now(); };
 function orderLog() {
   const f = form(), b = bill();
   /* one line per cart item, "Product, Grade: 500 g x 3 = ₹810"; the sheet counts "Most ordered" from these lines */
   const it = Object.keys(cart).map(k => { const { p, o } = OPT[k], q = cart[k]; return p.name + (p.types.length > 1 ? ", " + o.type : "") + ": " + o.pack + " x " + q + " = " + (o.price ? inr(o.price * q) : "On request"); });
   return { name: f.name, phone: f.phoneShown, type: "Home delivery", items: it.join("\n"),
-    total: b.totalText + " · " + (useUpi(b) ? "UPI claimed, verify in PhonePe" : codText()), address: f.addr, map: f.map, notes: f.note };
+    total: b.totalText + " · " + (useUpi(b) ? "UPI, check payment in PhonePe" : codText()), address: f.addr, map: f.map, notes: f.note };
 }
 async function orderId() {
   const body = buildText(), have = savedId(body);
@@ -1735,7 +1866,7 @@ async function orderId() {
     clearTimeout(timer);
   }
   if (!id) id = localId();
-  try { sessionStorage.setItem(OID_KEY, JSON.stringify({ body, day: istParts().day, id })); } catch (e) {}
+  tabStore.set(OID_KEY, JSON.stringify({ body, day: istParts().day, id, t: Date.now() }));
   return id;
 }
 function showId(id) { $("oid").hidden = false; $("oid").innerHTML = 'Your order ID: <b>' + esc(id) + '</b>. Please mention it when you call us about this order.'; }
@@ -1747,8 +1878,18 @@ const waLink = t => "https://wa.me/" + SHOP.phone + "?text=" + encodeURIComponen
    button (and a swipe to the right) goes back one step.
    ================================================================ */
 let step = 0;   // 0 = checkout closed
+let sent = "";  // order ID that was already sent on WhatsApp
+let paying = false;   // a UPI app was opened from the Payment screen
 const STEP_TITLE = ["", "Your cart", "Delivery details", "Payment", "Thank you"];
 const curId = () => { const t = buildText(); return t ? savedId(t) : ""; };
+/* The open step, the details typed and the promo are kept in this tab (sessionStorage). A phone
+   often drops the page while the customer is in the UPI app; when it loads again it carries on
+   from the same step, with the same amount and order ID. Nothing here leaves the phone. */
+const CO_KEY = "rst-checkout";
+function coStore() {
+  const f = {}; for (const k of SA_FIELDS) f[k] = $(k).value;
+  tabStore.set(CO_KEY, JSON.stringify({ step, sent, paying, promo: promo ? promo.code : "", f, sa: saCur, t: Date.now() }));
+}
 function setStep(n) {
   if (n >= 3 && !curId()) n = 2;   // the order changed since its ID was given: details first
   const fresh = n !== step; step = n;
@@ -1756,32 +1897,34 @@ function setStep(n) {
   document.querySelectorAll("#coSteps li").forEach(li => { const k = Number(li.dataset.s); li.classList.toggle("on", k === n); li.classList.toggle("ok", k < n); if (k === n) li.setAttribute("aria-current", "step"); else li.removeAttribute("aria-current"); });
   $("coTitle").textContent = STEP_TITLE[n];
   $("msg").textContent = "";
+  if (n <= 2 && pendingCat) { const t = pendingCat; pendingCat = ""; takeCatalogue(t); }   // prices that arrived while the customer was paying
   if (n === 1 && fresh) pickAddons();
   if (n === 2 && fresh) saEnter();
   if (n <= 2) drawCart(); else drawCta();
-  if (fresh) $("coBody").scrollTop = 0;
+  if (fresh && step === n) { $("coBody").scrollTop = 0; $("coTitle").focus({ preventScroll: true }); }
   return n;
 }
-function coDepth() { return history.state && history.state.rstCo || 0; }
+/* each step has its own history entry: { rstCo: step, d: how many entries above the shop page } */
+const coDepth = () => { const s = history.state || {}; return s.rstCo ? s.d || s.rstCo : 0; };
+function coPush(n) { try { history.pushState({ rstCo: n, d: coDepth() + 1 }, ""); } catch (e) {} }
+function showCo(on) { $("co").hidden = !on; document.body.classList.toggle("co-on", on); }
 function openCo() {
   if (!Object.keys(cart).length) return;
   lastFocus = document.activeElement;
-  $("co").hidden = false; document.body.classList.add("co-on");
-  step = 0; setStep(1);
-  try { history.pushState({ rstCo: 1 }, ""); } catch (e) {}
-  $("coBack").focus();
+  showCo(true); step = 0;
+  coPush(setStep(1));
 }
-function goStep(n) {   // forward to step n, with its own history entry
-  const got = setStep(n);
-  try { history.pushState({ rstCo: got }, ""); } catch (e) {}
-}
+function goStep(n) { coPush(setStep(n)); }   // forward to step n
 function backStep() { if (coDepth()) history.back(); else closeCo(); }
+function hideCo() {
+  showCo(false); step = 0; coStore(); drawBar();
+  if (pendingCat) { const t = pendingCat; pendingCat = ""; takeCatalogue(t); }
+  if (lastFocus && document.contains(lastFocus)) lastFocus.focus({ preventScroll: true });
+}
 function closeCo() {   // from any step straight back to the shop
   if ($("co").hidden) return;
-  $("co").hidden = true; document.body.classList.remove("co-on"); step = 0;
-  const d = coDepth(); if (d) { try { history.go(-d); } catch (e) {} }
-  drawBar();
-  if (lastFocus && document.contains(lastFocus)) lastFocus.focus();
+  const d = coDepth(); hideCo();
+  if (d) { try { history.go(-d); } catch (e) {} }
 }
 /* the big button at the bottom of each step */
 function drawCta() {
@@ -1790,11 +1933,13 @@ function drawCta() {
   const next = $("coNext"), send = $("send");
   next.hidden = step === 3; send.hidden = step !== 3;
   $("coSub").textContent = step === 1 ? s.items + (s.items === 1 ? " item" : " items") + (b.amount ? " · " + inr(b.amount) : "") : step === 3 && id ? "Order ID " + id : "";
-  if (step === 1) { $("ctaL").innerHTML = b.amount ? '<span>' + esc(inr(b.amount)) + '</span><small>' + (b.payLater ? "To pay, without delivery" : "To pay") + '</small>' : ""; $("ctaR").textContent = "Proceed ›"; }
-  else if (step === 2) { $("ctaL").innerHTML = ""; $("ctaR").textContent = upi ? "Proceed to pay ›" : "Continue ›"; }
+  const amt = b.amount ? '<span>' + esc(inr(b.amount)) + '</span><small>' + (b.payLater ? "To pay, without delivery" : "To pay") + '</small>' : "";
+  if (step === 1) { $("ctaL").innerHTML = amt; $("ctaR").textContent = "Proceed ›"; }
+  else if (step === 2) { $("ctaL").innerHTML = amt; $("ctaR").textContent = busyNext ? "Getting your order ID…" : upi ? "Proceed to pay ›" : "Continue ›"; }
   else if (step === 4) { $("ctaL").innerHTML = ""; $("ctaR").textContent = "Start a new order"; }
   if (step === 3) drawPayStep(t, id, b, upi);
   if (step === 4) drawDone(t, id, b, upi);
+  coStore();
 }
 function drawPayStep(t, id, b, upi) {
   if (id) showId(id); else $("oid").hidden = true;
@@ -1805,35 +1950,108 @@ function drawPayStep(t, id, b, upi) {
   $("payLaterTx").textContent = COD && payMode() === "cod" ? "You pay cash when the order is delivered. Send the order on WhatsApp with the button below." : "Some items have no price yet. Send the order on WhatsApp; the shop will confirm the amount there, and then you pay by UPI.";
   if ($("payLater").hidden === false && COD && payMode() === "cod") $("payLater").querySelector(".ch").textContent = "Cash on delivery";
   else $("payLater").querySelector(".ch").textContent = "Pay by UPI after the shop confirms";
+  $("sentNote").hidden = !(id && sent === id);
+  $("saveQr").hidden = !(upi && id && PHONE);
   if (upi && id) {
-    const link = upiLink(b, id);
+    const link = upiLink(b, id), q = link.slice(link.indexOf("?") + 1);
     $("payAmt").textContent = inr(b.amount);
-    $("payFor").textContent = "Order ID " + id + (b.payLater ? ". Delivery charges are paid separately to the delivery partner on receipt." : "");
-    $("payNow").href = link; $("payNow").textContent = "Pay " + inr(b.amount) + " now in a UPI app";
-    $("payId").textContent = "UPI ID: " + UPI.id + " (" + UPI.name + ")";
+    $("payFor").textContent = b.payLater ? "Delivery charges are paid separately to the delivery partner on receipt." : "";
+    $("payId").textContent = UPI.id; $("payName").textContent = UPI.name;
+    $("qrTip").textContent = PHONE ? "Scan from another phone, or pay here with:" : "Scan this QR code with any UPI app on your phone.";
+    $("payApps").hidden = !PHONE;
+    $("payApps").innerHTML = PHONE ? UPI_APPS.map(([n, a]) => '<a href="' + esc(IOS ? a + "?" + q : a ? "intent://pay?" + q + "#Intent;scheme=upi;package=" + a + ";end" : link) + '"' + (n === "GPay" ? ' aria-label="GPay (Google Pay)"' : n === "Other" ? ' aria-label="Other UPI app"' : "") + '>' + esc(n) + '</a>').join("") : "";
+    payTip(PHONE && b.amount > UPI.linkMax ? "Above " + inr(UPI.linkMax) + ", some UPI apps do not accept a payment link or a saved QR picture. If yours does not, copy the UPI ID below and pay to it." : "");
     if ($("qr").dataset.link !== link) {
-      $("qr").dataset.link = link;
-      if (typeof qrcode === "function") $("qr").innerHTML = qrSvg(link);
-      else { $("qr").dataset.link = ""; $("qr").innerHTML = '<p class="note">The QR code could not load. Use the Pay now button or the UPI ID below.</p>'; }
+      $("qr").dataset.link = link; qrFile = null;
+      if (typeof qrcode === "function") { $("qr").innerHTML = qrSvg(link); if (PHONE) qrPicture("Pay " + inr(b.amount) + " to " + SHOP.name, "Order " + id + "  |  UPI ID " + UPI.id); }
+      else { $("qr").dataset.link = ""; $("qr").innerHTML = '<p class="note">' + (qrTries < 2 ? "Drawing the QR code…" : "The QR code could not load. Use the UPI ID below.") + '</p>'; qrFetch(); }
     }
   }
 }
-/* UPI QR with the shop's almond mark in the centre. Error correction H lets
-   about 30% of the code be covered and still scan; the mark covers about 4%
-   (a square one fifth of the code's width). */
-const QR_MARK = '<path d="M60 26c-4 9-3 12 1 15" stroke="#6e4523" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M61 41c7-9 18-10 22-6-4 8-14 12-22 6Z" fill="#2f8f46"/><path d="M46 22C66 36 70 62 56 80c-5 7-13 7-18 0C24 62 28 36 46 22Z" fill="#d9a35a" stroke="#7a3a08" stroke-opacity=".35" stroke-width="2"/><path d="M46 30c-3 16-3 34 1 46M39 42c-2 11-1 22 2 30M53 42c2 11 2 21-1 29" stroke="#7a4a1e" stroke-width="2.4" fill="none" opacity=".5" stroke-linecap="round"/>';
+/* js/qrcode.js is normally here already; after a reload on this screen, or on a weak network, it is asked for again */
+let qrTries = 0;
+function qrFetch() {
+  if (qrTries >= 2) return;
+  const s = document.createElement("script"), next = () => { if (step === 3) drawCta(); };
+  qrTries++; s.src = "js/qrcode.js"; s.onload = next; s.onerror = next; document.body.appendChild(s);
+}
+const payTip = t => { $("payTip").hidden = !t; $("payTip").textContent = t; };
+/* Buttons that open a UPI app on the phone. Android: the app's package name ("" lets Android show
+   all UPI apps). iPhone: the app's own link, because an iPhone has no such list. */
+const UPI_APPS = IOS ? [["PhonePe", "phonepe://pay"], ["GPay", "gpay://upi/pay"], ["Paytm", "paytmmp://pay"], ["BHIM", "bhim://upi/pay"]]
+  : [["PhonePe", "com.phonepe.app"], ["GPay", "com.google.android.apps.nbu.paisa.user"], ["Paytm", "net.one97.paytm"], ["Other", ""]];
+$("payApps").addEventListener("click", e => {
+  if (!e.target.closest("a")) return;
+  paying = true; coStore();
+  setTimeout(() => { if (step === 3 && document.visibilityState === "visible") payTip((INAPP ? "This app's built-in browser may block UPI apps: open this page in " + (IOS ? "Safari" : "Chrome") + ". " : "") + "If the app did not open, try another button, or copy the UPI ID below and pay to it."); }, 2500);
+});
+const PAID_MSG = "If you have paid, now send your order on WhatsApp with the button below. Your order is placed only when you send it.";
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && paying && step === 3) $("msg").textContent = PAID_MSG; });
+/* UPI QR code laid out around the shop's almond. ALMOND_EDGE is the outline of the almond and its
+   leaf with a small margin; the squares of the code that would touch it are left out, so the code
+   runs around the almond and nothing is pasted over it. The code uses error correction H, which
+   rebuilds up to 14 of the 43 or 44 code words in each block; at 38% of the code's height the
+   almond takes 7 at most (checked on 120 orders). Keep it at 38% or less, keep the squares dark
+   and the three corner squares unrounded: tested scanners read those best. */
+const ALMOND_EDGE = [[-1,84],[3,91],[9,97],[16,101],[23,103],[31,103],[39,101],[55,91],[68,74],[76,53],[78,31],[76,20],[73,14],[67,12],[57,12],[44,17],[31,24],[29,13],[23,4],[11,-2],[3,-3],[-2,-2],[-3,1],[-2,9],[2,21],[10,28],[20,31],[7,45],[-1,59],[-3,72]];
+const QR_ALMOND = 0.38;
 function qrSvg(link) {
   const q = qrcode(0, "H"); q.addData(link); q.make();
-  const n = q.getModuleCount(), m = 2, W = n + 2 * m;
+  const n = q.getModuleCount(), m = 4, W = n + 2 * m, k = n * QR_ALMOND / 100, x0 = (n - 75.3 * k) / 2, y0 = (n - 100 * k) / 2;
+  const P = ALMOND_EDGE.map(([x, y]) => [x0 + x * k, y0 + y * k]);
+  const inside = (x, y) => { let r = false; for (let i = 0, j = P.length - 1; i < P.length; j = i++) { const [a, b] = P[i], [c, d] = P[j]; if ((b > y) !== (d > y) && x < (c - a) * (y - b) / (d - b) + a) r = !r; } return r; };
+  const T = [.12, .5, .88], dark = [];
+  for (let r = 0; r < n; r++) { dark.push([]); for (let c = 0; c < n; c++) dark[r].push(q.isDark(r, c) && !T.some(a => T.some(b => inside(c + a, r + b)))); }
+  const on = (r, c) => r >= 0 && c >= 0 && r < n && c < n && dark[r][c], corner = (r, c) => (r < 7 && (c < 7 || c >= n - 7)) || (r >= n - 7 && c < 7);
   let d = "";
-  for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (q.isDark(r, c)) d += "M" + (c + m) + " " + (r + m) + "h1v1h-1z";
-  let t = Math.round(n * 0.2); if ((n - t) % 2) t++;   // centre tile, whole modules
-  const x = m + (n - t) / 2, pad = t * 0.14;
-  return '<svg viewBox="0 0 ' + W + ' ' + W + '" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="' + W + '" height="' + W + '" fill="#fff"/>' +
-    '<path d="' + d + '" fill="#2d261f" shape-rendering="crispEdges"/>' +
-    '<rect x="' + (x - 0.35) + '" y="' + (x - 0.35) + '" width="' + (t + 0.7) + '" height="' + (t + 0.7) + '" rx="' + (t * 0.24) + '" fill="#fff" stroke="#2f8f46" stroke-width="0.45"/>' +
-    '<svg x="' + (x + pad) + '" y="' + (x + pad) + '" width="' + (t - 2 * pad) + '" height="' + (t - 2 * pad) + '" viewBox="18 18 68 68">' + QR_MARK + '</svg></svg>';
+  for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (on(r, c)) {   // free ends of the squares are slightly rounded
+    const x = c + m, y = r + m, R = corner(r, c) ? 0 : .25, u = on(r - 1, c), b = on(r + 1, c), l = on(r, c - 1), e = on(r, c + 1);
+    const p = u || l ? 0 : R, s = u || e ? 0 : R, t = b || e ? 0 : R, v = b || l ? 0 : R;
+    d += "M" + (x + p) + " " + y + "H" + (x + 1 - s) + (s ? "q.25 0 .25 .25" : "") + "V" + (y + 1 - t) + (t ? "q0 .25-.25 .25" : "") + "H" + (x + v) + (v ? "q-.25 0-.25-.25" : "") + "V" + (y + p) + (p ? "q0-.25 .25-.25" : "") + "z";
+  }
+  const f = v => Math.round(v * 100) / 100;
+  return '<svg viewBox="0 0 ' + W + ' ' + W + '" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="' + W + '" height="' + W + '" fill="#fff"/><path d="' + d + '" fill="#241d16"/>' +
+    '<svg x="' + f(x0 + m) + '" y="' + f(y0 + m) + '" width="' + f(75.3 * k) + '" height="' + f(100 * k) + '" viewBox="0 0 75.3 100">' + ALMOND + '</svg></svg>';
 }
+/* "Save QR picture": the picture is made as soon as the code is shown, because an iPhone opens its share sheet only straight from a tap */
+let qrFile = null;
+function qrPicture(line1, line2) {
+  const link = $("qr").dataset.link, S = 960, im = new Image();
+  im.onload = () => {
+    if ($("qr").dataset.link !== link) return;
+    try {
+      const c = document.createElement("canvas"), g = c.getContext("2d"); c.width = S; c.height = S + 130;
+      g.fillStyle = "#fff"; g.fillRect(0, 0, c.width, c.height); g.drawImage(im, 0, 0, S, S);
+      g.textAlign = "center"; g.fillStyle = "#2d261f"; g.font = "700 40px system-ui,-apple-system,Roboto,sans-serif"; g.fillText(line1, S / 2, S + 34, S - 60);
+      g.font = "400 28px system-ui,-apple-system,Roboto,sans-serif"; g.fillText(line2, S / 2, S + 84, S - 60);
+      c.toBlob(b => { if (b && $("qr").dataset.link === link) qrFile = b; }, "image/png");
+    } catch (e) {}
+  };
+  im.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent($("qr").innerHTML.replace("<svg ", '<svg width="' + S + '" height="' + S + '" '));
+}
+$("saveQr").addEventListener("click", async () => {
+  const name = "Rama-Sai-Traders-" + (curId() || "UPI") + ".png", shot = "Please take a screenshot of the QR code instead, then open it from the scan screen of your UPI app.";
+  if (!qrFile) { $("msg").textContent = shot; return; }
+  try {
+    const file = typeof File === "function" ? new File([qrFile], name, { type: "image/png" }) : null;
+    if (IOS && file && navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file] }); return; }
+    const a = document.createElement("a"); a.href = URL.createObjectURL(qrFile); a.download = name; $("co").appendChild(a); a.click(); $("co").removeChild(a); setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+    $("msg").textContent = "QR picture saved. In your UPI app, open Scan and pick it from the gallery.";
+  } catch (e) { if (e && e.name !== "AbortError") $("msg").textContent = shot; }
+});
+async function copyText(t) {
+  try { await navigator.clipboard.writeText(t); return true; } catch (e) {}
+  const a = document.createElement("textarea"); let ok = false;   // older phones and browsers inside other apps
+  a.value = t; a.setAttribute("readonly", ""); a.style.cssText = "position:fixed;top:0;left:0;opacity:0;font-size:16px"; $("co").appendChild(a); a.select(); a.setSelectionRange(0, t.length);
+  try { ok = document.execCommand("copy"); } catch (e) {}
+  $("co").removeChild(a); return ok;
+}
+$("copyUpi").addEventListener("click", async () => {
+  const ok = await copyText(UPI.id), b = $("copyUpi"); paying = true; coStore();
+  $("msg").textContent = ok ? "UPI ID copied. Pay " + inr(bill().amount) + " to it in your UPI app, then come back here to send your order." : "Copy is not allowed here. Press and hold the UPI ID to copy it.";
+  if (ok) { b.textContent = "Copied"; setTimeout(() => { b.textContent = "Copy"; }, 2500); }
+  b.focus({ preventScroll: true });
+});
 function drawDone(t, id, b, upi) {
   const f = form();
   $("doneHead").textContent = "Thank you" + (f.name ? ", " + f.name.split(/\s+/)[0] : "") + "!";
@@ -1849,7 +2067,8 @@ function drawDone(t, id, b, upi) {
 }
 function newOrder() {   // after the Done screen: empty cart, back to the shop
   cart = {}; save(); promo = null; $("pcode").value = ""; $("pcode").disabled = false; $("papply").textContent = "Apply"; setPmsg("");
-  try { sessionStorage.removeItem(OID_KEY); } catch (e) {}
+  sent = ""; paying = false; $("cnote").value = "";
+  tabStore.del(OID_KEY); try { localStorage.removeItem(SENT_KEY); } catch (e) {}
   $("oid").hidden = true; closeCo(); drawGrid(); drawBar(); window.scrollTo(0, 0);
 }
 let busyNext = false;
@@ -1863,7 +2082,7 @@ $("coNext").addEventListener("click", async () => {
   busyNext = true; $("coNext").setAttribute("aria-busy", "true"); $("ctaR").textContent = "Getting your order ID…";
   await orderId();
   busyNext = false; $("coNext").removeAttribute("aria-busy");
-  if (step === 2) goStep(3); else drawCta();
+  if (step === 2 && curId()) goStep(3); else drawCta();   // still on this step, and nothing was changed while waiting
 });
 $("coBack").addEventListener("click", backStep);
 document.querySelector("[data-coshop]").addEventListener("click", closeCo);
@@ -1872,12 +2091,20 @@ document.querySelector("[data-coshop]").addEventListener("click", closeCo);
 let lastFocus = null;
 const hist = { optVeil: false };   // true while that sheet has its own history entry (Android back closes it)
 function pushSheet(id) { if (hist[id]) return; try { history.pushState({ rstSheet: id, d: Object.values(hist).filter(Boolean).length + 1 }, ""); hist[id] = true; } catch (e) {} }
-function show(id) { lastFocus = document.activeElement; $(id).hidden = false; document.body.classList.add("lock"); const b = $(id).querySelector("[data-close]"); if (b) b.focus(); }
-function hide(id) { if (hist[id]) { hist[id] = false; history.back(); } $(id).hidden = true; if ($("optVeil").hidden) { document.body.classList.remove("lock"); if (lastFocus && document.contains(lastFocus)) lastFocus.focus(); } }
+function behind(off) {   // the page behind the sheet: no Tab stops, not read out
+  for (const el of Array.from(document.body.children)) if (el.id !== "optVeil" && el.id !== "co" && el.tagName !== "SCRIPT") { if (off) { el.setAttribute("inert", ""); el.setAttribute("aria-hidden", "true"); } else { el.removeAttribute("inert"); el.removeAttribute("aria-hidden"); } }
+}
+function show(id) { lastFocus = document.activeElement; $(id).hidden = false; document.body.classList.add("lock"); behind(true); $("optSheet").scrollTop = 0; const b = $(id).querySelector("[data-close]"); if (b) b.focus({ preventScroll: true }); }
+function hide(id) {
+  if (hist[id]) { hist[id] = false; history.back(); }
+  $(id).hidden = true; document.body.classList.remove("lock"); behind(false);
+  const f = lastFocus && document.contains(lastFocus) && lastFocus !== document.body ? lastFocus : document.querySelector('.card[data-p="' + openP + '"] .foot [data-act]');
+  if (f) f.focus({ preventScroll: true });
+}
 
 /* changing quantities */
 function bump(key, d) {
-  if (d > 0 && (!OPT[key] || OPT[key].o.out)) return;
+  if (!OPT[key] || (d > 0 && OPT[key].o.out)) return;
   const n = (cart[key] || 0) + d;
   if (n > 0) cart[key] = Math.min(n, 99); else delete cart[key];
   save(); refreshCard(OPT[key].p); drawBar();
@@ -1888,7 +2115,7 @@ function bump(key, d) {
 document.addEventListener("click", e => {
   const t = e.target.closest("[data-tab],[data-act],[data-close]");
   if (!t) { if (e.target.classList.contains("veil")) hide(e.target.id); return; }
-  if (t.dataset.tab) { tab = t.dataset.tab; $("q").value = ""; drawTabs(); drawGrid(); const y = $("main").getBoundingClientRect().top + window.scrollY - document.querySelector(".top").offsetHeight; if (window.scrollY > y) window.scrollTo(0, y); return; }
+  if (t.dataset.tab) { tab = t.dataset.tab; $("q").value = ""; redraw($("tabs"), drawTabs); drawGrid(); const y = $("main").getBoundingClientRect().top + window.scrollY - document.querySelector(".top").offsetHeight; if (window.scrollY > y) window.scrollTo(0, y); return; }
   if (t.hasAttribute("data-close")) { hide(t.closest(".veil").id); return; }
   const act = t.dataset.act, cardEl = t.closest(".card"), p = cardEl ? PRODUCTS[cardEl.dataset.p] : null;
   if (act.startsWith("k:")) return bump(act.slice(2, -1), act.endsWith("+") ? 1 : -1);
@@ -1896,21 +2123,27 @@ document.addEventListener("click", e => {
   if (act === "open" || act === "sheet+" || act === "sheet-") return openOpt(p.i);
   if (act === "one+" || act === "one-") return bump(p.opts[0].key, act.endsWith("+") ? 1 : -1);
 });
+document.addEventListener("keydown", e => {
+  if (e.key !== "Tab" || $("optVeil").hidden) return;
+  const f = $("optSheet").querySelectorAll("button"), a = document.activeElement, first = f[0], last = f[f.length - 1];
+  if (e.shiftKey ? a === first || !$("optSheet").contains(a) : a === last || !$("optSheet").contains(a)) { e.preventDefault(); (e.shiftKey ? last : first).focus(); }
+});
 document.addEventListener("keydown", e => { if (e.key === "Escape") { if (!$("optVeil").hidden) hide("optVeil"); else if (step) backStep(); } });
 $("q").addEventListener("input", drawGrid);
 $("openCart").addEventListener("click", openCo);
 
 /* option sheet and checkout: Android back button, swipe down to close the sheet, swipe right to go back a step */
-if (history.state && (history.state.rstSheet || history.state.rstCart || history.state.rstCo)) { try { history.go(-(history.state.d || history.state.rstCo || 1)); } catch (e) {} }   // stale entries after a reload
 window.addEventListener("popstate", () => {
   const st = history.state || {}, cur = st.rstSheet;
   for (const id of ["optVeil"]) if (hist[id] && cur !== id) { hist[id] = false; if (!$(id).hidden) hide(id); }
-  if (st.rstCo) { if ($("co").hidden) return; const got = setStep(st.rstCo); if (got !== st.rstCo) { try { history.replaceState({ rstCo: got }, ""); } catch (e) {} } }
-  else if (!$("co").hidden) { $("co").hidden = true; document.body.classList.remove("co-on"); step = 0; drawBar(); if (lastFocus && document.contains(lastFocus)) lastFocus.focus(); }
+  if (st.rstCo) {
+    if ($("co").hidden) { if (!Object.keys(cart).length) return; showCo(true); step = 0; }   // the browser's Forward button
+    const got = setStep(st.rstCo); if (got !== st.rstCo) { try { history.replaceState({ rstCo: got, d: st.d || st.rstCo }, ""); } catch (e) {} }
+  } else if (!$("co").hidden) hideCo();
 });
-(() => {   // swipe right on a checkout step goes back one step (the sideways add-on row scrolls instead)
+(() => {   // swipe right on a checkout step goes back one step (rows that scroll sideways are left alone)
   const co = $("co"); let x0 = 0, y0 = 0, on = false;
-  co.addEventListener("touchstart", e => { on = e.touches.length === 1 && !e.target.closest(".arow,input,textarea") && e.touches[0].clientX > 24; if (on) { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; } }, { passive: true });
+  co.addEventListener("touchstart", e => { on = e.touches.length === 1 && !e.target.closest(".arow,.sachips,input,textarea") && e.touches[0].clientX > 24; if (on) { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; } }, { passive: true });
   co.addEventListener("touchend", e => { if (!on) return; on = false; const t = e.changedTouches[0], dx = t.clientX - x0, dy = Math.abs(t.clientY - y0); if (dx > 80 && dx > dy * 2) backStep(); }, { passive: true });
   co.addEventListener("touchcancel", () => { on = false; }, { passive: true });
 })();
@@ -1941,8 +2174,10 @@ function swipeClose(sheetId, veilId) {
   sh.addEventListener("touchend", end); sh.addEventListener("touchcancel", end);
 }
 swipeClose("optSheet", "optVeil");
-for (const id of ["cname", "cphone", "caddr", "cmap", "cnote"]) $(id).addEventListener("input", () => { if (tried && !check(true).length && step === 2) $("msg").textContent = ""; drawCta(); });
-document.querySelectorAll('input[name="pay"]').forEach(r => r.addEventListener("change", () => { payTouched = true; drawCta(); }));
+for (const id of ["cname", "cphone", "caddr", "cmap", "cnote"]) $(id).addEventListener("input", () => { if (tried && !check(true).length && step === 2) $("msg").textContent = ""; if (id === "cmap") drawFar(); drawCta(); });
+$("cmap").addEventListener("change", () => { tidyMap(); if (tried) check(true); drawCta(); drawSaved(); });
+$("cmap").addEventListener("paste", () => setTimeout(() => { tidyMap(); if (tried) check(true); drawCta(); drawSaved(); }, 0));
+document.querySelectorAll('input[name="pay"]').forEach(r => r.addEventListener("change", () => { payTouched = true; drawPay(bill()); drawCta(); }));
 /* ================================================================
    1i. SAVED ADDRESSES (no sign-in)
    Kept in localStorage on the customer's own phone only, never sent to the
@@ -1962,7 +2197,7 @@ function saFill(a) {
   for (const f of SA_FIELDS) $(f).value = a[f] || "";
   saCur = a.id; saPick = null; saEditing = false;
   if (tried) check(true);
-  $("locmsg").textContent = "";
+  $("locmsg").textContent = ""; drawFar();
   drawSaved(); drawCta();
 }
 function saLabelOf(sel) { return sel === "other" ? $("saName").value.trim().replace(/\s+/g, " ").slice(0, 24) || "Other" : sel; }
@@ -2042,9 +2277,6 @@ drawSaved();
    browsers built into other apps can wait for ever, or fail with no reason given. So the
    request is retried once with a quicker, less exact reading, a safety timer always gives
    the button back with a message, and every failure says what to do next. */
-const UA = navigator.userAgent || "";
-const IOS = /iP(hone|ad|od)/.test(UA) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
-const INAPP = /FBAN|FBAV|FB_IAB|Instagram|Line\/|Snapchat|LinkedInApp|musical_ly|BytedanceWebview/i.test(UA);
 const MAPS_TIP = " To share it yourself: in Google Maps, press and hold your place to drop a pin, tap Share, copy the link and paste it above.";
 function locFailText(code) {
   if (INAPP) return "This app's built-in browser did not share your location. Open this page in " + (IOS ? "Safari" : "Chrome") + " and tap Use my location, or paste a Google Maps link." + MAPS_TIP;
@@ -2069,9 +2301,9 @@ $("cloc").addEventListener("click", () => {
   const got = pos => {   // a late answer after the safety timer still counts, unless the button was tapped again
     if (run !== locRun) return;
     const { latitude: la, longitude: lo } = pos.coords;
-    $("cmap").value = "https://maps.google.com/?q=" + la.toFixed(6) + "," + lo.toFixed(6);
-    finish("Location added. Please check it is where you want the delivery.");
-    if (tried) check(true); drawCta(); drawSaved();
+    $("cmap").value = mapUrl(la, lo);
+    finish(""); msg.innerHTML = 'Location added. <a href="' + esc($("cmap").value) + '" target="_blank" rel="noopener">See it on Google Maps</a> to check that it is where you want the delivery.';
+    drawFar(); if (tried) check(true); drawCta(); drawSaved();
   };
   const ask = exact => navigator.geolocation.getCurrentPosition(got, err => {
     if (run !== locRun || !open) return;
@@ -2084,8 +2316,8 @@ function setPmsg(t, cls) { $("pmsg").textContent = t; $("pmsg").className = "pms
 function drawOffers() {
   const shownPromos = livePromos.filter(x => x.show !== false);
   $("pcodeBox").hidden = livePromos.length === shownPromos.length;
-  $("offers").innerHTML = shownPromos.map(x => { const on = promo && promo.code === x.code;
-    return '<div class="ocard' + (on ? ' on' : '') + '"><div class="otx"><span class="ocode">' + esc(x.code) + '</span><span class="olab">' + esc(x.label || "") + '</span></div><button type="button" data-offer="' + esc(x.code) + '" aria-label="' + (on ? "Remove code " : "Apply code ") + esc(x.code) + '">' + (on ? "Remove" : "Apply") + '</button></div>'; }).join("");
+  redraw($("offers"), () => { $("offers").innerHTML = shownPromos.map(x => { const on = promo && promo.code === x.code;
+    return '<div class="ocard' + (on ? ' on' : '') + '"><div class="otx"><span class="ocode">' + esc(x.code) + '</span><span class="olab">' + esc(x.label || "") + '</span></div><button type="button" data-offer="' + esc(x.code) + '" aria-label="' + (on ? "Remove code " : "Apply code ") + esc(x.code) + '">' + (on ? "Remove" : "Apply") + '</button></div>'; }).join(""); });
 }
 function applyPromo(p) {
   promo = p; $("pcode").value = p.code; $("pcode").disabled = true; $("papply").textContent = "Remove";
@@ -2108,6 +2340,8 @@ $("send").addEventListener("click", e => {
   const id = curId();
   if (!id || !guard(e)) { e.preventDefault(); if (!id) setStep(2); return; }
   $("send").href = waLink(buildText(id));   // the tap opens WhatsApp with the order; this page moves on to Done
+  sent = id; paying = false;
+  try { localStorage.setItem(SENT_KEY, JSON.stringify(cart)); } catch (e) {}
   goStep(4);
 });
 $("copy").addEventListener("click", async () => {
@@ -2118,7 +2352,7 @@ $("copy").addEventListener("click", async () => {
   try {   // a promise in ClipboardItem keeps Safari's permission while the ID loads
     if (window.ClipboardItem && navigator.clipboard.write) { await navigator.clipboard.write([new ClipboardItem({ "text/plain": textP.then(t => new Blob([t], { type: "text/plain" })) })]); ok = true; }
   } catch (err) {}
-  if (!ok) { try { await navigator.clipboard.writeText(await textP); ok = true; } catch (err) {} }
+  if (!ok) ok = await copyText(await textP);
   await idP; drawCta(); busy = false;
   $("msg").textContent = ok ? "Order copied. Paste it in a WhatsApp chat with " + SHOP.phoneShown + "." : "Copy is not allowed here. Use the Send order on WhatsApp button instead.";
 });
@@ -2126,12 +2360,39 @@ let armed = false;
 $("clear").addEventListener("click", () => {
   if (!armed) { armed = true; $("clear").textContent = "Tap again to clear"; setTimeout(() => { armed = false; $("clear").textContent = "Clear cart"; }, 3000); return; }
   armed = false; $("clear").textContent = "Clear cart";
-  cart = {}; save(); try { sessionStorage.removeItem(OID_KEY); } catch (e) {} $("oid").hidden = true; drawGrid(); drawBar(); closeCo();
+  cart = {}; save(); sent = ""; paying = false; tabStore.del(OID_KEY); $("oid").hidden = true; drawGrid(); drawBar(); closeCo();
 });
 
-drawTabs(); drawGrid(); drawBar();
+/* Page loaded again in the same tab: put back the details typed and the promo, and reopen the
+   checkout at the step where it was. Page opened afresh with a cart that was already sent on
+   WhatsApp: start with an empty cart, so the same order is not placed twice by mistake. */
+(() => {
+  const st = history.state || {}, back = st.d || st.rstCo || (st.rstSheet || st.rstCart ? 1 : 0); let s = null;
+  try { s = JSON.parse(tabStore.get(CO_KEY) || "null"); } catch (e) {}
+  if (!s || !s.f || Date.now() - s.t > 12 * 3600e3) s = null;
+  if (!s) { try { if (localStorage.getItem(SENT_KEY) === JSON.stringify(cart)) { cart = {}; save(); } localStorage.removeItem(SENT_KEY); } catch (e) {} }
+  else {
+    for (const k of SA_FIELDS) $(k).value = String(s.f[k] || "");
+    saCur = saGet(s.sa) ? s.sa : ""; sent = String(s.sent || ""); paying = s.paying === true;
+    promo = s.promo && findPromo(s.promo) || null;
+    if (promo) { $("pcode").value = promo.code; $("pcode").disabled = true; $("papply").textContent = "Remove"; setPmsg((promo.label || promo.code) + " applied.", "ok"); }
+  }
+  drawTabs(); drawGrid(); drawBar();
+  const want = s && Object.keys(cart).length ? s.step : 0;
+  if (want && (st.rstCo || want >= 3)) {
+    showCo(true); step = 0;
+    if (!st.rstCo) for (let k = 1; k <= want; k++) coPush(k);
+    const got = setStep(want); try { history.replaceState({ rstCo: got, d: coDepth() || want }, ""); } catch (e) {}
+    if (got === 3 && paying) $("msg").textContent = PAID_MSG;
+    drawFar();
+  } else if (back) { try { history.go(-back); } catch (e) {} }   // entries left over from before the reload
+})();
 
 /* live catalogue: ask the sheet, apply it if it changed since the last visit */
+function takeCatalogue(t) {
+  let d; try { d = JSON.parse(t); } catch (e) { return; }
+  if (d && d.ok === true && Array.isArray(d.products) && applyCatalogue(d)) { catSeen = t; try { localStorage.setItem(CAT_KEY, t); } catch (e) {} }
+}
 function applyCatalogue(d) {
   const openName = !$("optVeil").hidden && PRODUCTS[openP] ? PRODUCTS[openP].name : null;
   if (!setCatalogue(d)) return false;
@@ -2153,8 +2414,7 @@ if (ORDER_ID_URL) {
     .then(t => {
       clearTimeout(timer);
       if (t === catSeen) return;
-      let d; try { d = JSON.parse(t); } catch (e) { return; }
-      if (d && d.ok === true && Array.isArray(d.products) && applyCatalogue(d)) { catSeen = t; try { localStorage.setItem(CAT_KEY, t); } catch (e) {} }
+      if (step >= 3) pendingCat = t; else takeCatalogue(t);   // never change the order while the customer is paying
     })
     .catch(() => clearTimeout(timer));
 }
