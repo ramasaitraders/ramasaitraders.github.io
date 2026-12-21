@@ -447,6 +447,21 @@ body.lock .wafab{visibility:hidden}
 .cs[hidden]{display:none}
 .cocard{margin:12px 0 0;padding:4px 14px 14px;background:var(--card);border:1px solid var(--cardline);border-radius:16px;box-shadow:var(--shadow)}
 .cocard[hidden]{display:none}
+.sachips{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 6px;margin:0 -2px;scrollbar-width:none}
+.sachips::-webkit-scrollbar{display:none}
+.sachip{flex:none;display:flex;flex-direction:column;align-items:flex-start;gap:1px;max-width:190px;min-height:48px;padding:7px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--field);color:var(--ink);text-align:start}
+.sachip b{font-size:14px;font-weight:800}
+.sachip small{max-width:100%;color:var(--mute);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sachip.on{border-color:var(--go);background:var(--brandsoft);box-shadow:0 0 0 1px var(--go) inset}
+.sachip.on b{color:var(--go)}
+.saacts{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin-top:6px;font-size:13px;color:var(--mute)}
+.saacts[hidden]{display:none}
+.saacts button{min-height:36px;padding:0 4px;border:0;background:none;color:var(--go);font-weight:800;font-size:13.5px;text-decoration:underline;text-underline-offset:3px}
+.saacts button.del{color:var(--red)}
+.salabels{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.salabels button{min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--field);color:var(--ink);font-weight:700;font-size:14px}
+.salabels button[aria-pressed="true"]{border-color:var(--go);background:var(--go);color:#fff}
+#saName[hidden],#saNameL[hidden]{display:none}
 #lines.cocard{padding:0 14px}
 #lines .line:last-child{border-bottom:0}
 .ch{margin:10px 0 0;font-size:15.5px;font-weight:800;padding:0}
@@ -601,6 +616,12 @@ body.co-on .bar,body.co-on .wafab{visibility:hidden}
       </section>
       <!-- step 2: delivery details and payment choice -->
       <section class="cs" data-step="2" hidden>
+        <div class="cocard" id="savedBox" hidden>
+          <h4 class="ch">Saved addresses</h4>
+          <div class="sachips" id="saChips" role="group" aria-label="Saved addresses"></div>
+          <div class="saacts" id="saActs" hidden><span id="saNow"></span><button type="button" id="saEdit">Edit</button><button type="button" id="saDel" class="del">Delete</button></div>
+          <p class="note" id="saMsg" aria-live="polite"></p>
+        </div>
         <div class="cocard">
           <h4 class="ch">Delivery address</h4>
           <p class="note" id="areaNote"></p>
@@ -624,6 +645,18 @@ body.co-on .bar,body.co-on .wafab{visibility:hidden}
           <p class="err" id="ephone" hidden></p>
           <label for="cnote">Notes (other items, brand, delivery time)</label>
           <textarea class="in" id="cnote" rows="2"></textarea>
+        </div>
+        <div class="cocard" id="saveBox">
+          <h4 class="ch" id="saveHd">Save this address as</h4>
+          <div class="salabels" id="saLabels" role="group" aria-labelledby="saveHd">
+            <button type="button" data-sl="Home" aria-pressed="false">Home</button>
+            <button type="button" data-sl="Work" aria-pressed="false">Work</button>
+            <button type="button" data-sl="other" aria-pressed="false">Other</button>
+            <button type="button" data-sl="" aria-pressed="false">Don&rsquo;t save</button>
+          </div>
+          <label for="saName" id="saNameL" hidden>Name for this address</label>
+          <input class="in" id="saName" maxlength="24" autocomplete="off" placeholder="For example Mom's house, Shop" hidden>
+          <p class="note">Kept only in this browser on this phone, so you need not type it again next time.</p>
         </div>
         <fieldset class="cocard mode" id="payBox">
           <legend class="ch">Payment</legend>
@@ -1724,6 +1757,7 @@ function setStep(n) {
   $("coTitle").textContent = STEP_TITLE[n];
   $("msg").textContent = "";
   if (n === 1 && fresh) pickAddons();
+  if (n === 2 && fresh) saEnter();
   if (n <= 2) drawCart(); else drawCta();
   if (fresh) $("coBody").scrollTop = 0;
   return n;
@@ -1824,6 +1858,7 @@ $("coNext").addEventListener("click", async () => {
   if (step === 4) { newOrder(); return; }
   if (step !== 2 || busyNext) return;
   if (!guard()) return;
+  saSaveNow();
   if (curId()) { goStep(3); return; }
   busyNext = true; $("coNext").setAttribute("aria-busy", "true"); $("ctaR").textContent = "Getting your order ID…";
   await orderId();
@@ -1908,6 +1943,101 @@ function swipeClose(sheetId, veilId) {
 swipeClose("optSheet", "optVeil");
 for (const id of ["cname", "cphone", "caddr", "cmap", "cnote"]) $(id).addEventListener("input", () => { if (tried && !check(true).length && step === 2) $("msg").textContent = ""; drawCta(); });
 document.querySelectorAll('input[name="pay"]').forEach(r => r.addEventListener("change", () => { payTouched = true; drawCta(); }));
+/* ================================================================
+   1i. SAVED ADDRESSES (no sign-in)
+   Kept in localStorage on the customer's own phone only, never sent to the
+   sheet or any server. A new phone, another browser or cleared site data
+   starts empty. Up to SA_MAX entries; the last used one is filled in when the
+   Delivery screen opens with empty fields.
+   ================================================================ */
+const SA_KEY = "rst-addr-v1", SA_MAX = 8, SA_FIELDS = ["cmap", "caddr", "cname", "cphone", "cnote"];
+let saData = { list: [], last: "" }, saCur = "", saPick = null, saDelArm = 0, saEditing = false;
+try { const d = JSON.parse(localStorage.getItem(SA_KEY) || "null"); if (d && Array.isArray(d.list)) saData = { list: d.list.filter(a => a && a.id && a.label).slice(0, SA_MAX), last: String(d.last || "") }; } catch (e) {}
+const saStore = () => { try { localStorage.setItem(SA_KEY, JSON.stringify(saData)); } catch (e) {} };
+const saGet = id => saData.list.find(a => a.id === id);
+const saVals = () => { const o = {}; for (const f of SA_FIELDS) o[f] = $(f).value.trim(); return o; };
+const saSame = a => a && SA_FIELDS.every(f => (a[f] || "") === $(f).value.trim());
+const saEmpty = () => SA_FIELDS.every(f => !$(f).value.trim());
+function saFill(a) {
+  for (const f of SA_FIELDS) $(f).value = a[f] || "";
+  saCur = a.id; saPick = null; saEditing = false;
+  if (tried) check(true);
+  $("locmsg").textContent = "";
+  drawSaved(); drawCta();
+}
+function saLabelOf(sel) { return sel === "other" ? $("saName").value.trim().replace(/\s+/g, " ").slice(0, 24) || "Other" : sel; }
+function drawSaved() {
+  const list = saData.list, cur = saGet(saCur);
+  $("savedBox").hidden = !list.length;
+  $("saChips").innerHTML = list.map(a => '<button type="button" class="sachip' + (a.id === saCur ? " on" : "") + '" data-said="' + esc(a.id) + '" aria-pressed="' + (a.id === saCur) + '"><b>' + esc(a.label) + '</b><small>' + esc((a.caddr || "").split("\n")[0] || a.cname || "") + '</small></button>').join("");
+  $("saActs").hidden = !cur;
+  $("saNow").textContent = cur ? (saSame(cur) ? "Using " + cur.label : "Changed from " + cur.label) : "";
+  $("saDel").textContent = saDelArm ? "Tap again to delete" : "Delete";
+  // which "Save as" button is pressed
+  // untouched: first address defaults to Home; after that a changed or new address is not
+  // saved unless they pick a name, so a one-off address never overwrites Home by mistake
+  const sel = saPick !== null ? saPick : (list.length ? "" : "Home");
+  document.querySelectorAll("#saLabels [data-sl]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.sl === sel)));
+  $("saName").hidden = $("saNameL").hidden = sel !== "other";
+  $("saveBox").hidden = !!(cur && saSame(cur) && saPick === null);   // nothing new to save
+}
+function saSel() { const b = document.querySelector('#saLabels [aria-pressed="true"]'); return b ? b.dataset.sl : ""; }
+function saEnter() {   // the Delivery screen opened
+  saDelArm = 0; $("saMsg").textContent = "";
+  if (saEmpty() && saData.list.length) { const a = saGet(saData.last) || saData.list[0]; saFill(a); return; }
+  if (saCur && !saGet(saCur)) saCur = "";
+  drawSaved();
+}
+function saSaveNow() {   // called once the details pass the checks
+  const was = saGet(saCur);
+  if (!(was && saSame(was) && saPick === null)) {
+    const sel = saSel(), label = saLabelOf(sel);
+    if (sel && label) {
+      const cur = saGet(saCur), lc = label.toLowerCase();
+      // Edit keeps the same entry even if renamed; otherwise a matching name is replaced
+      let a = cur && (saEditing || cur.label.toLowerCase() === lc) ? cur : saData.list.find(x => x.label.toLowerCase() === lc);
+      if (!a) a = { id: "a" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6) };
+      Object.assign(a, saVals(), { label, t: Date.now() });
+      saData.list = [a].concat(saData.list.filter(x => x.id !== a.id && x.label.toLowerCase() !== lc)).slice(0, SA_MAX);
+      saCur = a.id;
+    }
+  }
+  const cur = saGet(saCur);
+  if (cur && saSame(cur)) { saData.last = cur.id; }
+  saPick = null; saEditing = false; saStore(); drawSaved();
+}
+$("saChips").addEventListener("click", e => {
+  const b = e.target.closest("[data-said]"); if (!b) return;
+  const a = saGet(b.dataset.said); if (!a) return;
+  saDelArm = 0; $("saMsg").textContent = "";
+  saFill(a);
+});
+$("saEdit").addEventListener("click", () => {
+  const a = saGet(saCur); if (!a) return;
+  saPick = a.label === "Home" || a.label === "Work" ? a.label : "other"; saEditing = true;
+  if (saPick === "other") $("saName").value = a.label;
+  drawSaved(); $("saveBox").hidden = false;
+  $("saMsg").textContent = "Change the details below, then tap Proceed to update " + a.label + ".";
+  $("caddr").focus(); $("caddr").scrollIntoView({ block: "center", behavior: "smooth" });
+});
+$("saDel").addEventListener("click", () => {
+  const a = saGet(saCur); if (!a) return;
+  if (!saDelArm) { saDelArm = 1; drawSaved(); setTimeout(() => { if (saDelArm) { saDelArm = 0; drawSaved(); } }, 6000); return; }
+  saDelArm = 0;
+  saData.list = saData.list.filter(x => x.id !== a.id);
+  if (saData.last === a.id) saData.last = "";
+  saCur = ""; saPick = null; saEditing = false; saStore();
+  $("saMsg").textContent = a.label + " was deleted from this phone. The details below stay for this order.";
+  drawSaved();
+});
+$("saLabels").addEventListener("click", e => {
+  const b = e.target.closest("[data-sl]"); if (!b) return;
+  saPick = b.dataset.sl; drawSaved(); $("saveBox").hidden = false;
+  if (saPick === "other") $("saName").focus();
+});
+$("saName").addEventListener("input", () => { if (saPick === null) saPick = "other"; });
+for (const id of SA_FIELDS) $(id).addEventListener("input", () => { if (saData.list.length || saCur) drawSaved(); });
+drawSaved();
 /* "Use my location". iPhone needs more care than Android: Safari, Chrome on iPhone and the
    browsers built into other apps can wait for ever, or fail with no reason given. So the
    request is retried once with a quicker, less exact reading, a safety timer always gives
@@ -1941,7 +2071,7 @@ $("cloc").addEventListener("click", () => {
     const { latitude: la, longitude: lo } = pos.coords;
     $("cmap").value = "https://maps.google.com/?q=" + la.toFixed(6) + "," + lo.toFixed(6);
     finish("Location added. Please check it is where you want the delivery.");
-    if (tried) check(true); drawCta();
+    if (tried) check(true); drawCta(); drawSaved();
   };
   const ask = exact => navigator.geolocation.getCurrentPosition(got, err => {
     if (run !== locRun || !open) return;
