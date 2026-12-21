@@ -1968,7 +1968,7 @@ function saFill(a) {
 function saLabelOf(sel) { return sel === "other" ? $("saName").value.trim().replace(/\s+/g, " ").slice(0, 24) || "Other" : sel; }
 function drawSaved() {
   const list = saData.list, cur = saGet(saCur);
-  $("savedBox").hidden = !list.length;
+  $("savedBox").hidden = !list.length && !$("saMsg").textContent;   // keep it open to show "deleted"
   $("saChips").innerHTML = list.map(a => '<button type="button" class="sachip' + (a.id === saCur ? " on" : "") + '" data-said="' + esc(a.id) + '" aria-pressed="' + (a.id === saCur) + '"><b>' + esc(a.label) + '</b><small>' + esc((a.caddr || "").split("\n")[0] || a.cname || "") + '</small></button>').join("");
   $("saActs").hidden = !cur;
   $("saNow").textContent = cur ? (saSame(cur) ? "Using " + cur.label : "Changed from " + cur.label) : "";
