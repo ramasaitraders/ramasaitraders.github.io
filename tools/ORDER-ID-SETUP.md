@@ -1,6 +1,6 @@
 # Order IDs for WhatsApp orders (RST-DDMMYY-NNN)
 
-When a customer taps **Send order on WhatsApp**, the website asks a small
+When a customer taps **Proceed to pay** on the Delivery screen, the website asks a small
 Google Apps Script for the next order ID of the day, for example
 `RST-171226-001`, then `RST-171226-002`. The count restarts at 001 every day
 (India time). The ID goes on the first line of the WhatsApp message and is
@@ -57,7 +57,9 @@ After editing the script, use **Deploy > Manage deployments > Edit (pencil)
 - The **Orders** tab is created by the script on the first order, with
   columns: Time (IST), Order ID, Name, Phone, Order type, Items, Total,
   Address, Map link, Notes.
-- If a customer taps Send again without changing the order, the website
-  reuses the same ID, so a second tap does not skip a number. A number is
-  used up only when a customer taps Send (or Copy), so a customer who taps
-  Send and then does not send the WhatsApp message leaves a gap.
+- The ID is needed before the payment, because it is the payment note in the
+  UPI app. So a row in the Orders tab means that the customer reached the
+  Payment screen, not that they paid: check PhonePe and WhatsApp.
+- If the customer goes back and forth without changing the order, the website
+  reuses the same ID. A changed order gets a new one, and a customer who
+  leaves without sending the WhatsApp message leaves a gap.
