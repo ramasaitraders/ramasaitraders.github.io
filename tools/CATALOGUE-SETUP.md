@@ -77,6 +77,32 @@ The count is the number of orders that included the product, read from the
 badge. The count is refreshed about every 5 minutes. Test orders also count;
 delete their rows in the Orders tab to remove them.
 
+## "Pairs with" column (optional): what the cart suggests
+
+The cart screen shows an **Add a little more** row of small packs. By itself it
+picks products from categories that are not in the cart yet (a dry fruit buyer
+sees spices and seeds; a cloves or masala buyer sees small dry fruit packs),
+in their cheapest pack, at most ₹150 and at most 15% of the items total,
+"Most ordered" products first. Products with "Price on request" or out of stock
+are never shown.
+
+To choose the suggestions yourself, add a **Pairs with** column:
+
+1. Paste the updated [`order-id-apps-script.gs`](order-id-apps-script.gs) into
+   **Extensions > Apps Script** (select all, delete, paste, **Save**).
+2. In the function list, choose **addPairsColumn** and click **Run**. A
+   **Pairs with** column appears at the end of the Catalogue tab.
+3. **Deploy > Manage deployments**, pencil (**Edit**), **Version: New version**,
+   **Deploy**. The web app URL stays the same.
+4. In **Pairs with**, write product names separated by commas, exactly as in
+   the Product column. Example, on the Cloves row: `Cashews, Raisins`.
+
+When Cloves is in a cart, Cashews and Raisins are then suggested first (in
+their cheapest pack, up to ₹150 each), even though they are from another or
+the same category. The automatic picks fill the rest of the row. Until the
+column is added, the row works with the automatic picks only. The limits
+(₹150, 15%, 8 items) are in section 1h of `index.html`.
+
 ## Notes
 
 - The website keeps the last sheet it read in the customer's browser, so a

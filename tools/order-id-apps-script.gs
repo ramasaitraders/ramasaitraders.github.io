@@ -123,6 +123,7 @@ var SETTINGS = 'Settings';
 var CAT_NAMES = ['Dry fruits', 'Nuts and seeds', 'Whole spices', 'Masala and more'];
 var FIXED_COLS = ['Category', 'Product', 'Telugu name', 'Grade'];
 var END_COLS = ['Stock', 'Show on website', 'Photo file'];
+var PAIRS_COL = 'Pairs with';   // optional column: products to suggest in the cart's "Add a little more" row
 var OFFER_COLS = ['Code', 'Offer text', 'Type', 'Value', 'Max discount ₹', 'Minimum items total ₹',
                   'Start date', 'End date', 'Active', 'Show in cart'];
 var OFFER_TYPES = { 'percent off': 'percent', 'flat ₹ off': 'flat', 'free delivery': 'freedelivery' };
@@ -136,9 +137,9 @@ function catalogue_() {
   var head = v[0].map(function (h) { return String(h).trim(); });
   var col = function (name) { return head.map(lc_).indexOf(lc_(name)); };
   var iCat = col('Category'), iName = col('Product'), iTe = col('Telugu name'), iGrade = col('Grade'),
-      iStock = col('Stock'), iShow = col('Show on website'), iPhoto = col('Photo file');
+      iStock = col('Stock'), iShow = col('Show on website'), iPhoto = col('Photo file'), iPairs = col(PAIRS_COL);
   if (iCat < 0 || iName < 0) return { ok: false, error: 'Catalogue tab needs Category and Product columns' };
-  var known = FIXED_COLS.concat(END_COLS).map(lc_);
+  var known = FIXED_COLS.concat(END_COLS, [PAIRS_COL]).map(lc_);
   var packCols = [];
   head.forEach(function (h, i) { if (h && known.indexOf(lc_(h)) < 0) packCols.push(i); });
 
@@ -162,7 +163,8 @@ function catalogue_() {
       packs: packs,
       stock: iStock < 0 ? true : lc_(row[iStock]) !== 'out of stock',
       show: iShow < 0 ? true : lc_(row[iShow]) !== 'no',
-      photo: iPhoto < 0 ? '' : String(row[iPhoto]).trim()
+      photo: iPhoto < 0 ? '' : String(row[iPhoto]).trim(),
+      pairs: iPairs < 0 ? '' : String(row[iPairs]).trim().slice(0, 500)
     });
   }
 
@@ -358,6 +360,27 @@ function makeSettings_(ss) {
   sh.getRange(2, 1).setNote('The badge goes on the products found in the most orders. Out of stock products never get it.');
   sh.setFrozenRows(1);
   sh.autoResizeColumns(1, 2);
+}
+
+/* =====================================================================
+   Run once from the Apps Script editor (select addPairsColumn, press Run).
+   Adds a "Pairs with" column at the end of the Catalogue tab, if it is not
+   there yet. In it, write product names separated by commas, for example
+   on the Cloves row:  Cashews, Raisins
+   Those products are then suggested first in the cart's "Add a little more"
+   row when Cloves is in the cart. Running it again changes nothing.
+   ===================================================================== */
+function addPairsColumn() {
+  var sh = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(CATALOGUE);
+  if (!sh) { console.log('No Catalogue tab. Run setupCatalogue first.'); return; }
+  var last = sh.getLastColumn();
+  var head = sh.getRange(1, 1, 1, last).getValues()[0].map(lc_);
+  if (head.indexOf(lc_(PAIRS_COL)) >= 0) { console.log('The Pairs with column is already there; nothing changed.'); return; }
+  var c = last + 1;
+  sh.getRange(1, c).setValue(PAIRS_COL).setFontWeight('bold').setBackground('#fff0e3')
+    .setNote('Optional. Products to suggest in the cart when this product is in it, separated by commas, e.g. Cashews, Raisins. Use the names exactly as in the Product column.');
+  sh.autoResizeColumn(c);
+  console.log('Added the Pairs with column (column ' + c + ').');
 }
 
 /* Today's website prices and offer, used only by setupCatalogue(). */
