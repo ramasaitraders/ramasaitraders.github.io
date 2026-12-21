@@ -880,11 +880,12 @@ const ABOUT_REVIEW_BUTTON = true;
 
 /* ================================================================
    2. CATEGORIES (tabs across the top), in display order.
+   find: what customers type to see the whole category.
    ================================================================ */
 const CATS = [
-  { id: "dry",    name: "Dry fruits",       icon: "almond" },
-  { id: "nuts",   name: "Nuts and seeds",   icon: "peanut" },
-  { id: "spice",  name: "Whole spices",     icon: "star" },
+  { id: "dry",    name: "Dry fruits",       icon: "almond", find: "dry fruits, fruits" },
+  { id: "nuts",   name: "Nuts and seeds",   icon: "peanut", find: "nuts and seeds, nuts seeds" },
+  { id: "spice",  name: "Whole spices",     icon: "star",   find: "whole spices, spices" },
   { id: "masala", name: "Masala and more",  icon: "heap:#8a4a24" }
 ];
 
@@ -1219,7 +1220,7 @@ const PRODUCTS = [
    words. The Telugu name and the grades are searched as well.
    ================================================================ */
 const SEARCH_WORDS = {
-  "Almonds": "badam pappu", "Cashews": "kaju jeedi pappu jidi pappu cashew nut", "Pistachios": "pista pappu", "Walnuts": "akhrot akrot", "Raisins": "kishmish kismis dry grapes endu draksha",
+  "Almonds": "badam pappu nuts", "Cashews": "kaju jeedi pappu jidi pappu cashew nuts", "Pistachios": "pista pappu nuts", "Walnuts": "akhrot akrot", "Raisins": "kishmish kismis dry grapes endu draksha",
   "Dates": "khajur kharjuram karjuram", "Dry dates (Chuhara)": "kharik endu kharjuram karjuram", "Anjeer (dry figs)": "anjir fig athi pandu", "Dry apricots": "khubani jardalu apricot", "Prunes": "dried plum aloo bukhara",
   "Dried cranberries": "cranberry", "Dry coconut": "kopra copra endu kobbari nariyal", "Makhana (fox nuts)": "phool makhana lotus seeds foxnut", "Mixed dry fruits": "mix dryfruit",
   "Peanuts": "groundnut palli verusanaga moongphali mungfali", "Chironji (Sara pappu)": "charoli sarapappu", "Melon seeds (Magaz)": "magaj kharbuja karbuja", "Pumpkin seeds": "gummadi ginjalu kaddu", "Sunflower seeds": "surajmukhi poddu tirugudu ginjalu",
@@ -1357,6 +1358,14 @@ let cart = {};
 try { cart = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) { cart = {}; }
 for (const k of Object.keys(cart)) if (!OPT[k] || OPT[k].o.out || !(cart[k] > 0)) delete cart[k];
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(cart)); } catch (e) {} };
+/* Values for this tab only (sessionStorage). Browsers built into some apps, and browsers with all
+   cookies blocked, have no storage: a copy in memory keeps the checkout working for the visit. */
+const tabMem = {};
+const tabStore = {
+  get: k => { let v = null; try { v = sessionStorage.getItem(k); } catch (e) {} return v === null && k in tabMem ? tabMem[k] : v; },
+  set: (k, v) => { tabMem[k] = v; try { sessionStorage.setItem(k, v); } catch (e) {} },
+  del: k => { delete tabMem[k]; try { sessionStorage.removeItem(k); } catch (e) {} }
+};
 
 const pic = (p, now) => p.photo ? '<img src="' + esc(p.photo) + '" alt="' + esc(p.name) + '"' + (now ? "" : ' loading="lazy"') + ' data-i="' + p.i + '">' : iconSVG(p.icon);   // now: inside the checkout or the pack sheet, where Safari can leave lazy pictures blank
 document.addEventListener("error", e => { const im = e.target; if (im.tagName === "IMG" && im.dataset.i) { const p = PRODUCTS[im.dataset.i]; im.parentNode.classList.remove("ph0"); im.outerHTML = iconSVG(p.icon); } }, true);
@@ -1475,6 +1484,8 @@ function card(p) {
 /* one spelling for sounds that people write in several ways: baadam, badam; elaichee, elaichi; jeera, jira */
 const sound = s => String(s).toLowerCase().replace(/ee|ii/g, "i").replace(/oo|uu/g, "u").replace(/([bcdgjpst])h/g, "$1").replace(/w/g, "v").replace(/z/g, "j").replace(/([a-z])\1+/g, "$1");
 const extraWords = {}; for (const k in SEARCH_WORDS) extraWords[k.toLowerCase()] = SEARCH_WORDS[k];
+const flat = s => sound(s).replace(/[\s(),]+/g, "").replace(/s$/, "");
+const wholeCat = (c, q) => flat(q).length > 4 && !!c.find && c.find.split(",").some(x => flat(x).startsWith(flat(q)));   // "dry fruits" or "spices" lists the whole category
 const hay = p => sound([p.name, p.te, p.types.map(t => t.type).join(" "), extraWords[p.name.toLowerCase()] || ""].join(" "));
 function drawGrid() {
   const q = $("q").value.trim().toLowerCase(), words = sound(q).split(/[\s,]+/).filter(Boolean);
@@ -1482,7 +1493,7 @@ function drawGrid() {
   const cats = (q || tab === "all") ? CATS : CATS.filter(c => c.id === tab);
   let html = "", any = false;
   for (const c of cats) {
-    const ps = PRODUCTS.filter(p => p.cat === c.id && match(p));
+    const whole = wholeCat(c, q), ps = PRODUCTS.filter(p => p.cat === c.id && (whole || match(p)));
     if (!ps.length) continue; any = true;
     html += '<h2 data-sec="' + c.id + '">' + esc(c.name) + '</h2><div class="grid">' + ps.map(card).join("") + '</div>';
   }
@@ -1824,7 +1835,7 @@ const istParts = () => { const d = new Date(Date.now() + 330 * 60000), p = n => 
   return { day: p(d.getUTCDate()) + p(d.getUTCMonth() + 1) + String(d.getUTCFullYear()).slice(-2), time: p(d.getUTCHours()) + p(d.getUTCMinutes()) + p(d.getUTCSeconds()) }; };
 const localId = () => { const t = istParts(); return "RST-" + t.day + "-T" + t.time; };
 const sameOrder = t => String(t).replace(/^Date: .*$/m, "");
-function savedOid() { try { return JSON.parse(sessionStorage.getItem(OID_KEY) || "null") || {}; } catch (e) { return {}; } }
+function savedOid() { try { return JSON.parse(tabStore.get(OID_KEY) || "null") || {}; } catch (e) { return {}; } }
 function savedId(body) {   // the same order sent again keeps its ID: on the same day, and for three hours when the payment runs past midnight
   const o = savedOid();
   return o.id && sameOrder(o.body) === sameOrder(body) && (o.day === istParts().day || Date.now() - o.t < 3 * 3600e3) ? o.id : "";
@@ -1855,7 +1866,7 @@ async function orderId() {
     clearTimeout(timer);
   }
   if (!id) id = localId();
-  try { sessionStorage.setItem(OID_KEY, JSON.stringify({ body, day: istParts().day, id, t: Date.now() })); } catch (e) {}
+  tabStore.set(OID_KEY, JSON.stringify({ body, day: istParts().day, id, t: Date.now() }));
   return id;
 }
 function showId(id) { $("oid").hidden = false; $("oid").innerHTML = 'Your order ID: <b>' + esc(id) + '</b>. Please mention it when you call us about this order.'; }
@@ -1877,7 +1888,7 @@ const curId = () => { const t = buildText(); return t ? savedId(t) : ""; };
 const CO_KEY = "rst-checkout";
 function coStore() {
   const f = {}; for (const k of SA_FIELDS) f[k] = $(k).value;
-  try { sessionStorage.setItem(CO_KEY, JSON.stringify({ step, sent, paying, promo: promo ? promo.code : "", f, sa: saCur, t: Date.now() })); } catch (e) {}
+  tabStore.set(CO_KEY, JSON.stringify({ step, sent, paying, promo: promo ? promo.code : "", f, sa: saCur, t: Date.now() }));
 }
 function setStep(n) {
   if (n >= 3 && !curId()) n = 2;   // the order changed since its ID was given: details first
@@ -2057,7 +2068,7 @@ function drawDone(t, id, b, upi) {
 function newOrder() {   // after the Done screen: empty cart, back to the shop
   cart = {}; save(); promo = null; $("pcode").value = ""; $("pcode").disabled = false; $("papply").textContent = "Apply"; setPmsg("");
   sent = ""; paying = false; $("cnote").value = "";
-  try { sessionStorage.removeItem(OID_KEY); localStorage.removeItem(SENT_KEY); } catch (e) {}
+  tabStore.del(OID_KEY); try { localStorage.removeItem(SENT_KEY); } catch (e) {}
   $("oid").hidden = true; closeCo(); drawGrid(); drawBar(); window.scrollTo(0, 0);
 }
 let busyNext = false;
@@ -2349,7 +2360,7 @@ let armed = false;
 $("clear").addEventListener("click", () => {
   if (!armed) { armed = true; $("clear").textContent = "Tap again to clear"; setTimeout(() => { armed = false; $("clear").textContent = "Clear cart"; }, 3000); return; }
   armed = false; $("clear").textContent = "Clear cart";
-  cart = {}; save(); sent = ""; paying = false; try { sessionStorage.removeItem(OID_KEY); } catch (e) {} $("oid").hidden = true; drawGrid(); drawBar(); closeCo();
+  cart = {}; save(); sent = ""; paying = false; tabStore.del(OID_KEY); $("oid").hidden = true; drawGrid(); drawBar(); closeCo();
 });
 
 /* Page loaded again in the same tab: put back the details typed and the promo, and reopen the
@@ -2357,7 +2368,7 @@ $("clear").addEventListener("click", () => {
    WhatsApp: start with an empty cart, so the same order is not placed twice by mistake. */
 (() => {
   const st = history.state || {}, back = st.d || st.rstCo || (st.rstSheet || st.rstCart ? 1 : 0); let s = null;
-  try { s = JSON.parse(sessionStorage.getItem(CO_KEY) || "null"); } catch (e) {}
+  try { s = JSON.parse(tabStore.get(CO_KEY) || "null"); } catch (e) {}
   if (!s || !s.f || Date.now() - s.t > 12 * 3600e3) s = null;
   if (!s) { try { if (localStorage.getItem(SENT_KEY) === JSON.stringify(cart)) { cart = {}; save(); } localStorage.removeItem(SENT_KEY); } catch (e) {} }
   else {

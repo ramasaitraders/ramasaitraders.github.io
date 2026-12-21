@@ -13,6 +13,6 @@ Checkout: after View cart the customer goes through four screens: Cart (items, "
 
 Saved addresses (section 1i): on the Delivery screen a customer can save the details as Home, Work or a name of their own, and tap a saved one next time to fill in location, address, name, phone and notes. They are kept only in that browser on that phone (localStorage key `rst-addr-v1`), never sent to the sheet; a new phone or cleared browser data starts empty.
 
-Search box: other names customers type (badam, kaju, elaichi, lavangam and so on) are in section 3b of `index.html`; add words there for a new product.
+Search box: other names customers type (badam, kaju, elaichi, lavangam and so on) are in section 3b of `index.html`; add words there for a new product. The words that list a whole category (dry fruits, spices) are the `find:` part of each category in section 2.
 
 Phones: the page uses only what iOS 13 and Chrome 80 know, or has a fallback (iOS 13 cannot show WebP pictures and gets the drawn icons). `site.webmanifest` and `icon-512.png` give the name and icon for Add to Home screen.
