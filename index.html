@@ -336,7 +336,7 @@ label{display:block;font-size:13.5px;font-weight:700;margin:14px 0 4px}
 .upi{margin-top:16px;padding:14px;border-radius:14px;border:1.5px solid var(--go);background:var(--brandsoft);text-align:center}
 .upi[hidden]{display:none}
 .upi h4{margin:0 0 4px;font-size:16px;color:var(--deep)}
-.upi .qr{width:200px;max-width:70%;margin:10px auto 0;padding:8px;border-radius:10px;background:#fff}
+.upi .qr{position:relative;width:230px;max-width:76%;margin:14px auto 0;padding:10px;border-radius:18px;background:#fff;border:2px solid var(--go);box-shadow:0 0 0 4px var(--brandsoft),0 6px 16px rgba(var(--shrgb),.12)}
 .upi .qr svg{display:block;width:100%;height:auto}
 .paynow{display:flex;align-items:center;justify-content:center;min-height:48px;margin-top:12px;border-radius:12px;background:#fff;border:1.5px solid var(--go);color:var(--go);font-weight:800;font-size:15.5px;text-decoration:none}
 .upi .note{margin:8px 0 0}
@@ -742,16 +742,17 @@ const COD = false;
      buyer sees spices and seeds; a cloves or masala buyer sees small
      dry fruit packs).
    - Each product is offered in its cheapest in-stock pack (usually
-     100 g), only if that pack costs at most maxPrice and at most
-     maxShare of the items total (15% = 0.15). Products with "Price on
-     request" or out of stock never appear.
+     100 g). That pack may cost up to maxShare of the items total
+     (25% = 0.25), never more than maxPrice, and always at least up to
+     floor (so even a one-item cart sees packs up to ₹99). Products
+     with "Price on request" or out of stock never appear.
    - Products named in the "Pairs with" column of the Catalogue tab for
      an item in the cart come first (they may be from the same
      category, and only maxPrice applies to them). Then "Most ordered"
      products, then the rest, taking turns between categories.
    - The row hides itself when nothing fits. show: false turns it off.
    ================================================================ */
-const ADDONS = { show: true, title: "Add a little more", sub: "Small packs that go well with your order", maxPrice: 150, maxShare: 0.15, max: 8 };
+const ADDONS = { show: true, title: "Add a little more", sub: "Small packs that go well with your order", maxPrice: 150, maxShare: 0.25, floor: 99, max: 8 };
 
 /* Test mode: add ?test=1 to the page address. The order then gets a
    TEST ID made on the phone (no number is taken from the Google Sheet
@@ -1521,7 +1522,7 @@ function pickAddons() {
   if (!ADDONS.show) return;
   const s = summary(), inCat = new Set(), inProd = new Set(), pairs = [];
   for (const k of Object.keys(cart)) { const { p } = OPT[k]; inCat.add(p.cat); inProd.add(p.name.toLowerCase()); p.pairs.forEach(n => { if (!pairs.includes(n)) pairs.push(n); }); }
-  const cap = s.total > 0 ? Math.min(ADDONS.maxPrice, s.total * ADDONS.maxShare) : ADDONS.maxPrice;   // no known total (items on request): only maxPrice applies
+  const cap = s.total > 0 ? Math.max(ADDONS.floor || 0, Math.min(ADDONS.maxPrice, s.total * ADDONS.maxShare)) : ADDONS.maxPrice;   // per pack: max(₹99, min(₹150, 25% of items)); no known total (items on request): ₹150
   const small = p => p.opts.filter(o => !o.out && o.price > 0).sort((a, b) => a.price - b.price)[0];   // cheapest in-stock pack
   const taken = new Set(), out = [];
   const take = (p, o) => { taken.add(p.name.toLowerCase()); out.push(o.key); };
@@ -1778,10 +1779,26 @@ function drawPayStep(t, id, b, upi) {
     $("payId").textContent = "UPI ID: " + UPI.id + " (" + UPI.name + ")";
     if ($("qr").dataset.link !== link) {
       $("qr").dataset.link = link;
-      if (typeof qrcode === "function") { const q = qrcode(0, "M"); q.addData(link); q.make(); $("qr").innerHTML = q.createSvgTag({ cellSize: 4, margin: 8, scalable: true }); }
+      if (typeof qrcode === "function") $("qr").innerHTML = qrSvg(link);
       else { $("qr").dataset.link = ""; $("qr").innerHTML = '<p class="note">The QR code could not load. Use the Pay now button or the UPI ID below.</p>'; }
     }
   }
+}
+/* UPI QR with the shop's almond mark in the centre. Error correction H lets
+   about 30% of the code be covered and still scan; the mark covers about 4%
+   (a square one fifth of the code's width). */
+const QR_MARK = '<path d="M60 26c-4 9-3 12 1 15" stroke="#6e4523" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M61 41c7-9 18-10 22-6-4 8-14 12-22 6Z" fill="#2f8f46"/><path d="M46 22C66 36 70 62 56 80c-5 7-13 7-18 0C24 62 28 36 46 22Z" fill="#d9a35a" stroke="#7a3a08" stroke-opacity=".35" stroke-width="2"/><path d="M46 30c-3 16-3 34 1 46M39 42c-2 11-1 22 2 30M53 42c2 11 2 21-1 29" stroke="#7a4a1e" stroke-width="2.4" fill="none" opacity=".5" stroke-linecap="round"/>';
+function qrSvg(link) {
+  const q = qrcode(0, "H"); q.addData(link); q.make();
+  const n = q.getModuleCount(), m = 2, W = n + 2 * m;
+  let d = "";
+  for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (q.isDark(r, c)) d += "M" + (c + m) + " " + (r + m) + "h1v1h-1z";
+  let t = Math.round(n * 0.2); if ((n - t) % 2) t++;   // centre tile, whole modules
+  const x = m + (n - t) / 2, pad = t * 0.14;
+  return '<svg viewBox="0 0 ' + W + ' ' + W + '" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="' + W + '" height="' + W + '" fill="#fff"/>' +
+    '<path d="' + d + '" fill="#2d261f" shape-rendering="crispEdges"/>' +
+    '<rect x="' + (x - 0.35) + '" y="' + (x - 0.35) + '" width="' + (t + 0.7) + '" height="' + (t + 0.7) + '" rx="' + (t * 0.24) + '" fill="#fff" stroke="#2f8f46" stroke-width="0.45"/>' +
+    '<svg x="' + (x + pad) + '" y="' + (x + pad) + '" width="' + (t - 2 * pad) + '" height="' + (t - 2 * pad) + '" viewBox="18 18 68 68">' + QR_MARK + '</svg></svg>';
 }
 function drawDone(t, id, b, upi) {
   const f = form();

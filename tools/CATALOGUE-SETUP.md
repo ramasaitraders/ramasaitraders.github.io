@@ -82,7 +82,7 @@ delete their rows in the Orders tab to remove them.
 The cart screen shows an **Add a little more** row of small packs. By itself it
 picks products from categories that are not in the cart yet (a dry fruit buyer
 sees spices and seeds; a cloves or masala buyer sees small dry fruit packs),
-in their cheapest pack, at most ₹150 and at most 15% of the items total,
+in their cheapest pack: up to 25% of the items total, never above ₹150, and always at least up to ₹99,
 "Most ordered" products first. Products with "Price on request" or out of stock
 are never shown.
 
@@ -101,7 +101,7 @@ When Cloves is in a cart, Cashews and Raisins are then suggested first (in
 their cheapest pack, up to ₹150 each), even though they are from another or
 the same category. The automatic picks fill the rest of the row. Until the
 column is added, the row works with the automatic picks only. The limits
-(₹150, 15%, 8 items) are in section 1h of `index.html`.
+(₹99 floor, ₹150, 25%, 8 items) are in section 1h of `index.html`.
 
 ## Notes
 
