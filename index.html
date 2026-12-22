@@ -333,6 +333,7 @@ body.lock .bar{visibility:hidden}
 .ocard.on button{background:#fff;color:var(--go)}
 #pcodeBox label{font-size:13px;color:var(--mute)}
 .pmsg.ok{color:var(--go);font-weight:600}
+.pmsg.wait{font-weight:600}
 .pmsg.bad{color:var(--red)}
 label{display:block;font-size:13.5px;font-weight:700;margin:14px 0 4px}
 .in{width:100%;padding:10px 12px;font-size:16px;border:1.5px solid var(--line);border-radius:10px;background:var(--field)}
@@ -853,10 +854,11 @@ const TESTIMONIALS = [
             "flat"    (value = ₹ off)
             "freedelivery" (no delivery charge)
    minCart: smallest items total for the code to work (0 = any).
+   The page adds minCart and maxOff to the offer text by itself.
    from / until: "YYYY-MM-DD", both days included. "" = no limit.
    ================================================================ */
 const PROMOS = [
-  { code: "LAUNCH10", label: "Launching offer: 10% off", type: "percent", value: 10, maxOff: 0, minCart: 0, from: "", until: "" },
+  { code: "LAUNCH10", label: "Launching offer: 10% off", type: "percent", value: 10, maxOff: 100, minCart: 500, from: "", until: "2027-01-31" },
   // { code: "INTRO10", label: "Intro offer: 10% off", type: "percent", value: 10, maxOff: 100, minCart: 0, from: "2027-01-01", until: "2027-01-31" },
   // { code: "FLAT50", label: "₹50 off on orders above ₹500", type: "flat", value: 50, minCart: 500, from: "", until: "" },
   // { code: "FREEDEL", label: "Free delivery on any order", type: "freedelivery", minCart: 0, from: "", until: "" },
@@ -1413,10 +1415,15 @@ const today = new Date(Date.now() + 330 * 60000).toISOString().slice(0, 10);   /
 const isLive = x => x && x.code && (!x.from || today >= x.from) && (!x.until || today <= x.until);
 let livePromos = PROMOS.filter(isLive);
 const findPromo = code => livePromos.find(x => x.code.toUpperCase() === String(code).trim().toUpperCase());
+/* an offer's smallest order and largest discount, for the customer to read; "" when the offer text already gives the amount */
+const saysAmount = (x, n) => new RegExp("(^|\\D)" + n + "(\\D|$)").test(String(x.label || "").replace(/,/g, ""));
+const offerMin = x => x.minCart && !saysAmount(x, x.minCart) ? inr(x.minCart) : "";
+const offerMax = x => x.type === "percent" && x.maxOff && !saysAmount(x, x.maxOff) ? inr(x.maxOff) : "";
+const offerTerms = x => [offerMin(x) && "on orders of " + offerMin(x) + " and above", offerMax(x) && "up to " + offerMax(x) + " off"].filter(Boolean).join(", ").replace(/^./, c => c.toUpperCase());
 const TRUCK = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M3 6h11v9H3zM14 9h4l3 3v3h-7zM6.5 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4Zm11 0a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z"/></svg>';
 function drawTicker() {
 const shownPromos = livePromos.filter(x => x.show !== false);
-const promoText = shownPromos.length ? " · " + shownPromos.map(x => (x.label || x.code) + " with code " + x.code).join(" · ") : "";
+const promoText = shownPromos.length ? " · " + shownPromos.map(x => (x.label || x.code) + (offerMax(x) ? " up to " + offerMax(x) : "") + (offerMin(x) ? " on orders of " + offerMin(x) + " and above" : "") + " with code " + x.code).join(" · ") : "";
 /* the strip text is built from DELIVERY and PROMOS; it repeats so the scroll fills wide screens and loops without a gap */
 const tickText = TRUCK + esc("Free home delivery in Vijayawada on orders of " + inr(DELIVERY.freeFrom) + " and above" + promoText);
 $("trail").innerHTML = '<span>' + tickText + '</span>' + ('<span aria-hidden="true">' + tickText + '</span>').repeat(7);
@@ -1694,7 +1701,7 @@ function drawBill() {
   $("nudge").hidden = !b.nudge; $("nudge").textContent = b.nudge || ""; $("nudge").className = "nudge" + (b.nudgeOk ? " ok" : "");
   $("delNote").hidden = !b.delNote; $("delNote").textContent = b.delNote ? DELIVERY.note : "";
   $("totalNote").textContent = s.onReq ? s.onReq + (s.onReq === 1 ? " item has" : " items have") + " no price yet. The shop will confirm the final amount on WhatsApp." : "The shop will confirm the final amount on WhatsApp.";
-  $("promoBox").hidden = !livePromos.length; drawOffers();
+  $("promoBox").hidden = !livePromos.length; drawOffers(); drawPromo(b);
   drawPay(b); drawCta();
 }
 
@@ -1706,12 +1713,12 @@ function bill() {
   const s = summary(), known = !s.onReq;
   const rows = [];
   rows.push({ label: "Items total", text: known ? inr(s.total) : (s.total ? inr(s.total) + " + " + s.onReq + " on request" : "Price on request") });
-  let disc = 0, freeDel = false, nudge = "", nudgeOk = false;
+  let disc = 0, freeDel = false, nudge = "", nudgeOk = false, offShort = 0;
   if (promo) {
     const short = known && promo.minCart && s.total < promo.minCart;
     const pl = (promo.label ? promo.label.split(":")[0] + " (" + promo.code + ")" : "Promo " + promo.code);
     const wl = promo.code + (promo.type === "percent" ? " " + promo.value + "% off" : "");
-    if (short) rows.push({ label: pl, wlabel: wl, text: "add " + inr(promo.minCart - s.total) + " more to use" });
+    if (short) { offShort = promo.minCart - s.total; rows.push({ label: pl, wlabel: wl, text: "add " + inr(offShort) + " more to use" }); }
     else if (promo.type === "freedelivery") { freeDel = true; rows.push({ label: pl, wlabel: wl, text: "free delivery", off: true }); }
     else if (!known) rows.push({ label: pl, wlabel: wl, text: promo.type === "percent" ? promo.value + "% off when the shop confirms prices" : "shop will apply when it confirms prices", wtext: "applies on confirmed prices", off: true });
     else {
@@ -1731,7 +1738,7 @@ function bill() {
     else nudge = "Add items worth " + inr(DELIVERY.freeFrom - s.total) + " more for free delivery.";
   }
   const delNote = !freeDel && (payLater || !known);
-  return { rows, nudge, nudgeOk, payLater, delNote, amount: known ? s.total - disc : 0, totalLabel: payLater ? "To pay (without delivery charges)" : "To pay", totalText: known ? inr(s.total - disc) : "Shop will confirm" };
+  return { rows, nudge, nudgeOk, payLater, delNote, disc, freeDel, offShort, amount: known ? s.total - disc : 0, totalLabel: payLater ? "To pay (without delivery charges)" : "To pay", totalText: known ? inr(s.total - disc) : "Shop will confirm" };
 }
 /* payment: UPI (pay now) or cash on delivery */
 let payTouched = false;
@@ -2312,16 +2319,22 @@ $("cloc").addEventListener("click", () => {
   }, exact ? { enableHighAccuracy: true, timeout: 12000, maximumAge: 60000 } : { enableHighAccuracy: false, timeout: 10000, maximumAge: 300000 });
   try { ask(true); } catch (e) { finish(locFailText(2)); }   // called straight from the tap, as iPhone expects
 });
-function setPmsg(t, cls) { $("pmsg").textContent = t; $("pmsg").className = "pmsg" + (cls ? " " + cls : ""); }
+function setPmsg(t, cls) { if ($("pmsg").textContent !== t) $("pmsg").textContent = t; $("pmsg").className = "pmsg" + (cls ? " " + cls : ""); }
 function drawOffers() {
   const shownPromos = livePromos.filter(x => x.show !== false);
   $("pcodeBox").hidden = livePromos.length === shownPromos.length;
   redraw($("offers"), () => { $("offers").innerHTML = shownPromos.map(x => { const on = promo && promo.code === x.code;
-    return '<div class="ocard' + (on ? ' on' : '') + '"><div class="otx"><span class="ocode">' + esc(x.code) + '</span><span class="olab">' + esc(x.label || "") + '</span></div><button type="button" data-offer="' + esc(x.code) + '" aria-label="' + (on ? "Remove code " : "Apply code ") + esc(x.code) + '">' + (on ? "Remove" : "Apply") + '</button></div>'; }).join(""); });
+    return '<div class="ocard' + (on ? ' on' : '') + '"><div class="otx"><span class="ocode">' + esc(x.code) + '</span><span class="olab">' + esc(x.label || "") + '</span>' + (offerTerms(x) ? '<span class="olab">' + esc(offerTerms(x)) + '</span>' : "") + '</div><button type="button" data-offer="' + esc(x.code) + '" aria-label="' + (on ? "Remove code " : "Apply code ") + esc(x.code) + '">' + (on ? "Remove" : "Apply") + '</button></div>'; }).join(""); });
+}
+function drawPromo(b) {   // what the entered code does for this cart, kept up to date as the cart changes
+  if (!promo) return;
+  if (b.offShort) setPmsg("Add items worth " + inr(b.offShort) + " more to get this offer.", "wait");
+  else if (b.disc || b.freeDel) setPmsg(promo.code + " applied. " + (b.disc ? "You save " + inr(b.disc) + "." : "Delivery is free."), "ok");
+  else setPmsg("The shop will apply " + promo.code + " when it confirms the prices.", "ok");
 }
 function applyPromo(p) {
   promo = p; $("pcode").value = p.code; $("pcode").disabled = true; $("papply").textContent = "Remove";
-  setPmsg((p.label || p.code) + " applied.", "ok"); drawBill(); drawOffers();
+  drawBill();
 }
 function clearPromo() { promo = null; $("pcode").value = ""; $("pcode").disabled = false; $("papply").textContent = "Apply"; setPmsg(""); drawBill(); drawOffers(); }
 $("offers").addEventListener("click", e => { const b = e.target.closest("[data-offer]"); if (!b) return;
@@ -2375,7 +2388,7 @@ $("clear").addEventListener("click", () => {
     for (const k of SA_FIELDS) $(k).value = String(s.f[k] || "");
     saCur = saGet(s.sa) ? s.sa : ""; sent = String(s.sent || ""); paying = s.paying === true;
     promo = s.promo && findPromo(s.promo) || null;
-    if (promo) { $("pcode").value = promo.code; $("pcode").disabled = true; $("papply").textContent = "Remove"; setPmsg((promo.label || promo.code) + " applied.", "ok"); }
+    if (promo) { $("pcode").value = promo.code; $("pcode").disabled = true; $("papply").textContent = "Remove"; drawPromo(bill()); }
   }
   drawTabs(); drawGrid(); drawBar();
   const want = s && Object.keys(cart).length ? s.step : 0;
