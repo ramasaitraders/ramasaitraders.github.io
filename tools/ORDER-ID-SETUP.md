@@ -28,6 +28,10 @@ So an order that nobody paid for never gets into **Orders**.
 A typed number alone proves nothing, because anyone can type 12 digits. Pack
 only after you have seen the money.
 
+When the **Address** starts with **Deliver to:**, the customer ordered for
+someone else. **Name** and **Phone** are the customer who pays; give the rider
+the name and number after "Deliver to:".
+
 **Not paid yet** needs a look only for rows that say **Says paid** or **Price
 asked**, or when money arrives in PhonePe and no order matches it (the payment
 note is the order ID). Set **Payment** to **Paid** there and the row moves to
