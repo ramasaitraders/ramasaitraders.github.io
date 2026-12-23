@@ -50,7 +50,7 @@ never empty.
 | Column | What to enter |
 | --- | --- |
 | Code | What the customer types or taps, e.g. LAUNCH10 (letters, numbers, - or _) |
-| Offer text | Shown in the moving offer line and in the cart. The website adds the minimum order and the maximum discount by itself, unless the text already gives the amount. |
+| Offer text | Shown in the moving offer line and in the cart. In the moving line the website adds the minimum order and the maximum discount by itself, unless the text already gives the amount. |
 | Type | Dropdown: **Percent off**, **Flat ₹ off**, **Free delivery** |
 | Value | Percent, or rupees. Blank for Free delivery. |
 | Max discount ₹ | Upper limit for Percent off. Blank: no limit. |
@@ -61,6 +61,11 @@ never empty.
 
 If the sheet cannot be read, the website uses the copy of LAUNCH10 in section 1c of
 `index.html`, so keep its minimum, maximum and end date the same as here.
+
+In the cart each offer has a **T&C** button. The website writes these terms and
+conditions from the columns above, so they always match what the offer does. An
+offer that does not fit the cart yet says there how much is missing; the bill
+shows an offer only when it takes money off.
 
 To end the launch offer: set **Active** of LAUNCH10 to **No**. To start a new
 offer: add a row, or set **Active** of one of the prepared rows (INTRO10,
