@@ -468,18 +468,19 @@ body.lock .wafab{visibility:hidden}
 .co[hidden]{display:none}
 .co button,.co a{-webkit-tap-highlight-color:transparent}
 .cowrap{width:100%;max-width:600px;margin:0 auto;padding-left:16px;padding-right:16px;padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
-/* brown band as on the shop page; the logo's almond travels along the line from step to step */
-.cotop{flex:none;position:relative;z-index:2;padding-top:env(safe-area-inset-top);border-radius:0 0 22px 22px;background:var(--hd1);color:#fff;box-shadow:0 4px 16px rgba(var(--shrgb),.18)}
-.cohead{display:flex;flex-wrap:wrap;align-items:center;gap:0 12px;padding-top:10px;padding-bottom:12px}
+/* brown band as on the shop page; the logo's almond travels along the line from step to step. On phones the band is one
+   slim row: the title already names the step, so the names under the line stay for screen readers only */
+.cotop{flex:none;position:relative;z-index:2;padding-top:env(safe-area-inset-top);border-radius:0 0 16px 16px;background:var(--hd1);color:#fff;box-shadow:0 4px 16px rgba(var(--shrgb),.18)}
+.cohead{display:flex;align-items:center;gap:12px;padding-top:8px;padding-bottom:8px}
 .coback{position:relative;flex:none;width:40px;height:40px;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,.14);color:#fff;display:grid;place-items:center;transition:background-color .15s}
 .coback::after{content:"";position:absolute;top:-4px;right:-4px;bottom:-4px;left:-4px}
 .coback svg{width:20px;height:20px}
-.cotitle{flex:1}
-.cotitle h3{margin:0;font-size:19px;font-weight:600;line-height:1.25}
-.cotitle small{display:block;color:rgba(255,255,255,.84);font-size:13px;line-height:1.35;white-space:nowrap}
+.cotitle{flex:1;min-width:0}
+.cotitle h3{margin:0;font-size:17px;font-weight:600;line-height:1.3}
+.cotitle small{display:block;color:rgba(255,255,255,.84);font-size:12.5px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cotitle small:empty{display:none}
 #coTitle:focus{outline:0}
-.track{--s:1;position:relative;flex:1 0 100%;margin-top:14px}
+.track{--s:1;position:relative;flex:0 0 340px}
 .track ol{display:flex;list-style:none;margin:0;padding:0}
 .track li{position:relative;flex:1;padding-top:32px;text-align:center;font-size:12.5px;line-height:1.3;color:rgba(255,255,255,.78)}
 .track li::before{content:"";position:absolute;top:8px;left:50%;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:var(--hd1);box-shadow:0 0 0 2px #a98d72}
@@ -491,9 +492,21 @@ body.lock .wafab{visibility:hidden}
 .tmark svg{width:19px;height:25px}
 .track.fin .tmark{visibility:hidden}
 @media(prefers-reduced-motion:no-preference){.tline i{transition:width .5s cubic-bezier(.35,.75,.3,1)}.tmark{transition:left .5s cubic-bezier(.35,.75,.3,1)}}
-@media(min-width:700px){.cohead{flex-wrap:nowrap;padding-top:16px;padding-bottom:13px}.track{flex:0 0 372px;margin-top:0}}
+@media(min-width:700px) and (min-height:481px){.cohead{padding-top:12px;padding-bottom:10px}.cotitle h3{font-size:19px}.cotitle small{font-size:13px}}
+@media(max-width:699px),(max-height:480px){
+  .track{flex-basis:98px}
+  .track ol{justify-content:space-between}
+  .track li{flex:0 0 26px;height:26px;padding:0}
+  .track li span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .track li::before{top:9px;width:8px;height:8px;margin-left:-4px}
+  .track li.ok::before{top:5px;width:16px;height:16px;margin-left:-8px}
+  .tline{left:13px;right:13px}
+  .tmark{top:0;left:calc((var(--s) - 1)*(50% - 13px));width:26px;height:26px;margin:0}
+  .tmark svg{width:15px;height:20px}
+}
+@media(max-width:350px){.cohead{gap:8px}.track{flex-basis:74px}}
 
-.cobody{flex:1;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:14px 0 18px}
+.cobody{flex:1;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:12px 0 18px}
 .cs[hidden]{display:none}
 .co:not([data-step="1"]) .coside{display:none}
 .cocard{min-width:0;margin:0 0 14px;padding:16px;background:var(--card);border:1px solid var(--cardline);border-radius:18px}
@@ -503,14 +516,16 @@ body.lock .wafab{visibility:hidden}
 
 /* step 1: items */
 .cart{padding:2px 16px 0}
-.line{display:grid;grid-template-columns:56px minmax(0,1fr) auto;grid-template-areas:"pic name step" "pic meta amt";column-gap:12px;row-gap:3px;padding:14px 0;border-bottom:1px solid var(--line)}
-.line .pic{grid-area:pic;width:56px;align-self:start}
-.line .l{grid-area:name;align-self:center;font-weight:600;line-height:1.3}
-.line .m{grid-area:meta;color:var(--mute);font-size:13.5px;line-height:1.4}
+.line{display:flex;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line)}
+.line .pic{flex:none;width:56px}
+.line .lt{flex:1;min-width:0;padding:0 12px}
+.line .l{display:block;font-weight:600;line-height:1.3}
+.line .m{display:block;color:var(--mute);font-size:13.5px;line-height:1.4}
 .line .m small{display:block;font-size:13px}
-.line .step{grid-area:step;justify-self:end}
-.line .amt{grid-area:amt;justify-self:end;font-weight:600}
+.line .lr{flex:none;display:flex;flex-direction:column;align-items:flex-end}
+.line .amt{margin-top:1px;font-weight:600}
 .line .amt small{font-weight:400;font-size:13px;color:var(--mute)}
+@media(max-width:350px){.line .pic{width:48px}.line .lt{padding:0 10px}}
 .co .step{height:34px;border:1px solid var(--dash);background:var(--brandsoft);color:var(--go);font-weight:600}
 .co .step button{position:relative;width:36px;height:32px;color:var(--go);font-size:19px}
 .co .step button::after{content:"";position:absolute;top:-6px;right:0;bottom:-6px;left:0}
@@ -530,24 +545,26 @@ body.lock .wafab{visibility:hidden}
 .fd .fdbar i{display:block;height:100%;border-radius:3px;background:var(--brand)}
 .fd.ok{background:var(--leafsoft);color:var(--leaf)}
 
-/* "Add a little more" */
-.addons{margin:0 0 18px}
+/* "You may also like": small tiles, the plus sits on the corner of the picture */
+.addons{margin:0 0 16px}
 .addons[hidden]{display:none}
 .ahead{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .asub{margin:1px 0 0;color:var(--mute);font-size:13.5px}
-.arow{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x proximity;margin:0 -16px;padding:12px 16px 2px;scroll-padding:0 16px;scrollbar-width:none;overscroll-behavior-x:contain}
+.arow{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x proximity;margin:0 -16px;padding:10px 16px 2px;scroll-padding:0 16px;scrollbar-width:none;overscroll-behavior-x:contain}
 .arow::-webkit-scrollbar{display:none}
-.arow::after{content:"";flex:0 0 6px}
-@media(min-width:600px){.arow{margin:0;padding-left:0;padding-right:0;scroll-padding:0}.arow::after{display:none}}
-.aon{position:relative;flex:0 0 138px;scroll-snap-align:start;display:flex;flex-direction:column;padding:8px;background:var(--card);border:1px solid var(--cardline);border-radius:16px}
-.aon .pic{border-radius:10px}
-.aon .an{font-weight:600;font-size:14px;line-height:1.25;margin:8px 2px 0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.5em}
-.aon .ap{font-size:12.5px;color:var(--mute);margin:2px 2px 0}
-.aon .af{display:flex;align-items:center;justify-content:space-between;gap:4px;margin-top:auto;padding:8px 0 0 2px}
-.aon .af b{font-weight:600}
-.co .add{height:34px;min-width:56px;padding:0 8px;border:1px solid var(--go);font-size:13px;font-weight:600;box-shadow:none}
-.aon .step button{width:26px}.aon .step span{min-width:16px}
-.aon .topb{top:12px;left:12px;font-size:10.5px;font-weight:600;padding:2px 7px}
+.arow::after{content:"";flex:0 0 2px}
+@media(min-width:600px){.arow{margin:0;padding-left:0;padding-right:0;scroll-padding:0}}
+.aon{position:relative;flex:0 0 92px;scroll-snap-align:start}
+.aon .pic{position:relative;border:1px solid var(--cardline);border-radius:14px}
+.aon b{display:block;margin-top:6px;font-size:14px;font-weight:600;line-height:1.35}
+.aon .an{font-size:13px;font-weight:500;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.aon .ap{font-size:12px;line-height:1.35;color:var(--mute)}
+.aon .add,.aon .step{position:absolute;z-index:1;top:-6px;right:-6px;height:34px;border:1px solid var(--dash);border-radius:11px;box-shadow:0 2px 6px rgba(var(--shrgb),.14)}
+.aon .add{width:34px;min-width:0;padding:0;background:var(--card);display:grid;place-items:center}
+.aon .add::after{content:"";position:absolute;top:-6px;right:-6px;bottom:-6px;left:-6px}
+.aon .add svg{width:18px;height:18px}
+.aon .step button{width:30px}.aon .step span{min-width:16px}
+.aon .topb{top:auto;bottom:4px;left:4px;padding:1px 6px;font-size:10.5px;font-weight:600;white-space:nowrap}
 
 /* offers, drawn as a coupon with a tear-off stub. The foot says what the offer does for this cart, or what is missing; its button opens the terms */
 .ocard{margin:12px 0 0;border:1px solid var(--dash);border-radius:12px;background:var(--field);overflow:hidden}
@@ -557,7 +574,7 @@ body.lock .wafab{visibility:hidden}
 .ostub svg{width:26px;height:26px}
 .otx{flex:1;display:flex;flex-direction:column;justify-content:center;gap:2px;padding:11px 0 11px 12px}
 .ocode{font-weight:600;letter-spacing:.04em}
-.olab{font-size:13px;line-height:1.4;color:var(--mute)}
+.olab{font-size:13px;line-height:1.4;color:var(--mute);text-wrap:balance}
 .ocard button{flex:none;border:0;background:none;color:var(--go);font-weight:600}
 .otop button{min-height:48px;padding:0 14px 0 10px}
 .ofoot{display:flex;align-items:center;border-top:1px dashed var(--dash);font-size:13px;line-height:1.4;color:var(--mute)}
@@ -647,11 +664,13 @@ fieldset.cocard .payopts{clear:both;padding-top:10px}
 .num{flex:none;width:26px;height:26px;border-radius:50%;background:var(--hd1);color:#fff;font-size:14px;font-weight:600;display:grid;place-items:center}
 .upi[hidden]{display:none}
 .pgrid{text-align:center}
+.pgrid .note{text-wrap:balance}
 .qr{width:240px;width:clamp(200px,34vh,256px);max-width:100%;margin:14px auto 0;padding:3px;border:1.5px solid var(--dash);border-radius:20px;overflow:hidden;background:#fff}
 .qr svg{display:block;width:100%;height:auto}
-.payapps{display:grid;grid-template-columns:repeat(auto-fit,minmax(4.9em,1fr));gap:8px;margin-top:10px;font-size:14px}
+.payapps{display:grid;grid-template-columns:repeat(auto-fit,minmax(4.75em,1fr));gap:8px 6px;margin-top:10px;font-size:14px}
 .payapps[hidden]{display:none}
 .payapps a{display:flex;align-items:center;justify-content:center;min-height:48px;padding:4px 2px;border-radius:12px;border:1px solid var(--go);color:var(--go);font-weight:600;line-height:1.15;text-align:center;text-decoration:none}
+@media(max-width:380px){.payapps{font-size:13.5px}}
 @media(max-width:359px){.payapps{grid-template-columns:1fr 1fr}}
 .upirow{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px;padding:10px 10px 10px 14px;border-radius:14px;background:var(--bg);text-align:start}
 .upirow small{display:block;color:var(--mute);font-size:13px;line-height:1.35}
@@ -707,7 +726,7 @@ body.co-on>*:not(.co){visibility:hidden}
   .cogrid{display:grid;grid-template-columns:minmax(0,1fr) 348px;gap:22px;align-items:start}
   .co:not([data-step="4"]) .coside{display:block;position:-webkit-sticky;position:sticky;top:0}
   .co[data-step="4"] .cogrid{display:block;max-width:600px;margin:0 auto}
-  .aon{flex-basis:146px}
+  .aon{flex-basis:108px}
   .cobar{padding:0;border:0;background:none}
   .cobar .cowrap{max-width:none;padding:0}
   .coside .cobar{margin:14px 0 12px}
@@ -719,11 +738,11 @@ body.co-on>*:not(.co){visibility:hidden}
 }
 /* iPhones before iOS 14.5 and Chrome before 84 ignore gap in flex rows: the script then sets .nogap and margins do the same job */
 .nogap .tabs>*+*,.nogap .promo>*+*,.nogap .row2>*+*,.nogap .sachips>*+*,.nogap .arrows>*+*{margin-left:8px}
-.nogap .shead>*+*:not(.x),.nogap .arow>*+*,.nogap .popt>*+*,.nogap .upirow>*+*,.nogap .saacts>*+*,.nogap .cohead>*+*:not(.track),.nogap .tgrid>*+*,.nogap .rsum>*+*,.nogap .ch>*+*,.nogap .ahead>*+*,.nogap .addpic>label~*{margin-left:10px}
+.nogap .shead>*+*:not(.x),.nogap .arow>*+*,.nogap .popt>*+*,.nogap .upirow>*+*,.nogap .saacts>*+*,.nogap .cohead>*+*,.nogap .tgrid>*+*,.nogap .rsum>*+*,.nogap .ch>*+*,.nogap .ahead>*+*,.nogap .addpic>label~*{margin-left:10px}
 .nogap .corow>.ctal:not(:empty)~*,.nogap .brow>*+*,.nogap .tot>*+*{margin-left:14px}
 .nogap .tab svg,.nogap h2::before,.nogap .trail svg,.nogap .cta svg,.nogap .wabtn svg,.nogap .acall svg,.nogap .locbtn svg,.nogap .more svg,.nogap .fd>svg,.nogap .tver svg,.nogap .addpic label svg{margin-right:8px}
 .nogap .tab .n{margin-left:6px}.nogap .salabels>*,.nogap .rhead>*,.nogap .rnew>*{margin:0 10px 10px 0}.nogap .payopts>*+*{margin-top:8px}.nogap .otx>*+*{margin-top:2px}.nogap .fd .fdbar{margin-top:8px}
-@media(min-width:700px){.nogap .cohead>.track{margin-left:12px}}
+
 </style>
 </head>
 <body>
@@ -819,7 +838,7 @@ body.co-on>*:not(.co){visibility:hidden}
       <div class="cotitle"><h3 id="coTitle" tabindex="-1">Your cart</h3><small id="coSub"></small></div>
       <div class="track" id="coTrack">
         <span class="tline" aria-hidden="true"><i></i></span>
-        <ol id="coSteps" aria-label="Checkout steps"><li data-s="1">Cart</li><li data-s="2">Delivery</li><li data-s="3">Payment</li></ol>
+        <ol id="coSteps" aria-label="Checkout steps"><li data-s="1"><span>Cart</span></li><li data-s="2"><span>Delivery</span></li><li data-s="3"><span>Payment</span></li></ol>
         <span class="tmark" id="coMark" aria-hidden="true"></span>
       </div>
     </div>
@@ -827,7 +846,7 @@ body.co-on>*:not(.co){visibility:hidden}
   <div class="cobody" id="coBody">
     <div class="cowrap cogrid">
       <div class="comain">
-      <!-- step 1: cart, add-ons, offers -->
+      <!-- step 1: cart, suggestions, offers -->
       <section class="cs" data-step="1">
         <div class="cocard cart">
           <div id="lines"></div>
@@ -839,7 +858,7 @@ body.co-on>*:not(.co){visibility:hidden}
         <p class="fd" id="nudge" hidden></p>
         <div class="addons" id="addons" hidden>
           <div class="ahead">
-            <div><h4 class="ch" id="addTitle">Add a little more</h4><p class="asub" id="addSub">Small packs that go well with your order</p></div>
+            <div><h4 class="ch" id="addTitle">You may also like</h4><p class="asub" id="addSub" hidden></p></div>
             <span class="arrows" id="addArrows" hidden></span>
           </div>
           <div class="arow" id="arow" role="list" aria-labelledby="addTitle"></div>
@@ -1048,8 +1067,9 @@ const UPI = { id: "9440582082-3@ibl", name: "Murali Krishna Murthy Chalavadi", l
 const COD = false;
 
 /* ================================================================
-   1h. "ADD A LITTLE MORE" ROW (cart screen)
+   1h. "YOU MAY ALSO LIKE" ROW (cart screen)
    A sideways row of small last-minute packs under the cart items.
+   sub is an optional line under the title.
    - Never shows a category that is already in the cart (a dry fruit
      buyer sees spices and seeds; a cloves or masala buyer sees small
      dry fruit packs).
@@ -1064,7 +1084,7 @@ const COD = false;
      products, then the rest, taking turns between categories.
    - The row hides itself when nothing fits. show: false turns it off.
    ================================================================ */
-const ADDONS = { show: true, title: "Add a little more", sub: "Small packs that go well with your order", maxPrice: 150, maxShare: 0.25, floor: 99, max: 8 };
+const ADDONS = { show: true, title: "You may also like", sub: "", maxPrice: 150, maxShare: 0.25, floor: 99, max: 8 };
 
 /* Test mode: add ?test=1 to the page address. The order then gets a
    TEST ID made on the phone (no number is taken from the Google Sheet
@@ -2112,18 +2132,19 @@ function drawCart() {
   if (!keys.length) { closeCo(); return; }
   redraw($("lines"), () => { $("lines").innerHTML = keys.map(k => {
     const { p, o } = OPT[k], q = cart[k];
-    return '<div class="line"><span class="pic' + (p.photo ? ' ph0' : '') + '">' + pic(p, true) + '</span><span class="l">' + esc(p.name) + '</span>' +
-      '<span class="m">' + esc((p.types.length > 1 ? o.type + ", " : "") + o.pack) + (o.price && q > 1 ? '<small>' + inr(o.price) + ' each</small>' : '') + '</span>' +
-      stepper(q, "k:" + k, p.name + " " + o.pack) + '<span class="amt">' + (o.price ? inr(o.price * q) : '<small>Price on request</small>') + '</span></div>';
+    return '<div class="line"><span class="pic' + (p.photo ? ' ph0' : '') + '">' + pic(p, true) + '</span><div class="lt"><span class="l">' + esc(p.name) + '</span>' +
+      '<span class="m">' + esc((p.types.length > 1 ? o.type + ", " : "") + o.pack) + (o.price && q > 1 ? '<small>' + inr(o.price) + ' each</small>' : '') + '</span></div>' +
+      '<div class="lr">' + stepper(q, "k:" + k, p.name + " " + o.pack) + '<span class="amt">' + (o.price ? inr(o.price * q) : '<small>Price on request</small>') + '</span></div></div>';
   }).join(""); });
   drawAddons();
   drawBill();
 }
 
-/* "Add a little more": the list is chosen when the cart screen opens and
+/* "You may also like": the list is chosen when the cart screen opens and
    kept while the customer is on it, so the row does not jump about as
    they add things; it is chosen again the next time the screen opens. */
 let addonKeys = [];
+const PLUS = '<svg viewBox="0 0 16 16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M8 3v10M3 8h10"/></svg>';
 function pickAddons() {
   addonKeys = [];
   if (!ADDONS.show) return;
@@ -2153,10 +2174,10 @@ function drawAddons() {
   const at = $("arow").scrollLeft;
   redraw($("arow"), () => { $("arow").innerHTML = ks.map(k => {
     const { p, o } = OPT[k], q = cart[k] || 0;
-    const top = TOP.has(p.name.toLowerCase()) ? '<span class="topb">★ Most ordered</span>' : '';
-    return '<div class="aon" role="listitem">' + top + '<span class="pic' + (p.photo ? ' ph0' : '') + '">' + pic(p, true) + '</span>' +
-      '<div class="an">' + esc(p.name) + '</div><div class="ap">' + esc((p.types.length > 1 ? o.type + ", " : "") + o.pack) + '</div>' +
-      '<div class="af"><b>' + inr(o.price) + '</b>' + (q ? stepper(q, "k:" + k, p.name + " " + o.pack) : '<button class="add" type="button" data-act="k:' + esc(k) + '+" aria-label="Add ' + esc(p.name + " " + o.pack) + '">ADD</button>') + '</div></div>';
+    const top = TOP.has(p.name.toLowerCase()) ? '<span class="topb">Most ordered</span>' : '', full = esc(p.name + " " + o.pack);
+    return '<div class="aon" role="listitem"><span class="pic' + (p.photo ? ' ph0' : '') + '">' + pic(p, true) + top + '</span>' +
+      (q ? stepper(q, "k:" + k, p.name + " " + o.pack) : '<button class="add" type="button" data-act="k:' + esc(k) + '+" aria-label="Add ' + full + '">' + PLUS + '</button>') +
+      '<b>' + inr(o.price) + '</b><div class="an">' + esc(p.name.replace(/ \([^)]*\)$/, "")) + '</div><div class="ap">' + esc((p.types.length > 1 ? o.type + ", " : "") + o.pack) + '</div></div>';
   }).join(""); });
   $("arow").scrollLeft = at;
   arrows($("arow"), $("addArrows"));

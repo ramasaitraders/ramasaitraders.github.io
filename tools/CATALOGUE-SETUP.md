@@ -91,7 +91,7 @@ The other rows of the Settings tab are explained in
 
 ## "Pairs with" column (optional): what the cart suggests
 
-The cart screen shows an **Add a little more** row of small packs. By itself it
+The cart screen shows an **You may also like** row of small packs. By itself it
 picks products from categories that are not in the cart yet (a dry fruit buyer
 sees spices and seeds; a cloves or masala buyer sees small dry fruit packs),
 in their cheapest pack: up to 25% of the items total, never above ₹150, and always at least up to ₹99,
