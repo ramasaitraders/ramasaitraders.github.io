@@ -59,7 +59,7 @@ of the script.
 
 `RST-171226-001` is the first order of 17 December 2026, `RST-171226-002` the
 second. The count restarts at 001 every day (India time). If Google does not
-answer within 8 seconds, the website uses a time instead, for example
+answer within 10 seconds, the website uses a time instead, for example
 `RST-171226-T153712` (15:37:12 IST), and sends the full order to the sheet
 again when the customer sends it on WhatsApp. Orders never stop because of this.
 
