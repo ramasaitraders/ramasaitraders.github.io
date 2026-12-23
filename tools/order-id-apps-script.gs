@@ -150,8 +150,10 @@ function paid_(ss, d) {
   }
   if (!allowed_('paid')) return { ok: false, error: 'busy' };
   var set = settings_(ss), row = mine(sh, id), o = row ? get_(sh, row) : null, c = String(d.offer || '').trim().toUpperCase();
-  if (!o) o = order_(ss, d, set, now, id, c && !offerOf_(ss, c) ? coupon_(ss, c, phone, true) : null);   // the sheet was out of reach when the order was started, so it is written now
-  var why = split_(o['Check']).filter(function (x) { return !/^(No )?UPI ref no\./.test(x); }), hold = '';
+  var coupon = c && !offerOf_(ss, c) ? coupon_(ss, c, phone, true) : null;
+  if (!o) o = order_(ss, d, set, now, id, coupon);   // the sheet was out of reach when the order was started, so it is written now
+  var why = split_(o['Check']).filter(function (x) { return !/^(No )?UPI ref no\.|^Total should be|^Prices could|^\d+ earlier order/.test(x); }), hold = '';   // these are checked again now
+  why = why.concat(more_(ss, d, phone, coupon));
   if (ref) {
     var at = find_(orders, 'UPI ref no.', ref);
     if (at) { why.push('UPI ref no. was already used for ' + get_(orders, at)['Order ID']); hold = 'Says paid'; }
@@ -169,15 +171,12 @@ function paid_(ss, d) {
 
 /* One order as { column name: value }. */
 function order_(ss, d, set, now, id, coupon) {
-  var phone = phone_(d.phone), why = [];
+  var why = [];
   if (!d.v) why.push('Sent from an older copy of the page: look in WhatsApp for the payment');
   if (junk_(d.name)) why.push('Name looks made up');
   if (junkPlace_(d.address)) why.push('Address looks incomplete');
   var km = kmAway_(d.map);
   if (km > FAR_KM) why.push('Location is about ' + Math.round(km) + ' km from Vijayawada');
-  var bad = phone ? countOrders_(ss, phone, 'Not received') : 0;
-  if (bad) why.push(bad + (bad === 1 ? ' earlier order' : ' earlier orders') + ' from this number: payment not received');
-  try { var sum = priceCheck_(ss, d, coupon); if (sum) why.push(sum); } catch (err) { console.error('Prices not compared: ' + err); }
   if (coupon && coupon.note) why.push(coupon.note);
   if (coupon && coupon.why) why.push('Coupon ' + d.offer + ' could not be used (' + coupon.why + ')');
   return {
@@ -188,6 +187,15 @@ function order_(ss, d, set, now, id, coupon) {
     'Payment': '', 'UPI ref no.': '', 'Check': cut_(why.join('; '), 500),
     'Offer used': cut_(String(d.offer || '').trim().toUpperCase(), 20), 'Next-order coupon': set.coupon ? newCoupon_(set, now) : ''
   };
+}
+
+/* Checks that read other tabs. They are left until the order is sent, because at "Proceed to pay" the customer is
+   waiting for the answer. */
+function more_(ss, d, phone, coupon) {
+  var why = [], bad = countOrders_(ss, phone, 'Not received');
+  if (bad) why.push(bad + (bad === 1 ? ' earlier order' : ' earlier orders') + ' from this number: payment not received');
+  try { var sum = priceCheck_(ss, d, coupon); if (sum) why.push(sum); } catch (err) { console.error('Prices not compared: ' + err); }
+  return why;
 }
 
 function nextId_(now) {
@@ -581,7 +589,11 @@ function drop_(sh, row, n) {
    or a time on the 1st to 12th of a month would become a date. */
 function cell_(v) {
   if (v instanceof Date) v = clock_(v);
-  return typeof v === 'string' && v ? "'" + v : v == null ? '' : v;
+  return typeof v === 'string' && v && !choice_(v) ? "'" + v : v == null ? '' : v;
+}
+function choice_(v) {   // a word from one of the drop-down lists
+  for (var t in CHOICES) for (var h in CHOICES[t]) if (CHOICES[t][h].indexOf(v) >= 0) return true;
+  return false;
 }
 function clock_(x) { return Utilities.formatDate(x, SpreadsheetApp.getActiveSpreadsheet().getSpreadsheetTimeZone(), 'dd-MM-yyyy HH:mm:ss'); }   // the clock time that a date cell shows
 function cut_(v, max) { return String(v == null ? '' : v).slice(0, max); }
@@ -598,9 +610,18 @@ function json_(obj) {
    --------------------------------------------------------------------- */
 function setupOrders() {
   var ss = SpreadsheetApp.getActiveSpreadsheet();
-  [SHEET, UNPAID, REVIEWS].forEach(function (n) { tab_(ss, n); });
+  [SHEET, UNPAID, REVIEWS].forEach(function (n) { fit_(tab_(ss, n)); });
   addSettings_(ss);
   console.log('Tabs and settings are ready.');
+}
+/* Columns that still have the standard width get one that fits what is in them. */
+var WIDTHS = { 'Time (IST)': 135, 'Order ID': 120, 'Name': 140, 'Phone': 125, 'Order type': 105, 'Items': 260, 'Total': 230,
+               'Address': 240, 'Map link': 170, 'Notes': 180, 'Next-order coupon': 200, 'Show on website': 125 };
+function fit_(sh) {
+  var at = cols_(sh), rows = sh.getMaxRows() - 1;
+  for (var h in WIDTHS) if (at[h] && sh.getColumnWidth(at[h]) === 100) sh.setColumnWidth(at[h], WIDTHS[h]);
+  ['Address', 'Notes'].forEach(function (h) { if (at[h]) sh.getRange(2, at[h], rows, 1).setWrap(true); });
+  sh.getRange(2, 1, rows, sh.getLastColumn()).setVerticalAlignment('top');
 }
 var NEW_SETTINGS = [
   ['Blocked phone numbers', '', 'Mobile numbers whose orders the website does not take, separated by commas.'],

@@ -49,7 +49,7 @@
         "height": 192
       },
       "image": "https://ramasaitraders.github.io/icon-192.png",
-      "description": "Dry fruits, nuts, seeds, whole spices and masalas in One Town, Vijayawada, from a family in the trade for more than five decades. Most products in three grades: Classic, Premium and Royal. Orders on WhatsApp with home delivery in Vijayawada.",
+      "description": "Dry fruits, nuts, seeds, whole spices and masalas in One Town, Vijayawada, from a family in the trade for more than five decades. Most products in two or three grades, such as Classic, Premium and Royal. Orders on WhatsApp with home delivery in Vijayawada.",
       "telephone": "+91-9440582082",
       "address": {
         "@type": "PostalAddress",
@@ -736,7 +736,7 @@ body.co-on>*:not(.co){visibility:hidden}
 <main class="wrap" id="main"></main>
 <noscript><div class="wrap about"><div class="acard">
 <h2>Rama Sai Traders, One Town, Vijayawada</h2>
-<p>Dry fruits, nuts, seeds, whole spices and masalas. From a family in the trade for more than five decades; the shop was established in Vijayawada in 2004. Most products come in three grades: Classic, Premium and Royal. Home delivery within Vijayawada; free delivery on orders of ₹899 or more. Order on WhatsApp: <a href="https://wa.me/919440582082">+91 94405-82082</a>.</p>
+<p>Dry fruits, nuts, seeds, whole spices and masalas. From a family in the trade for more than five decades; the shop was established in Vijayawada in 2004. Most products come in two or three grades, such as Classic, Premium and Royal. Home delivery within Vijayawada; free delivery on orders of ₹899 or more. Order on WhatsApp: <a href="https://wa.me/919440582082">+91 94405-82082</a>.</p>
 <p>Shop: 11-54-42, Vishnupriya Complex, Gulabchand Street, Vijayawada 520001. Open Monday to Saturday 10:30 AM to 3:00 PM and 5:30 PM to 9:00 PM (Wednesday till 3:00 PM only); closed on Sunday. Phone: +91 94405 82082, +91 96296 06785.</p>
 <p>Please turn on JavaScript to see prices, choose pack sizes and place an order.</p>
 <h3>Dry fruits</h3><p>Almonds, Cashews, Pistachios, Walnuts, Raisins, Dates, Dry dates (Chuhara), Anjeer (dry figs), Dry apricots, Prunes, Dried cranberries, Dry coconut, Makhana (fox nuts), Mixed dry fruits.</p>
@@ -1101,7 +1101,7 @@ const ABOUT = [
   "1984 | Murali Krishna Murthy Chalavadi joins the trade",
   "2004 | Rama Sai Traders is established in Vijayawada",
   "Today | More than 60 products, delivered to homes across Vijayawada",
-  "**Selected and graded.** Every lot is checked and graded before it is sold. Most products come in three grades, Classic, Premium and Royal, so you know what you are paying for and receive the same quality every time.",
+  "**Selected and graded.** Every lot is checked and graded before it is sold. Most products come in two or three grades, such as Classic, Premium and Royal, so you know what you are paying for and receive the same quality every time.",
   "**Transparent pricing.** We offer the best rates in the market for the best quality. Delivery charges are shown separately and are never built into product prices.",
   "**Proprietor:** Radhika Chalavadi"
 ];
@@ -2331,7 +2331,7 @@ async function orderId() {
   else if (ORDER_ID_URL) {
     /* an order that is changed before it is paid keeps its ID, and the sheet updates the same row */
     const old = savedOid(), again = old.id && old.id !== sent && !paying && old.day === istParts().day ? { prev: old.id, was: old.phone || "" } : {};
-    const r = await post(Object.assign({ act: "start" }, orderLog(), again), 8000);
+    const r = await post(Object.assign({ act: "start" }, orderLog(), again), 10000);
     if (r && r.stop) { stopOrder(r); return ""; }
     if (r && r.ok && /^RST-\d{6}-\d{3,}$/.test(r.id)) { id = r.id; gift = r.gift || null; }
   }
