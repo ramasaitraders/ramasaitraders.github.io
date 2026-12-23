@@ -2341,7 +2341,7 @@ async function orderId() {
 }
 /* the sheet does not take this order: the number is on the shop's blocked list, or the coupon cannot be used */
 let stopText = "";
-const COUPON_WHY = { used: "This coupon has already been used.", date: "This coupon is not valid today.", phone: "This coupon works only with the mobile number of the order it came with.", unpaid: "This coupon starts to work once the payment for the earlier order has reached the shop.", none: "This code is not valid." };
+const COUPON_WHY = { used: "This coupon has already been used.", date: "This coupon is not valid today. It works from the day after its order until the date in your WhatsApp message.", phone: "This coupon works only with the mobile number of the order it came with.", unpaid: "This coupon starts to work once the payment for the earlier order has reached the shop.", none: "This code is not valid." };
 function stopOrder(r) {
   if (r.stop === "phone") { stopText = "We cannot take this order on the website. Please call the shop on " + SHOP.phoneShown + "."; return; }
   if (promo) { if (r.why === "used" || r.why === "none") dropCoupon(promo.code); clearPromo(); }
@@ -2889,6 +2889,8 @@ $("papply").addEventListener("click", async () => {
   if (promo) { clearPromo(); return; }
   const code = $("pcode").value.trim().toUpperCase(); if (!code) { setPmsg("Type a code first.", "bad"); return; }
   let p = findPromo(code), why = "none";
+  const own = coupons.find(c => c.code === code);   // a coupon of this phone that has not started yet, or has ended
+  if (!p && own) { const soon = own.from && today < own.from; setPmsg(soon ? "This coupon works from " + dayShown(own.from) + "." : "This coupon was valid until " + dayShown(own.until) + ".", soon ? "wait" : "bad"); return; }
   if (!p && apiV >= 2 && !TEST && /^[A-Z0-9]{6,12}$/.test(code)) {   // a coupon from an earlier order: the sheet knows
     setPmsg("Checking the code…");
     const r = await post({ act: "coupon", code, phone: form().phone }, 10000);

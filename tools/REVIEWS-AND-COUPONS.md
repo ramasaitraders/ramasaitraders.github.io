@@ -46,13 +46,13 @@ once** to **No** in the **Settings** tab.
 
 ## Next-order coupon
 
-Off at the start. When it is on, every order comes with a code for the next one.
-The customer sees it after sending the order, it is in their WhatsApp message, and
-the same phone offers it in the next cart.
+On since 23 December 2026. Every order comes with a code for the next one. The
+customer sees it after sending the order, it is in their WhatsApp message, and the
+same phone offers it in the next cart.
 
-| Setting | Default | Meaning |
+| Setting | Value on 23 December 2026 | Meaning |
 | --- | --- | --- |
-| Next-order coupon | No | **Yes** turns it on for orders from then on. **No** stops new codes; codes already given still work. |
+| Next-order coupon | Yes | **Yes** turns it on for orders from then on. **No** stops new codes; codes already given still work. |
 | Coupon discount ₹ | 50 | Money off the next order |
 | Coupon minimum items total ₹ | 500 | The next order must reach this |
 | Coupon valid for days | 90 | Counted from the order |
