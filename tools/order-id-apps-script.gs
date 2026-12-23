@@ -24,7 +24,9 @@
  *   like spam. Everything else says "Waiting" until the shop picks Yes or No. Photos always wait.
  *
  * NEXT-ORDER COUPON (off until the Settings tab says Yes)
- *   Each paid order comes with a code that gives the same customer money off the next order.
+ *   Each order comes with a code that takes money off one later order. Whoever has the code can use
+ *   it, once: it is reserved while an order with it is being paid, and used up when that order is
+ *   sent. An order that is never paid, or is marked "Not received", gives the code back.
  *
  * CATALOGUE
  *   Prices, stock, offers and the "Most ordered" badge come from the Catalogue, Offers and
@@ -51,7 +53,8 @@ CHOICES[UNPAID] = { 'Payment': ['Not paid', 'Says paid', 'Price asked', 'Paid'] 
 CHOICES[REVIEWS] = { 'Show on website': ['Yes', 'No', 'Waiting'], 'Show photo': ['Yes', 'No', 'Waiting'] };
 var SHOP_PHONES = ['9440582082', '9629606785'];
 var SHOP_AT = [16.51, 80.63], FAR_KM = 25;   // delivery area: distance from this point in Vijayawada
-var MAX_PER_HOUR = { start: 40, paid: 40, review: 15, coupon: 60 };   // stops a flood of made-up entries; far above what the shop gets
+var MAX_PER_HOUR = { start: 40, paid: 40, review: 15, coupon: 120 };   // stops a flood of made-up entries; far above what the shop gets
+var HOLD_MIN = 15;   // minutes a coupon stays reserved for an order that is at the payment page (index.html, COUPON_WHY.held, says so too)
 
 /* ---------------------------------------------------------------------
    Calls from the website
@@ -59,9 +62,9 @@ var MAX_PER_HOUR = { start: 40, paid: 40, review: 15, coupon: 60 };   // stops a
 function doPost(e) {
   var d = {};
   try { d = JSON.parse((e && e.postData && e.postData.contents) || '{}') || {}; } catch (err) { d = {}; }
-  var act = { start: start_, paid: paid_, review: review_, coupon: couponAsk_ }[String(d.act || 'start')];
+  var act = { start: start_, paid: paid_, review: review_ }[String(d.act || 'start')], ss = SpreadsheetApp.getActiveSpreadsheet();
   var out;
-  try { out = act ? locked_(function () { return act(SpreadsheetApp.getActiveSpreadsheet(), d); }) : { ok: false, error: 'unknown' }; }
+  try { out = d.act === 'coupon' ? couponAsk_(ss, d) : act ? locked_(function () { return act(ss, d); }) : { ok: false, error: 'unknown' }; }   // a coupon check only reads, so it does not wait for its turn
   catch (err) { console.error(String(d.act || 'start') + ' failed: ' + (err && err.stack || err)); out = { ok: false, error: 'failed' }; }
   out.v = VERSION;
   return json_(out);
@@ -107,17 +110,17 @@ function start_(ss, d) {
   var set = settings_(ss), phone = phone_(d.phone), now = new Date();
   if (!phone || !String(d.items || '').trim()) return { ok: false, error: 'details' };
   if (set.blocked.indexOf(phone) >= 0) return { ok: false, stop: 'phone' };
-  var code = String(d.offer || '').trim().toUpperCase(), coupon = null;
-  if (code && !offerOf_(ss, code)) {   // not one of the shop's offers: a coupon from an earlier order
-    coupon = coupon_(ss, code, phone, true);
-    if (coupon.why) return { ok: false, stop: 'coupon', why: coupon.why };
-  }
   var sh = tab_(ss, UNPAID), row = 0, id = '';
   if (d.prev) {   // the same order, changed before it was paid: same row, same ID
     row = find_(sh, 'Order ID', d.prev);
     var was = row ? get_(sh, row) : {};
     if (phone_(was['Phone']) !== phone_(d.was) || String(was['Payment']) !== 'Not paid') row = 0;
     if (row) id = String(d.prev);
+  }
+  var code = String(d.offer || '').trim().toUpperCase(), coupon = null;
+  if (code && !offerOf_(ss, code)) {   // not one of the shop's offers: a coupon from an earlier order
+    coupon = coupon_(ss, set, code, phone, id, d.held);
+    if (coupon.why) return { ok: false, stop: 'coupon', why: coupon.why, from: coupon.from, until: coupon.until };
   }
   if (!id) {
     if (!allowed_('start')) return { ok: false, error: 'busy' };
@@ -150,7 +153,7 @@ function paid_(ss, d) {
   }
   if (!allowed_('paid')) return { ok: false, error: 'busy' };
   var set = settings_(ss), row = mine(sh, id), o = row ? get_(sh, row) : null, c = String(d.offer || '').trim().toUpperCase();
-  var coupon = c && !offerOf_(ss, c) ? coupon_(ss, c, phone, true) : null;
+  var coupon = c && !offerOf_(ss, c) ? coupon_(ss, set, c, phone, id) : null;
   if (!o) o = order_(ss, d, set, now, id, coupon);   // the sheet was out of reach when the order was started, so it is written now
   var why = split_(o['Check']).filter(function (x) { return !/^(No )?UPI ref no\.|^Total should be|^Prices could|^\d+ earlier order/.test(x); }), hold = '';   // these are checked again now
   why = why.concat(more_(ss, d, phone, coupon));
@@ -160,12 +163,12 @@ function paid_(ss, d) {
   } else if (d.how === 'price') hold = 'Price asked';
   else if (d.how !== 'cod') { why.push('No UPI ref no.: ask for a screenshot and look in PhonePe'); hold = 'Says paid'; }
   if (d.how === 'cod') why.push('Cash on delivery');
-  var used = String(o['Offer used'] || '');
-  if (used && !offerOf_(ss, used) && rows_(orders).some(function (r) { return String(r['Offer used']) === used && String(r['Payment']) !== 'Not received'; })) why.push('Coupon ' + used + ' was already used');
+  if (coupon && coupon.why === 'used') why.push('Coupon ' + c + ' was already used');
   var news = { 'Payment': hold || 'To check', 'UPI ref no.': ref, 'Check': unique_(why).join('; ') };
   for (var k in news) o[k] = news[k];
   if (hold) put_(sh, row ? news : o, row);
   else { put_(orders, o, 0); if (row) drop_(sh, row, 1); }
+  try { markCoupon_(ss, o['Offer used']); } catch (err) { console.error('Coupon not marked as used: ' + err); }
   return { ok: true, id: id, listed: !hold, gift: giftOut_(o['Next-order coupon']) };
 }
 
@@ -178,7 +181,7 @@ function order_(ss, d, set, now, id, coupon) {
   var km = kmAway_(d.map);
   if (km > FAR_KM) why.push('Location is about ' + Math.round(km) + ' km from Vijayawada');
   if (coupon && coupon.note) why.push(coupon.note);
-  if (coupon && coupon.why) why.push('Coupon ' + d.offer + ' could not be used (' + coupon.why + ')');
+  if (coupon && coupon.why && coupon.why !== 'used' && coupon.why !== 'held') why.push('Coupon ' + d.offer + ' could not be used (' + coupon.why + ')');
   return {
     'Time (IST)': Utilities.formatDate(now, TZ, 'dd-MM-yyyy HH:mm:ss'), 'Order ID': id,
     'Name': cut_(d.name, 100), 'Phone': cut_(d.phone, 30), 'Order type': cut_(d.type, 40),
@@ -236,6 +239,9 @@ function tidy_(ss, set, now) {
   if (sh && set.keepDays > 0) {
     var since = now.getTime() - set.keepDays * 86400000;
     var old = rows_(sh).filter(function (r) { var t = when_(r['Time (IST)']); return t && t < since && String(r['Payment']) !== 'Says paid'; });
+    old.forEach(function (r) {   // a price was asked and never paid: the coupon can be used again
+      if (String(r['Payment']) === 'Price asked' && r['Offer used']) { put_(sh, { 'Payment': 'Not paid' }, r.row); markCoupon_(ss, r['Offer used']); }
+    });
     for (var i = old.length - 1, n = 1; i >= 0; i--, n++) {   // neighbouring rows go in one step, from the bottom up
       if (i && old[i - 1].row === old[i].row - 1) continue;
       drop_(sh, old[i].row, n); n = 0;
@@ -248,7 +254,8 @@ function tidy_(ss, set, now) {
 
 /* Runs by itself when someone edits the sheet by hand.
    "Not paid yet": Payment set to Paid moves the row to "Orders".
-   "Orders": Payment set to Paid shows the review that this customer has already written. */
+   "Orders": Payment set to Paid shows the review that this customer has already written.
+   A coupon taken off the order is marked as used, or free again after "Not received". */
 function onEdit(e) {
   if (!e || !e.range) return;
   var sh = e.range.getSheet(), name = sh.getName();
@@ -260,12 +267,15 @@ function onEdit(e) {
   try {
     for (var r = Math.min(to, sh.getLastRow()); r >= from; r--) {
       var o = get_(sh, r);
-      if (String(o['Payment']) !== 'Paid' || !o['Order ID']) continue;
-      if (name === UNPAID) {
-        o['UPI ref no.'] = ref_(o['UPI ref no.']);
-        put_(tab_(ss, SHEET), o, 0); drop_(sh, r, 1);
+      if (!o['Order ID']) continue;
+      if (String(o['Payment']) === 'Paid') {
+        if (name === UNPAID) {
+          o['UPI ref no.'] = ref_(o['UPI ref no.']);
+          put_(tab_(ss, SHEET), o, 0); drop_(sh, r, 1);
+        }
+        releaseReview_(ss, phone_(o['Phone']), String(o['Order ID']));
       }
-      releaseReview_(ss, phone_(o['Phone']), String(o['Order ID']));
+      markCoupon_(ss, o['Offer used']);
     }
   } finally { if (lock) lock.releaseLock(); }
 }
@@ -273,7 +283,8 @@ function onEdit(e) {
 /* ---------------------------------------------------------------------
    Next-order coupon. The cell holds the terms the customer was given, so a later change in the
    Settings tab does not alter coupons that are already out:
-       K7M2QX: ₹50 off from ₹500, 2026-12-24 to 2027-03-23
+       K7M2QXA: ₹50 off from ₹500, 2026-12-24 to 2027-03-23
+   Once it is used, the cell also says ", used in RST-241226-002".
    --------------------------------------------------------------------- */
 function newCoupon_(set, now) {
   var abc = 'ACDEFGHJKMNPQRTUVWXY34679', code = '';
@@ -282,35 +293,62 @@ function newCoupon_(set, now) {
   return code + ': ₹' + set.couponValue + ' off from ₹' + set.couponMin + ', ' + day(1) + ' to ' + day(set.couponDays);
 }
 function giftOut_(cell) {
-  var m = /^([A-Z0-9]{7}): ₹(\d+) off from ₹(\d+), (\d{4}-\d{2}-\d{2}) to (\d{4}-\d{2}-\d{2})$/.exec(String(cell || ''));
+  var m = /^([A-Z0-9]{7}): ₹(\d+) off from ₹(\d+), (\d{4}-\d{2}-\d{2}) to (\d{4}-\d{2}-\d{2})(, used in .+)?$/.exec(String(cell || ''));
   return m ? { code: m[1], value: Number(m[2]), min: Number(m[3]), from: m[4], until: m[5] } : null;
 }
-/* The coupon with this code: { code, value, min, from, until, note } or { why }. phone "" = not known yet. */
-function coupon_(ss, code, phone, strict) {
-  var hit = null, spent = false;
+/* All that the sheet knows about a code. home: the order it came with. uses: the orders it was taken off; sent = the customer
+   sent that order, open = still at the payment page. A row that somebody deleted from the sheet later still counts, because the
+   coupon's own cell names it. */
+function couponRows_(ss, code) {
+  var out = { home: null, uses: [] }, ids = {};
   [SHEET, UNPAID].forEach(function (name) {
     var sh = ss.getSheetByName(name); if (!sh) return;
     rows_(sh).forEach(function (r) {
-      var g = giftOut_(r['Next-order coupon']);
-      if (g && g.code === code && !hit) hit = { g: g, tab: name, r: r };
-      if (name === SHEET && String(r['Offer used']) === code && String(r['Payment']) !== 'Not received') spent = true;
+      var g = giftOut_(r['Next-order coupon']), pay = String(r['Payment']);
+      ids[r['Order ID']] = true;
+      if (g && g.code === code && !out.home) out.home = { gift: g, sh: sh, r: r };
+      if (String(r['Offer used']) !== code) return;
+      var sent = name === SHEET ? pay !== 'Not received' : /^(Says paid|Price asked|Paid)$/.test(pay);
+      out.uses.push({ id: String(r['Order ID']), phone: phone_(r['Phone']), at: when_(r['Time (IST)']), sent: sent, open: name === UNPAID && !sent });
     });
   });
-  if (!hit || String(hit.r['Payment']) === 'Not received') return { why: 'none' };
-  if (spent) return { why: 'used' };
-  if (hit.tab === UNPAID) return { why: 'unpaid' };
-  if ((phone || strict) && phone_(hit.r['Phone']) !== phone) return { why: 'phone' };
-  var today = Utilities.formatDate(new Date(), TZ, 'yyyy-MM-dd');
-  if (today < hit.g.from || today > hit.g.until) return { why: 'date' };
-  if (String(hit.r['Payment']) !== 'Paid') hit.g.note = 'Coupon is from ' + hit.r['Order ID'] + ', which is not marked Paid yet';
-  return hit.g;
+  if (out.home) (String(out.home.r['Next-order coupon']).split(', used in ')[1] || '').split(' and ').forEach(function (id) {
+    if (id && !ids[id]) out.uses.push({ id: id, phone: '', at: 0, sent: true, open: false });
+  });
+  return out;
+}
+/* The coupon with this code: { code, value, min, from, until, note }, with why when it cannot be used now.
+   phone: "" = not known yet. id: the order that asks. held: the order that this phone started with the code before. */
+function coupon_(ss, set, code, phone, id, held) {
+  var all = couponRows_(ss, code), home = all.home, now = new Date();
+  var others = all.uses.filter(function (u) { return u.id !== id; });
+  if (!home || String(home.r['Payment']) === 'Not received') return { why: 'none' };
+  if (others.some(function (u) { return u.sent; })) return { why: 'used' };
+  if (home.sh.getName() === UNPAID) return { why: 'unpaid' };
+  if (set.couponSame && phone && phone_(home.r['Phone']) !== phone) return { why: 'phone' };
+  var c = home.gift, today = Utilities.formatDate(now, TZ, 'yyyy-MM-dd');
+  if (today < c.from || today > c.until) c.why = 'date';
+  else if (others.some(function (u) { return u.open && now.getTime() - u.at < HOLD_MIN * 60000 && u.id !== String(held || '') && !(phone && u.phone === phone); })) c.why = 'held';
+  if (String(home.r['Payment']) !== 'Paid') c.note = 'Coupon is from ' + home.r['Order ID'] + ', which is not marked Paid yet';
+  return c;
 }
 function couponAsk_(ss, d) {
   if (!allowed_('coupon')) return { ok: false, error: 'busy' };
-  var c = coupon_(ss, String(d.code || '').trim().toUpperCase(), phone_(d.phone), false);
-  if (c.why) return { ok: false, why: c.why };
+  var c = coupon_(ss, settings_(ss), String(d.code || '').trim().toUpperCase(), phone_(d.phone), '', d.held);
+  if (c.why) return { ok: false, why: c.why, from: c.from, until: c.until };
   delete c.note;
   return { ok: true, coupon: c };
+}
+/* Writes next to a coupon which order used it, in grey, for the person who reads the sheet. Whether a code still works is
+   decided in coupon_() from the orders themselves. */
+function markCoupon_(ss, code) {
+  code = String(code || ''); if (!/^[A-Z0-9]{7}$/.test(code)) return;
+  var all = couponRows_(ss, code); if (!all.home) return;
+  var by = all.uses.filter(function (u) { return u.sent; }).map(function (u) { return u.id; });
+  var was = String(all.home.r['Next-order coupon']), cell = was.split(', used in ')[0] + (by.length ? ', used in ' + by.join(' and ') : '');
+  if (cell === was) return;
+  put_(all.home.sh, { 'Next-order coupon': cell }, all.home.r.row);
+  all.home.sh.getRange(all.home.r.row, cols_(all.home.sh)['Next-order coupon']).setFontColor(by.length ? '#999999' : '#000000');
 }
 
 /* ---------------------------------------------------------------------
@@ -498,7 +536,6 @@ function tab_(ss, name) {
 /* Lists, colours, notes and widths; only for the person who reads the sheet. */
 function dress_(sh, name) {
   var at = cols_(sh), rules = sh.getConditionalFormatRules() || [], last = sh.getLastRow();
-  var note = function (h, t) { sh.getRange(1, at[h]).setNote(t); };
   var paint = function (h, text, colour) {
     rules.push(SpreadsheetApp.newConditionalFormatRule().whenTextEqualTo(text).setBackground(colour)
       .setRanges([sh.getRange(2, at[h], Math.max(1, sh.getMaxRows() - 1), 1)]).build());
@@ -507,25 +544,32 @@ function dress_(sh, name) {
   if (last > 1) lists_(sh, 2, last - 1);
   if (name === REVIEWS) {
     paint('Show on website', 'Waiting', '#fde9c4'); paint('Show on website', 'Yes', '#d5edda'); paint('Show photo', 'Waiting', '#fde9c4');
-    note('Show on website', 'Yes: on the website. Waiting: please read it and pick Yes or No. Use No only for spam or abuse, not for a low rating.');
-    note('Check', 'Why the review is waiting.');
-    note('Order ID', 'Filled in when the number matches a paid order; the website then says "Verified order". For someone who bought at the counter, type Shop: the website says "Shop customer".');
-    note('Show photo', 'Look at the photo, then pick Yes or No.');
-    note('Shop reply', 'Optional. What you type here is shown under the review.');
     wide('Check', 240); wide('Review', 340); wide('Shop reply', 220); sh.setColumnWidth(at['Photo'], 120);
     sh.hideColumns(at['Review ID']); sh.hideColumns(at['Key']);
   } else {
     paint('Payment', 'To check', '#fde9c4'); paint('Payment', 'Says paid', '#fde9c4'); paint('Payment', 'Paid', '#d5edda'); paint('Payment', 'Not received', '#e6e6e6');
-    note('Payment', name === SHEET
-      ? 'To check: the customer typed a UPI reference number. Look for the money in PhonePe, then pick Paid or Not received.'
-      : 'Orders without a payment. Says paid: the customer could not find the reference number. When the money is in PhonePe, pick Paid and the row moves to Orders. Rows marked Not paid or Price asked are deleted after the days in the Settings tab.');
-    note('UPI ref no.', '12 digits, typed by the customer. PhonePe calls it UTR.');
-    note('Check', 'What looks wrong with this order. Empty: nothing found.');
-    note('Offer used', 'The offer or coupon code taken off this order.');
-    note('Next-order coupon', 'The code this customer got for the next order. It works only with the same mobile number, and not if this order is marked Not received.');
     wide('Check', 240); sh.setColumnWidth(at['UPI ref no.'], 110);
   }
   sh.setConditionalFormatRules(rules);
+  notes_(sh, name);
+}
+function notes_(sh, name) {   // explanations on the column names
+  var at = cols_(sh), all = name === REVIEWS ? {
+    'Show on website': 'Yes: on the website. Waiting: please read it and pick Yes or No. Use No only for spam or abuse, not for a low rating.',
+    'Check': 'Why the review is waiting.',
+    'Order ID': 'Filled in when the number matches a paid order; the website then says "Verified order". For someone who bought at the counter, type Shop: the website says "Shop customer".',
+    'Show photo': 'Look at the photo, then pick Yes or No.',
+    'Shop reply': 'Optional. What you type here is shown under the review.'
+  } : {
+    'Payment': name === SHEET
+      ? 'To check: the customer typed a UPI reference number. Look for the money in PhonePe, then pick Paid or Not received.'
+      : 'Orders without a payment. Says paid: the customer could not find the reference number. When the money is in PhonePe, pick Paid and the row moves to Orders. Rows marked Not paid or Price asked are deleted after the days in the Settings tab.',
+    'UPI ref no.': '12 digits, typed by the customer. PhonePe calls it UTR.',
+    'Check': 'What looks wrong with this order. Empty: nothing found.',
+    'Offer used': 'The offer or coupon code taken off this order.',
+    'Next-order coupon': 'The code this order came with, for one later order. It works once; after that, this cell names the order that used it. It does not work if this order is marked Not received. To switch off a single code, clear its cell.'
+  };
+  for (var h in all) if (at[h]) sh.getRange(1, at[h]).setNote(all[h]);
 }
 
 function lists_(sh, row, n) {   // drop-down lists for these rows
@@ -610,7 +654,7 @@ function json_(obj) {
    --------------------------------------------------------------------- */
 function setupOrders() {
   var ss = SpreadsheetApp.getActiveSpreadsheet();
-  [SHEET, UNPAID, REVIEWS].forEach(function (n) { fit_(tab_(ss, n)); });
+  [SHEET, UNPAID, REVIEWS].forEach(function (n) { var sh = tab_(ss, n); fit_(sh); notes_(sh, n); });
   addSettings_(ss);
   console.log('Tabs and settings are ready.');
 }
@@ -620,7 +664,7 @@ var WIDTHS = { 'Time (IST)': 135, 'Order ID': 120, 'Name': 140, 'Phone': 125, 'O
 function fit_(sh) {
   var at = cols_(sh), rows = sh.getMaxRows() - 1;
   for (var h in WIDTHS) if (at[h] && sh.getColumnWidth(at[h]) === 100) sh.setColumnWidth(at[h], WIDTHS[h]);
-  ['Address', 'Notes'].forEach(function (h) { if (at[h]) sh.getRange(2, at[h], rows, 1).setWrap(true); });
+  ['Address', 'Notes', 'Next-order coupon'].forEach(function (h) { if (at[h]) sh.getRange(2, at[h], rows, 1).setWrap(true); });
   sh.getRange(2, 1, rows, sh.getLastColumn()).setVerticalAlignment('top');
 }
 var NEW_SETTINGS = [
@@ -630,7 +674,8 @@ var NEW_SETTINGS = [
   ['Next-order coupon', 'No', 'Yes: every order from now on comes with a coupon for the customer’s next order. No: no new coupons; those already given still work.'],
   ['Coupon discount ₹', 50, 'Money off the next order.'],
   ['Coupon minimum items total ₹', 500, 'The next order must reach this items total.'],
-  ['Coupon valid for days', 90, 'Counted from the day of the order.']
+  ['Coupon valid for days', 90, 'Counted from the day of the order.'],
+  ['Coupon only for the same phone number', 'No', 'No: whoever has the code can use it, once. Yes: only an order with the mobile number that the code was given to can use it.']
 ];
 function addSettings_(ss) {
   var sh = ss.getSheetByName(SETTINGS); if (!sh) return;
@@ -659,7 +704,7 @@ var SETTINGS = 'Settings';
 var CAT_NAMES = ['Dry fruits', 'Nuts and seeds', 'Whole spices', 'Masala and more'];
 var FIXED_COLS = ['Category', 'Product', 'Telugu name', 'Grade'];
 var END_COLS = ['Stock', 'Show on website', 'Photo file'];
-var PAIRS_COL = 'Pairs with';   // optional column: products to suggest in the cart's "Add a little more" row
+var PAIRS_COL = 'Pairs with';   // optional column: products to suggest in the cart's "You may also like" row
 var OFFER_COLS = ['Code', 'Offer text', 'Type', 'Value', 'Max discount ₹', 'Minimum items total ₹',
                   'Start date', 'End date', 'Active', 'Show in cart'];
 var OFFER_TYPES = { 'percent off': 'percent', 'flat ₹ off': 'flat', 'free delivery': 'freedelivery' };
@@ -676,7 +721,7 @@ function catalogue_() {
   var reviews = null;
   try { reviews = reviewsOut_(ss); } catch (err) { console.error('Reviews not read: ' + err); }   // the shop still opens
   return { ok: true, v: VERSION, products: products, offers: offers_(ss), top: top, reviews: reviews,
-           loyalty: set.coupon ? { value: set.couponValue, min: set.couponMin, days: set.couponDays } : null };
+           loyalty: set.coupon ? { value: set.couponValue, min: set.couponMin, days: set.couponDays, any: !set.couponSame } : null };
 }
 
 function products_(ss) {
@@ -749,7 +794,7 @@ function offerOf_(ss, code) { return offers_(ss).filter(function (o) { return o.
 
 function settings_(ss) {
   var s = { badge: true, count: 3, days: 30, min: 1, blocked: [], keepDays: 30, autoReviews: true,
-            coupon: false, couponValue: 50, couponMin: 500, couponDays: 90 };
+            coupon: false, couponValue: 50, couponMin: 500, couponDays: 90, couponSame: false };
   var sh = ss.getSheetByName(SETTINGS);
   if (!sh) return s;
   sh.getDataRange().getValues().forEach(function (row) {
@@ -765,6 +810,7 @@ function settings_(ss) {
     else if (k.indexOf('coupon discount') === 0) s.couponValue = Math.round(num_(x)) || 50;
     else if (k.indexOf('coupon minimum') === 0) s.couponMin = Math.round(num_(x));
     else if (k.indexOf('coupon valid') === 0) s.couponDays = Math.max(1, Math.round(num_(x)) || 90);
+    else if (k.indexOf('coupon only for') === 0) s.couponSame = lc_(x) === 'yes';
   });
   return s;
 }
@@ -921,7 +967,7 @@ function makeSettings_(ss) {
    Adds a "Pairs with" column at the end of the Catalogue tab, if it is not
    there yet. In it, write product names separated by commas, for example
    on the Cloves row:  Cashews, Raisins
-   Those products are then suggested first in the cart's "Add a little more"
+   Those products are then suggested first in the cart's "You may also like"
    row when Cloves is in the cart. Running it again changes nothing.
    ===================================================================== */
 function addPairsColumn() {

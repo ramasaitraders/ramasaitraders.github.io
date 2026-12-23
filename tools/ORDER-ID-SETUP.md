@@ -43,7 +43,8 @@ Empty means that nothing looked wrong. Otherwise it says what did:
 - the UPI reference number was already used for another order
 - the total does not match the prices and offers in this sheet
 - earlier orders from the same number were marked Not received
-- a coupon came from an order that is not marked Paid yet
+- a coupon came from an order that is not marked Paid yet, or another order had
+  already used it
 
 ## Block a number
 
@@ -52,8 +53,8 @@ numbers** (several numbers: put commas between them). The website then asks
 that customer to call the shop and does not take the order.
 
 The script also stops a flood: it accepts at most 40 new orders, 40 payment
-notes and 15 reviews in an hour. The numbers are in `MAX_PER_HOUR` at the top
-of the script.
+notes, 15 reviews and 120 coupon checks in an hour. The numbers are in
+`MAX_PER_HOUR` at the top of the script.
 
 ## Order IDs
 

@@ -56,9 +56,21 @@ same phone offers it in the next cart.
 | Coupon discount ₹ | 50 | Money off the next order |
 | Coupon minimum items total ₹ | 500 | The next order must reach this |
 | Coupon valid for days | 90 | Counted from the order |
+| Coupon only for the same phone number | No | **No**: whoever has the code can use it, once. **Yes**: only an order with the mobile number the code was given to can use it. |
 
-A code works once, from the next day, with the mobile number it was given to, and
-not together with another offer. It stops working if you mark its order **Not
-received**. The code and its terms are in the column **Next-order coupon** of the
-order, so a later change in the Settings tab does not alter codes customers
-already have. **Offer used** shows which code an order used.
+A code works once, from the next day, for whoever has it, and not together with
+another offer. A customer may give it to someone else.
+
+- While an order with the code is at the payment page, the code is reserved for
+  that order for 15 minutes. Anyone else who tries it is told so in the cart.
+- When that order is sent on WhatsApp, the code is switched off. In the column
+  **Next-order coupon** of the order it came with, the code turns grey and the cell
+  names the order that used it, for example `used in RST-241226-002`. The code
+  stays off if you delete that order's row later.
+- An order that is never paid gives the code back, and so does one you mark **Not
+  received**.
+- A code stops working if you mark the order it came with **Not received**. To
+  switch off one code by hand, clear its cell.
+
+The terms are in the same cell, so a later change in the Settings tab does not
+alter codes customers already have. **Offer used** shows which code an order used.

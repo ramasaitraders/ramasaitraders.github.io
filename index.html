@@ -1703,16 +1703,26 @@ const logoImg = $("logo").querySelector("img"); if (logoImg) logoImg.addEventLis
 /* offers: free-delivery rule and any running promo */
 const today = new Date(Date.now() + 330 * 60000).toISOString().slice(0, 10);   // the date in India, whatever the phone's time zone
 const isLive = x => x && x.code && (!x.from || today >= x.from) && (!x.until || today <= x.until);
-/* Coupons this customer got with an earlier order (Settings tab: "Next-order coupon"). They are kept on the phone,
-   offered in the next cart, and checked by the sheet before payment. */
+/* Coupons from earlier orders (Settings tab: "Next-order coupon"). Each works once, for whoever has the code. The phone keeps
+   those that came with its own orders and those typed in here (typed), and offers them in the next cart. held: the order on
+   this phone that the sheet has reserved the coupon for. used: gone at the next visit. */
 const COUPON_KEY = "rst-coupons";
-let coupons = (keep.json(COUPON_KEY) || []).filter(c => c && c.code && c.value > 0);
-const couponOffer = c => ({ code: c.code, label: "From your last order: " + inr(c.value) + " off", type: "flat", value: c.value, maxOff: 0, minCart: c.min || 0, from: c.from || "", until: c.until || "", mine: true });
+let coupons = (keep.json(COUPON_KEY) || []).filter(c => c && c.code && c.value > 0 && !c.used);
+const couponOffer = c => ({ code: c.code, label: (c.typed ? "Coupon: " : "From your last order: ") + inr(c.value) + " off", type: "flat", value: c.value, maxOff: 0, minCart: c.min || 0, from: c.from || "", until: c.until || "", mine: true });
 let livePromos = [];
 const setLive = () => { livePromos = PROMOS.concat(coupons.map(couponOffer)).filter(isLive); };
 setLive();
-function addCoupon(c) { if (!c || !c.code) return; coupons = [c].concat(coupons.filter(x => x.code !== c.code)).slice(0, 5); keep.set(COUPON_KEY, JSON.stringify(coupons)); setLive(); }
-function dropCoupon(code) { coupons = coupons.filter(x => x.code !== code); keep.set(COUPON_KEY, JSON.stringify(coupons)); setLive(); }
+const keepCoupons = () => { keep.set(COUPON_KEY, JSON.stringify(coupons)); setLive(); };
+const ownCoupon = code => coupons.find(x => x.code === code);
+function addCoupon(c) {
+  if (!c || !c.code) return;
+  const i = coupons.findIndex(x => x.code === c.code);
+  if (i < 0) coupons = [c].concat(coupons).slice(0, 5); else coupons[i] = c;
+  keepCoupons();
+}
+function dropCoupon(code) { coupons = coupons.filter(x => x.code !== code); keepCoupons(); }
+/* who can use a coupon: "" while the sheet has not said so */
+const couponFor = () => { const l = fromSheet.loyalty; return !l ? "" : l.any ? "any" : "phone"; };
 const findPromo = code => livePromos.find(x => x.code.toUpperCase() === String(code).trim().toUpperCase());
 /* an offer's smallest order and largest discount, for the customer to read; "" when the offer text already gives the amount */
 const saysAmount = (x, n) => new RegExp("(^|\\D)" + n + "(\\D|$)").test(String(x.label || "").replace(/,/g, ""));
@@ -1723,7 +1733,7 @@ const offerRules = x => [
   x.type === "percent" ? x.value + "% off the items total" + (x.maxOff ? ", up to " + inr(x.maxOff) : "") + "." : x.type === "flat" ? inr(x.value) + " off the items total." : "No delivery charge on this order.",
   x.minCart ? "The items total must be " + inr(x.minCart) + " or more." : "",
   x.until ? "Valid until " + dayShown(x.until) + "." : "",
-  x.mine ? "Works once, with the mobile number of the order it came with." : "",
+  x.mine ? { any: "Works once. Anyone who has the code can use it.", phone: "Works once, with the mobile number of the order it came with." }[couponFor()] || "Works once." : "",
   "Only one offer can be used on an order."
 ].filter(Boolean);
 const TRUCK = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M3 6h11v9H3zM14 9h4l3 3v3h-7zM6.5 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4Zm11 0a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z"/></svg>';
@@ -2124,7 +2134,7 @@ function buildText(id) {
     if (f.map) L.push("Location: " + f.map);
   }
   const g = id ? savedOid().gift : null;
-  if (g) L.push(RULE, "*Coupon for the next order: " + g.code + "*", inr(g.value) + " off on orders of " + inr(g.min) + " and above, until " + dayShown(g.until) + ".");
+  if (g) L.push(RULE, "*Coupon for the next order: " + g.code + "*", inr(g.value) + " off one order of " + inr(g.min) + " and above, from " + dayShown(g.from) + " to " + dayShown(g.until) + ".");
   return L.join("\n");
 }
 function drawCart() {
@@ -2387,9 +2397,10 @@ async function orderId() {
   else if (ORDER_ID_URL) {
     /* an order that is changed before it is paid keeps its ID, and the sheet updates the same row */
     const old = savedOid(), again = old.id && old.id !== sent && !paying && old.day === istParts().day ? { prev: old.id, was: old.phone || "" } : {};
-    const r = await post(Object.assign({ act: "start" }, orderLog(), again), 10000);
+    const own = promo && ownCoupon(promo.code);
+    const r = await post(Object.assign({ act: "start", held: own && own.held || "" }, orderLog(), again), 10000);
     if (r && r.stop) { stopOrder(r); return ""; }
-    if (r && r.ok && /^RST-\d{6}-\d{3,}$/.test(r.id)) { id = r.id; gift = r.gift || null; }
+    if (r && r.ok && /^RST-\d{6}-\d{3,}$/.test(r.id)) { id = r.id; gift = r.gift || null; if (own) { own.held = id; keepCoupons(); } }
   }
   if (!id) id = localId();
   tabStore.set(OID_KEY, JSON.stringify({ body, day: istParts().day, id, t: Date.now(), phone: form().phone, gift }));
@@ -2397,11 +2408,39 @@ async function orderId() {
 }
 /* the sheet does not take this order: the number is on the shop's blocked list, or the coupon cannot be used */
 let stopText = "";
-const COUPON_WHY = { used: "This coupon has already been used.", date: "This coupon is not valid today. It works from the day after its order until the date in your WhatsApp message.", phone: "This coupon works only with the mobile number of the order it came with.", unpaid: "This coupon starts to work once the payment for the earlier order has reached the shop.", none: "This code is not valid." };
 function stopOrder(r) {
   if (r.stop === "phone") { stopText = "We cannot take this order on the website. Please call the shop on " + SHOP.phoneShown + "."; return; }
-  if (promo) { if (r.why === "used" || r.why === "none") dropCoupon(promo.code); clearPromo(); }
-  stopText = (COUPON_WHY[r.why] || COUPON_WHY.none) + " It was taken off, so please check the amount and tap Proceed again.";
+  if (promo) { hearCoupon(promo.code, r); clearPromo(); }
+  stopText = couponText(r) + " It was taken off, so please check the amount and tap Proceed again.";
+}
+/* What the sheet says about a coupon. It is asked when the cart opens, when a code is applied, and again at "Proceed to pay". */
+const COUPON_WHY = {
+  used: "This coupon has already been used.",
+  held: "Another order with this coupon is being paid right now. If it is not completed, try again in 15 minutes.",
+  date: "This coupon is not valid today. It works from the day after its order until the date in your WhatsApp message.",
+  phone: "This coupon works only with the mobile number of the order it came with.",
+  unpaid: "This coupon works once the shop has confirmed the payment of the order it came with.",
+  none: "This code is not valid."
+};
+const couponText = r => r.why === "date" && r.from && r.until ? (today > r.until ? "This coupon was valid until " + dayShown(r.until) : "This coupon works from " + dayShown(r.from)) + "." : COUPON_WHY[r.why] || COUPON_WHY.none;
+let heard = {};   // the last answers on this visit: { code: { t, why, text } }; why "" means that the coupon can be used
+const couponSays = x => x.mine && heard[x.code] && heard[x.code].why ? heard[x.code].text : "";
+function hearCoupon(code, r) {
+  const own = ownCoupon(code), a = heard[code] = { t: Date.now(), why: r.why || "", text: r.why ? couponText(r) : "" };
+  if (own && (a.why === "used" || a.why === "none")) { own.used = true; keepCoupons(); }
+  return a;
+}
+const askedNow = {};   // questions on their way, so that one code is not asked about twice at the same time
+function askCoupon(code) {   // the answer as in "heard"; null when there is none
+  return askedNow[code] = askedNow[code] || (async () => {
+    if (apiV < 2) await catAsked;   // the first answer from the sheet says whether it knows coupons
+    const own = ownCoupon(code) || { typed: true };
+    const r = apiV < 2 ? null : await post({ act: "coupon", code, phone: form().phone, held: own.held || "" }, 10000);
+    delete askedNow[code];
+    if (!r || !r.coupon && !r.why) return null;
+    if (r.coupon) addCoupon(Object.assign({}, own, r.coupon, { used: false }));
+    return hearCoupon(code, r);
+  })();
 }
 /* Tells the sheet that the customer has paid and sent the order. The sheet then moves it from "Not paid yet" to
    "Orders". WhatsApp takes over the phone at that moment, so without an answer the note is sent again when the page
@@ -2463,7 +2502,7 @@ function setStep(n) {
   $("coTitle").textContent = STEP_TITLE[n];
   $("msg").textContent = "";
   if (n <= 2 && pendingCat) { const t = pendingCat; pendingCat = ""; takeCatalogue(t); }   // prices that arrived while the customer was paying
-  if (n === 1 && fresh) pickAddons();
+  if (n === 1 && fresh) { pickAddons(); if (promo && couponSays(promo)) promo = null; }   // the offer says why it cannot be used
   if (n === 2 && fresh) saEnter();
   if (n <= 2) drawCart(); else drawCta();
   if (fresh && step === n) { $("coBody").scrollTop = 0; $("coTitle").focus({ preventScroll: true }); }
@@ -2477,7 +2516,7 @@ function openCo() {
   if (!Object.keys(cart).length) return;
   lastFocus = document.activeElement;
   showCo(true); step = 0;
-  coPush(setStep(1));
+  coPush(setStep(1)); checkCoupons();
 }
 function goStep(n) { coPush(setStep(n)); }   // forward to step n
 function backStep() { if (coDepth()) history.back(); else closeCo(); }
@@ -2648,7 +2687,7 @@ function drawGift() {   // the coupon for the next order, when the shop gives on
   const g = savedOid().gift;
   $("gift").hidden = !g; if (!g) return;
   $("gift").innerHTML = '<h4 class="ch">A thank you for your next order</h4><div class="ocard"><div class="otop"><span class="ostub"><b>' + esc(inr(g.value)) + '</b>off</span><div class="otx"><span class="ocode">' + esc(g.code) + '</span><span class="olab">On orders of ' + esc(inr(g.min)) + ' and above, from tomorrow until ' + esc(dayShown(g.until)) + '</span></div><button type="button" id="giftCopy">Copy</button></div></div>' +
-    '<p class="note">It works once, with the mobile number of this order. It is saved on this phone and is also in your WhatsApp message.</p>';
+    '<p class="note">It works once, ' + (couponFor() === "any" ? "for you or for someone you give it to" : "with the mobile number of this order") + '. It is saved on this phone and is also in your WhatsApp message.</p>';
 }
 $("gift").addEventListener("click", async e => { const b = e.target.closest("#giftCopy"), g = savedOid().gift; if (b && g && await copyText(g.code)) b.textContent = "Copied"; });
 function newOrder() {   // after the Done screen: empty cart, back to the shop
@@ -2924,10 +2963,11 @@ function setPmsg(t, cls) { if ($("pmsg").textContent !== t) $("pmsg").textConten
 let termsOpen = "", offerSaid = "";   // the offer whose terms are open; the last thing read out about the chosen offer
 const CHEV = '<svg viewBox="0 0 12 12" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M2.5 4.5 6 8l3.5-3.5"/></svg>';
 function offerNote(x, s, fit, chosen) {   // the line at the foot of an offer
+  if (couponSays(x)) return couponSays(x);
   if (fit.need) return "Not applicable yet: add " + inr(fit.need) + " more" + (chosen ? " and it applies by itself" : "");
   if (x.type === "freedelivery") return chosen ? "Applied. Delivery is free" : !s.onReq && s.total >= DELIVERY.freeFrom ? "This order already has free delivery" : "Makes delivery free on this order";
   if (s.onReq) return (chosen ? "Applied. " : "") + "The discount is worked out once we send you the prices";
-  return chosen ? "Applied. You save " + inr(fit.off) : "Saves " + inr(fit.off) + " on this order";
+  return chosen ? "Applied. You save " + inr(fit.off) + (x.mine && couponFor() === "phone" && !form().phone ? ", if you order with the mobile number that this code was given to" : "") : "Saves " + inr(fit.off) + " on this order";
 }
 function drawOffers() {
   const s = summary(), list = livePromos.filter(x => x.show !== false || promo && promo.code === x.code);
@@ -2935,43 +2975,70 @@ function drawOffers() {
   $("pcodeBox").hidden = !livePromos.some(x => x.show === false) && !fromSheet.loyalty;
   redraw($("offers"), () => { $("offers").innerHTML = list.map(x => {
     const chosen = !!promo && promo.code === x.code, fit = offerFit(x, s), on = chosen && !fit.need, code = esc(x.code), open = termsOpen === x.code, id = code.replace(/\W/g, "");
-    return '<div class="ocard' + (on ? ' on' : fit.need ? ' no' : '') + '"><div class="otop"><span class="ostub">' + (x.type === "percent" ? '<b>' + x.value + '%</b>off' : x.type === "flat" ? '<b>' + esc(inr(x.value)) + '</b>off' : TRUCK + 'Free delivery') + '</span>' +
+    return '<div class="ocard' + (on ? ' on' : fit.need || couponSays(x) ? ' no' : '') + '"><div class="otop"><span class="ostub">' + (x.type === "percent" ? '<b>' + x.value + '%</b>off' : x.type === "flat" ? '<b>' + esc(inr(x.value)) + '</b>off' : TRUCK + 'Free delivery') + '</span>' +
       '<div class="otx"><span class="ocode">' + code + '</span><span class="olab">' + esc(x.label || "") + '</span></div>' +
-      '<button type="button" data-offer="' + code + '" aria-label="' + (on ? "Remove code " : "Apply code ") + code + '" aria-describedby="os-' + id + '">' + (on ? "Remove" : "Apply") + '</button></div>' +
+      '<button type="button" data-offer="' + code + '" aria-label="' + (on ? "Remove code " : "Apply code ") + code + '" aria-describedby="os-' + id + '">' + (asking === x.code ? "Checking…" : on ? "Remove" : "Apply") + '</button></div>' +
       '<div class="ofoot"><span class="ost" id="os-' + id + '">' + esc(offerNote(x, s, fit, chosen)) + '</span><button type="button" data-terms="' + code + '" aria-label="Terms and conditions of ' + code + '" aria-expanded="' + open + '" aria-controls="ot-' + id + '"><b>T&amp;C</b><i>Terms and conditions</i>' + CHEV + '</button></div>' +
       '<div class="obox" id="ot-' + id + '"' + (open ? '' : ' hidden') + '><b>Terms and conditions</b><ul>' + offerRules(x).map(t => '<li>' + esc(t) + '</li>').join("") + '</ul></div></div>'; }).join(""); });
   const say = promo ? promo.code + ": " + offerNote(promo, s, offerFit(promo, s), true) + "." : "";
   if (say !== offerSaid) { offerSaid = say; $("osay").textContent = say; }
 }
-function applyPromo(p) {
-  promo = p; drawBill();
-  const b = Array.from($("offers").querySelectorAll("[data-offer]")).find(x => x.dataset.offer === p.code), card = b && b.closest(".ocard");
-  if (card && offerFit(p, summary()).need) { card.querySelector(".ofoot").classList.add("ping"); card.scrollIntoView({ block: "nearest" }); }
+function pointTo(code) {   // draws the eye to the line at the foot of an offer
+  const b = Array.from($("offers").querySelectorAll("[data-offer]")).find(x => x.dataset.offer === code), card = b && b.closest(".ocard");
+  if (card) { card.querySelector(".ofoot").classList.add("ping"); card.scrollIntoView({ block: "nearest" }); }
 }
-function clearPromo() { promo = null; setPmsg(""); drawBill(); }
-$("offers").addEventListener("click", e => {
-  const t = e.target.closest("[data-terms]"), b = e.target.closest("[data-offer]");
-  if (t) { termsOpen = termsOpen === t.dataset.terms ? "" : t.dataset.terms; drawOffers(); return; }
-  if (!b) return;
-  const same = promo && promo.code === b.dataset.offer, p = findPromo(b.dataset.offer) || (same ? promo : null); if (!p) return;
-  setPmsg("");
-  if (same && !offerFit(p, summary()).need) clearPromo(); else applyPromo(p);
-});
-$("papply").addEventListener("click", async () => {
-  const code = $("pcode").value.trim().toUpperCase(); if (!code) { setPmsg("Type a code first.", "bad"); return; }
-  let p = findPromo(code), why = "none";
-  const own = coupons.find(c => c.code === code);   // a coupon of this phone that has not started yet, or has ended
-  if (!p && own) { const soon = own.from && today < own.from; setPmsg(soon ? "This coupon works from " + dayShown(own.from) + "." : "This coupon was valid until " + dayShown(own.until) + ".", soon ? "wait" : "bad"); return; }
-  if (!p && apiV >= 2 && !TEST && /^[A-Z0-9]{6,12}$/.test(code)) {   // a coupon from an earlier order: the sheet knows
-    setPmsg("Checking the code…");
-    const r = await post({ act: "coupon", code, phone: form().phone }, 10000);
-    if (!r) { setPmsg("The code could not be checked. Please try again.", "bad"); return; }
-    if (r.coupon) { addCoupon(r.coupon); p = findPromo(code); why = "date"; } else why = r.why;
-  }
-  if (!p) { setPmsg(COUPON_WHY[why] || COUPON_WHY.none, "bad"); return; }
+let codeRun = 0, asking = "";   // asking: the coupon that the customer has just applied and the sheet is being asked about
+function applyPromo(p) { codeRun++; asking = ""; promo = p; drawBill(); if (offerFit(p, summary()).need) pointTo(p.code); }
+function clearPromo() { codeRun++; asking = ""; promo = null; setPmsg(""); drawBill(); }
+function applyTyped(p) {
   applyPromo(p); $("pcode").value = "";   // from here on the code is one of the offers above
   const need = offerFit(p, summary()).need;
   setPmsg(p.code + (need ? " is not applicable yet: add " + inr(need) + " more." : " is applied."), need ? "wait" : "ok");
+}
+function refuseCoupon(code, why) {   // the reason stands on the offer itself
+  if (promo && promo.code === code) promo = null;
+  drawBill(); if (findPromo(code)) { pointTo(code); $("osay").textContent = code + ": " + why; }
+}
+/* A coupon from an earlier order comes off the bill only after the sheet has said that it can still be used. A good answer
+   counts for five minutes. Without an answer, a coupon kept on this phone is taken; "Proceed to pay" asks again. */
+async function applyCoupon(code, typed) {
+  const run = ++codeRun, last = heard[code];
+  let a = last && !last.why && Date.now() - last.t < 5 * 60000 ? last : null;
+  if (!a && !TEST) {
+    asking = code; if (typed) setPmsg("Checking the code…"); drawOffers();
+    a = await askCoupon(code);
+    if (run !== codeRun) return;   // another offer was picked in the meantime
+    asking = "";
+  }
+  if (step > 2 || busyNext) { setPmsg(""); drawOffers(); return; }   // the order has gone to the sheet with the amount that was shown
+  const p = findPromo(code), why = a && a.why ? a.text : p ? "" : a ? couponText(Object.assign({ why: "date" }, ownCoupon(code))) : TEST ? "Test mode does not check coupons." : "The code could not be checked. Please try again.";
+  if (!why) { if (typed) applyTyped(p); else applyPromo(p); }
+  else { refuseCoupon(code, why); if (typed) setPmsg(why, a && !/^(used|none|phone)$/.test(a.why) ? "wait" : "bad"); }
+}
+function checkCoupons() {   // when the cart opens: a coupon that somebody else has used meanwhile must not look usable
+  if (TEST) return;
+  coupons.filter(c => !c.used && isLive(couponOffer(c)) && !(heard[c.code] && !heard[c.code].why && Date.now() - heard[c.code].t < 5 * 60000)).forEach(async c => {
+    const was = JSON.stringify(livePromos), a = await askCoupon(c.code), on = !!promo && promo.code === c.code;
+    if (!a || step !== 1) return;   // after the cart, "Proceed to pay" asks again
+    if (a.why && on) refuseCoupon(c.code, a.text);
+    else if (a.why || JSON.stringify(livePromos) !== was) { if (on) promo = findPromo(c.code) || promo; drawBill(); }
+  });
+}
+$("offers").addEventListener("click", e => {
+  const t = e.target.closest("[data-terms]"), b = e.target.closest("[data-offer]");
+  if (t) { termsOpen = termsOpen === t.dataset.terms ? "" : t.dataset.terms; drawOffers(); return; }
+  if (!b || b.dataset.offer === asking) return;
+  const same = promo && promo.code === b.dataset.offer, p = findPromo(b.dataset.offer) || (same ? promo : null); if (!p) return;
+  setPmsg("");
+  if (same && !offerFit(p, summary()).need) clearPromo(); else if (p.mine) applyCoupon(p.code); else applyPromo(p);
+});
+$("papply").addEventListener("click", () => {
+  const code = $("pcode").value.replace(/\s/g, "").toUpperCase(), p = findPromo(code), own = ownCoupon(code);
+  if (!code) { setPmsg("Type a code first.", "bad"); return; }
+  if (!p && own) { setPmsg(couponText(Object.assign({ why: "date" }, own)), today > own.until ? "bad" : "wait"); return; }   // kept on this phone, but it has not started yet or has ended
+  if (!p && !/^[A-Z0-9]{6,12}$/.test(code)) { setPmsg(COUPON_WHY.none, "bad"); return; }
+  if (!p || p.mine) { if (code !== asking) applyCoupon(code, true); return; }
+  applyTyped(p);
 });
 $("pcode").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); $("papply").click(); } });
 let busy = false;
@@ -3031,6 +3098,7 @@ $("clear").addEventListener("click", () => {
     if (!st.rstCo) for (let k = 1; k <= want; k++) coPush(k);
     const got = setStep(want); try { history.replaceState({ rstCo: got, d: coDepth() || want }, ""); } catch (e) {}
     if (got === 3 && paying) $("msg").textContent = PAID_MSG;
+    if (got === 1) checkCoupons();
     drawFar();
   } else if (back) { try { history.go(-back); } catch (e) {} }   // entries left over from before the reload
   else if (location.hash === "#review") { try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {} openReview(0); }   // the link the shop sends to a customer
