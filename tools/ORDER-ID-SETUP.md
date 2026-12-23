@@ -1,21 +1,80 @@
-# Order IDs for WhatsApp orders (RST-DDMMYY-NNN)
+# Orders in the Google Sheet: order IDs, payments and fake orders
 
-When a customer taps **Proceed to pay** on the Delivery screen, the website asks a small
-Google Apps Script for the next order ID of the day, for example
-`RST-171226-001`, then `RST-171226-002`. The count restarts at 001 every day
-(India time). The ID goes on the first line of the WhatsApp message and is
-shown to the customer on the page. Every order is also saved as a row in a
-Google Sheet.
+The website sends every order to a small Google Apps Script inside the
+**RST Orders** Google Sheet. The script gives the order its ID and keeps paid
+and unpaid orders apart.
 
-Until the script is set up, or if Google does not answer within 8 seconds,
-the website uses a time-based ID instead, for example `RST-171226-T153712`
-(the T means "time": 15:37:12 IST). Orders never stop because of this, and a
-time-based ID can never be the same as a counted one.
+## What happens to an order
+
+| Step | Where the order is | Payment column |
+| --- | --- | --- |
+| Customer taps **Proceed to pay** | tab **Not paid yet** | Not paid |
+| Customer pays, types the 12-digit UPI reference number and sends the order on WhatsApp | moves to the tab **Orders** | To check |
+| Customer taps "I can't find it" instead of typing the number | stays in **Not paid yet** | Says paid |
+| Items without a price: you still have to send the price | stays in **Not paid yet** | Price asked |
+| You found the money in PhonePe | **Orders** | you pick **Paid** |
+| The money never came | **Orders** | you pick **Not received** |
+
+So an order that nobody paid for never gets into **Orders**.
+
+## What to do with a new order
+
+1. Open **Orders**. New rows say **To check**.
+2. Look in PhonePe for the amount and the number in **UPI ref no.** (PhonePe
+   calls it UTR).
+3. Money is there: set **Payment** to **Paid** and pack the order.
+   Money is not there: ask the customer on WhatsApp, or set **Not received**.
+
+A typed number alone proves nothing, because anyone can type 12 digits. Pack
+only after you have seen the money.
+
+**Not paid yet** needs a look only for rows that say **Says paid** or **Price
+asked**, or when money arrives in PhonePe and no order matches it (the payment
+note is the order ID). Set **Payment** to **Paid** there and the row moves to
+**Orders** by itself. Rows marked Not paid or Price asked are deleted after 30
+days; Says paid rows stay.
+
+## The Check column
+
+Empty means that nothing looked wrong. Otherwise it says what did:
+
+- the name looks made up, or the address looks incomplete
+- the location is more than 25 km from Vijayawada
+- the UPI reference number was already used for another order
+- the total does not match the prices and offers in this sheet
+- earlier orders from the same number were marked Not received
+- a coupon came from an order that is not marked Paid yet
+
+## Block a number
+
+In the **Settings** tab, type the mobile number next to **Blocked phone
+numbers** (several numbers: put commas between them). The website then asks
+that customer to call the shop and does not take the order.
+
+The script also stops a flood: it accepts at most 40 new orders, 40 payment
+notes and 15 reviews in an hour. The numbers are in `MAX_PER_HOUR` at the top
+of the script.
+
+## Order IDs
+
+`RST-171226-001` is the first order of 17 December 2026, `RST-171226-002` the
+second. The count restarts at 001 every day (India time). If Google does not
+answer within 8 seconds, the website uses a time instead, for example
+`RST-171226-T153712` (15:37:12 IST), and sends the full order to the sheet
+again when the customer sends it on WhatsApp. Orders never stop because of this.
+
+A customer who changes the order before paying keeps the same ID and row.
+
+## Your own columns
+
+You may move columns and add your own in both tabs. The script finds its
+columns by their names in row 1, so do not rename them. Use dropdowns, not tick
+boxes: a tick box fills its cell, and new orders would then be written below the
+last tick box.
 
 ## One-time setup (about 5 minutes, from your own Google account)
 
-1. Open <https://sheets.new> to make a new Google Sheet. Name it
-   `Rama Sai Traders orders`.
+1. Open <https://sheets.new> to make a new Google Sheet and name it.
 2. In the sheet, choose **Extensions > Apps Script**.
 3. Delete the sample code in `Code.gs` and paste the whole of
    [`order-id-apps-script.gs`](order-id-apps-script.gs). Click **Save**.
@@ -27,39 +86,18 @@ time-based ID can never be the same as a counted one.
    app", click **Advanced > Go to (project name) (unsafe)**. This warning is
    normal for a script you wrote yourself.
 7. Copy the **Web app URL**. It looks like
-   `https://script.google.com/macros/s/AKfy.../exec`.
-8. Optional check: open that URL in a browser. It should show
+   `https://script.google.com/macros/s/AKfy.../exec`. Put it between the quotes
+   of `ORDER_ID_URL` in section **1f. ORDER IDs** of `index.html`.
+8. In the function list next to **Run**, choose **setupCatalogue** and click
+   **Run**, then do the same with **setupOrders**. All tabs are now there.
+9. Optional check: open the URL in a browser. It should show
    `{"ok":true,...,"ordersToday":0}`. Opening it does not use up an ID.
-
-## Put the URL in the website
-
-In `index.html`, find this line in section **1f. ORDER IDs** (just below the delivery charge):
-
-```js
-const ORDER_ID_URL = "";
-```
-
-Paste the URL between the quotes and commit:
-
-```js
-const ORDER_ID_URL = "https://script.google.com/macros/s/AKfy.../exec";
-```
 
 ## Later changes to the script
 
-After editing the script, use **Deploy > Manage deployments > Edit (pencil)
-> Version: New version > Deploy**. This keeps the same URL. A fresh
-"New deployment" makes a new URL, which would then need to go into
-`index.html` again.
-
-## Notes
-
-- The **Orders** tab is created by the script on the first order, with
-  columns: Time (IST), Order ID, Name, Phone, Order type, Items, Total,
-  Address, Map link, Notes.
-- The ID is needed before the payment, because it is the payment note in the
-  UPI app. So a row in the Orders tab means that the customer reached the
-  Payment screen, not that they paid: check PhonePe and WhatsApp.
-- If the customer goes back and forth without changing the order, the website
-  reuses the same ID. A changed order gets a new one, and a customer who
-  leaves without sending the WhatsApp message leaves a gap.
+Paste the new code, click **Save**, then use **Deploy > Manage deployments >
+Edit (pencil) > Version: New version > Deploy**. This keeps the same URL. A
+fresh "New deployment" makes a new URL, which would then need to go into
+`index.html` again. After an update of 23 December 2026 or later, run
+**setupOrders** once: it adds new tabs, columns and settings and leaves what is
+there as it is.

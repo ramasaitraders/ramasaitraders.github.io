@@ -17,7 +17,7 @@ never empty.
 3. In the function list at the top (next to **Run**), choose
    **setupCatalogue**, then click **Run**. If Google asks for permission,
    allow it as before. Three new tabs appear in the sheet: **Catalogue**,
-   **Offers** and **Settings**, filled with today's website prices and the
+   **Offers** and **Settings**, filled with the website prices and the
    LAUNCH10 offer. Running it again never overwrites a tab that exists.
 4. Click **Deploy > Manage deployments**, click the pencil (**Edit**), set
    **Version: New version**, and click **Deploy**. The web app URL stays the
@@ -76,13 +76,13 @@ FLAT50, FREEDEL) to **Yes**.
 | Minimum orders for the badge | 1 | A product needs at least this many orders |
 
 The count is the number of orders that included the product, read from the
-**Items** column of the **Orders** tab. Out-of-stock products never show the
-badge. The count is refreshed about every 5 minutes. Test orders also count;
-delete their rows in the Orders tab to remove them.
+**Items** column of the **Orders** tab. Orders marked **Not received** and
+out-of-stock products do not count. The count is refreshed about every 5 minutes.
+Test orders also count; delete their rows in the Orders tab to remove them.
 
-You can add columns of your own to the right of **Notes** in the Orders tab, for
-example Payment received and Order status. Use dropdowns, not tick boxes: a tick box
-fills its cell, and new orders would then be written below the last tick box.
+The other rows of the Settings tab are explained in
+[ORDER-ID-SETUP.md](ORDER-ID-SETUP.md) (blocked numbers, unpaid orders) and
+[REVIEWS-AND-COUPONS.md](REVIEWS-AND-COUPONS.md) (reviews, next-order coupon).
 
 ## "Pairs with" column (optional): what the cart suggests
 
@@ -116,6 +116,7 @@ column is added, the row works with the automatic picks only. The limits
   returning customer sees the latest prices at once; a first-time visitor sees
   them a second or two after the page opens.
 - Prices in the WhatsApp message and bill are always taken from what the
-  website shows at the moment the customer sends the order.
+  website shows at the moment the customer sends the order. If they differ from
+  this sheet, the **Check** column of the order says so.
 - Editing the sheet needs no new deployment. Only changing the script code
   needs step 4 again.
