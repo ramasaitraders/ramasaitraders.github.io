@@ -8,7 +8,7 @@ and unpaid orders apart.
 
 | Step | Where the order is | Payment column |
 | --- | --- | --- |
-| Customer taps **Proceed to pay** | tab **Not paid yet** | Not paid |
+| Customer taps **Proceed to pay with UPI** | tab **Not paid yet** | Not paid |
 | Customer pays, types the 12-digit UPI reference number and sends the order on WhatsApp | moves to the tab **Orders** | To check |
 | Customer taps "I can't find it" instead of typing the number | stays in **Not paid yet** | Says paid |
 | Items without a price: you still have to send the price | stays in **Not paid yet** | Price asked |
@@ -34,7 +34,7 @@ the name and number after "Deliver to:".
 
 **Not paid yet** needs a look only for rows that say **Says paid** or **Price
 asked**, or when money arrives in PhonePe and no order matches it (the payment
-note is the order ID). Set **Payment** to **Paid** there and the row moves to
+note is the order ID with spaces, such as RST 171226 001). Set **Payment** to **Paid** there and the row moves to
 **Orders** by itself. Rows marked Not paid or Price asked are deleted after 30
 days; Says paid rows stay.
 

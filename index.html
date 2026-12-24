@@ -312,7 +312,7 @@ textarea.in{display:block;resize:vertical}
 /* mobile number with a fixed +91 in front */
 .tel{display:flex;align-items:center;border:1.5px solid var(--dash);border-radius:12px;background:var(--field)}
 .tel>span{flex:none;padding:0 11px 0 14px;border-right:1px solid var(--line);color:var(--mute);line-height:26px}
-.tel .in{flex:1;border:0;padding-left:12px;background:none;box-shadow:none}
+.tel .in{flex:1;min-height:45px;border:0;padding-left:12px;background:none;box-shadow:none}
 .tel:focus-within{border-color:var(--go);box-shadow:0 0 0 3px rgba(var(--gorgb),.14)}
 .tel.bad{border-color:var(--red);background:#fff6f5}
 .err{color:var(--red);font-size:13px;line-height:1.4;font-weight:500;margin:6px 0 0}
@@ -621,26 +621,56 @@ body.lock .wafab{visibility:hidden}
 .saved{margin:14px -16px -16px;padding:10px 16px;background:var(--leafsoft);color:var(--leaf);font-size:14px;font-weight:600}
 .coside .note{padding:0 2px}
 
-/* step 2: address and customer */
-.sachips{display:flex;gap:8px;overflow-x:auto;padding:12px 2px 6px;margin:0 -2px;scrollbar-width:none}
-.sachips::-webkit-scrollbar{display:none}
-.sachip{flex:none;display:flex;flex-direction:column;align-items:flex-start;gap:1px;max-width:200px;min-height:52px;padding:8px 14px;border-radius:12px;border:1.5px solid var(--dash);background:var(--field);text-align:start}
-.sachip b{font-size:14.5px;font-weight:600}
-.sachip small{max-width:100%;color:var(--mute);font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.sachip.on{border-color:var(--go);background:var(--brandsoft)}
-.saacts{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;margin-top:4px;font-size:13.5px;color:var(--mute)}
-.saacts[hidden]{display:none}
-.saacts button{min-height:36px;padding:0 4px;border:0;background:none;color:var(--go);font-weight:600;font-size:14px;text-decoration:underline;text-underline-offset:3px}
-.saacts button.del{color:var(--red)}
-.locbtn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:50px;margin:0 0 10px;border-radius:12px;border:1.5px solid var(--go);background:var(--brandsoft);color:var(--go);font-weight:600;transition:background-color .15s}
-.locbtn svg{width:20px;height:20px;flex:none}
+/* step 2: delivery. The only solid brown thing on this screen is the big button; what is chosen has a brown outline and a tint */
+.whoseg{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:12px 0 0;padding:4px;border-radius:14px;background:var(--bg);box-shadow:inset 0 0 0 1px var(--line)}
+.whoseg button{display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:4px 8px;border:1.5px solid transparent;border-radius:11px;background:none;color:var(--mute);font-weight:500;font-size:15px;line-height:1.2;transition:background-color .15s,border-color .15s,color .15s}
+.whoseg button[aria-pressed="true"]{border-color:var(--go);background:var(--card);color:var(--go);font-weight:600;box-shadow:0 1px 5px rgba(var(--shrgb),.16)}
+.whoseg svg,.locbtn svg,.adico svg,.salabels svg{flex:none;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+/* saved addresses: one row each; the chosen one is opened up and has Edit and Delete */
+.hrow{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.hrow .link{flex:none;margin:-8px 0}
+.hrow .ch:focus{outline:0}
+.adhead{margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+.link[hidden]{display:none}
+.adlist{margin:10px 0 -6px}
+.adlist[hidden],.adform[hidden]{display:none}
+.adr{border:1.5px solid transparent;border-radius:14px}
+.adr+.adr{margin-top:2px}
+.adr.on{border-color:var(--go);background:var(--brandsoft)}
+.adpick{display:flex;align-items:flex-start;width:100%;min-height:56px;padding:9px 12px 9px 9px;border:0;border-radius:13px;background:none;text-align:start}
+.adico{flex:none;display:grid;place-items:center;width:36px;height:36px;margin-right:11px;border-radius:50%;background:var(--bg);color:var(--go)}
+.adr.on .adico{background:var(--card)}
+.adtx{flex:1;min-width:0;line-height:1.4}
+.adtx b{display:block;font-size:15px;font-weight:600;line-height:1.3}
+.adtx span{display:block;color:var(--mute);font-size:13.5px}
+.adr:not(.on) .adtx span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.adr.on .adtx span{color:var(--ink)}
+.adr.on .adtx span+span{margin-top:2px;color:var(--mute)}
+.adtx.solo{align-self:center;color:var(--go);font-weight:600}
+.adtick{flex:none;width:20px;height:20px;margin:8px 0 0 10px;border:1.5px solid var(--dash);border-radius:50%;background:var(--card)}
+.adr.on .adtick{border-color:var(--go);background:var(--go) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='m5 9.3 2.7 2.7L13 6.4' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% no-repeat}
+.adacts{display:flex;margin:-6px 0 0 50px;padding-bottom:4px}
+.adacts button{min-height:40px;margin-right:12px;padding:0 6px;border:0;background:none;color:var(--go);font-weight:600;font-size:14px}
+.adacts .del{color:var(--mute);font-weight:500}
+.adacts .del.arm{color:var(--red);font-weight:600}
+.admore{display:block;min-height:44px;padding:0 9px 0 57px;border:0;background:none;color:var(--mute);font-weight:500;font-size:14px}
+/* the address itself */
+.co .adform>label:first-of-type{margin-top:12px}
+.locway{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px}
+.locway[hidden]{display:none}
+@media(max-width:385px){.locway .locbtn{gap:5px;padding:6px 3px;font-size:14px}.locway svg{width:18px;height:18px}}
+.locbtn{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;min-height:48px;padding:6px 8px;border-radius:12px;border:1.5px solid var(--go);background:var(--card);color:var(--go);font-weight:600;font-size:14.5px;line-height:1.2;transition:background-color .15s}
 .locbtn:disabled{opacity:.65}
 .locbtn[hidden]{display:none}
-.whoseg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
-.whoseg button{min-height:48px;padding:6px 10px;border-radius:12px;border:1.5px solid var(--dash);background:var(--field);font-weight:600;font-size:15px}
-.whoseg button[aria-pressed="true"]{border-color:var(--go);background:var(--go);color:#fff}
+.locway+.in,.mapbox+.in{margin-top:8px}
+.locset{display:flex;align-items:center;gap:11px;min-height:58px;padding:8px 14px 8px 11px;border-radius:12px;background:var(--leafsoft)}
+.locset[hidden]{display:none}
+.locset>svg{flex:none;width:24px;height:24px;color:var(--leaf)}
+.locset>span{flex:1;line-height:1.35;font-size:13.5px}
+.locset b{display:block;font-size:15px;font-weight:600;color:var(--leaf)}
+.locset a{color:var(--ink);text-underline-offset:3px}
 .nudge button{display:block;min-height:40px;margin-top:8px;padding:0 14px;border:0;border-radius:10px;background:var(--go);color:#fff;font-weight:600;font-size:14px}
-.mapbox{margin:0 0 10px;padding:12px;border:1.5px solid var(--dash);border-radius:12px;background:var(--field)}
+.mapbox{margin:8px 0 0;padding:12px;border:1.5px solid var(--dash);border-radius:12px;background:var(--field)}
 .mapbox[hidden]{display:none}
 .mapbox .promo .in{text-transform:none}
 .mapres{display:flex;flex-direction:column;gap:6px;margin-top:8px}
@@ -649,17 +679,30 @@ body.lock .wafab{visibility:hidden}
 .mapwrap{position:relative;height:300px;margin:10px 0;border-radius:10px;overflow:hidden;isolation:isolate;background:var(--brandsoft)}
 .mapwrap>div{position:absolute;top:0;right:0;bottom:0;left:0}
 .mapwrap>svg{position:absolute;z-index:1000;left:50%;top:50%;width:44px;height:44px;margin:-40px 0 0 -22px;color:#c5221f;pointer-events:none;filter:drop-shadow(0 2px 2px rgba(0,0,0,.35))}
-.mapbox .locbtn{margin:10px 0 0;background:var(--go);color:#fff}
+.mapbox .locbtn{margin:10px 0 0;background:var(--go);color:#fff;font-size:15px}
 .nudge{margin:10px 0 0;padding:10px 12px;border-radius:12px;background:var(--sunsoft);color:#5a3d00;font-size:13.5px;line-height:1.45;font-weight:500}
 .nudge[hidden]{display:none}
 .nudge.ok{margin:0 0 14px;background:var(--leafsoft);color:var(--leaf)}
-.savebox{margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
-.savebox[hidden]{display:none}
-.savebox h5{margin:0;font-size:14.5px;font-weight:600}
-.salabels{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-.salabels button{min-height:40px;padding:0 16px;border-radius:999px;border:1.5px solid var(--dash);background:var(--field);font-weight:500;font-size:14.5px}
-.salabels button[aria-pressed="true"]{border-color:var(--go);background:var(--go);color:#fff}
-#saName[hidden],#saNameL[hidden]{display:none}
+/* "Save this address": a tick box, then what to call it */
+.savebox{margin-top:16px;padding-top:6px;border-top:1px solid var(--line)}
+.co .ck{display:flex;align-items:center;gap:10px;min-height:44px;margin:0;font-size:15px;font-weight:500;cursor:pointer}
+.ck input{flex:none;width:20px;height:20px;margin:0;accent-color:var(--go)}
+.salabels{display:flex;flex-wrap:wrap;gap:8px;margin-top:2px}
+.salabels[hidden]{display:none}
+.salabels button{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 15px 0 11px;border-radius:999px;border:1.5px solid var(--dash);background:var(--card);color:var(--mute);font-weight:500;font-size:14.5px}
+.salabels svg{width:18px;height:18px}
+.salabels button[aria-pressed="true"]{border-color:var(--go);background:var(--brandsoft);color:var(--go);font-weight:600}
+#saName{margin-top:10px}
+#saName[hidden],#saveCk[hidden],.sahd[hidden]{display:none}
+.sahd{margin:10px 0 8px;font-size:13.5px;font-weight:600}
+#saDone{margin-top:14px}
+/* "Your details", when the order is for someone else: one line until it has to be changed */
+.buytx{margin:6px 0 0;line-height:1.45}
+.buytx[hidden],#buyForm[hidden]{display:none}
+/* a box that starts with one line and grows with the text (growBox); no handle, because a finger that scrolls past can catch it */
+textarea.grow{resize:none;overflow:hidden;min-height:48px;max-height:148px}
+.co .cocard>label:first-child{margin-top:0}
+/* payment choices: only while cash on delivery is on, or to say that an item has no price yet */
 fieldset.cocard legend.ch{float:left;width:100%}
 fieldset.cocard .payopts{clear:both;padding-top:10px}
 .payopts{display:flex;flex-direction:column;gap:8px}
@@ -669,24 +712,27 @@ fieldset.cocard .payopts{clear:both;padding-top:10px}
 .popt b{font-size:15px;font-weight:600}
 .popt small{color:var(--mute);font-size:13px;line-height:1.4}
 .popt.on{border-color:var(--go);background:var(--brandsoft)}
-.popt[hidden]{display:none}
-/* UPI is the only way to pay: nothing to choose, so no radio button */
-.one .payopts{padding-top:4px!important}
-.co .one .popt{padding:0;border:0;background:none;cursor:default}
-.one .popt input{position:absolute;opacity:0;pointer-events:none}
+.payopts[hidden]{display:none}
+#payNote{clear:both}
 
 /* step 3: pay, then the UPI reference number */
 .num{flex:none;width:26px;height:26px;border-radius:50%;background:var(--hd1);color:#fff;font-size:14px;font-weight:600;display:grid;place-items:center}
 .upi[hidden]{display:none}
 .pgrid{text-align:center}
-.pgrid .note{text-wrap:balance}
+#qrTip{margin-top:18px;color:var(--ink);font-size:14px;text-wrap:balance}
+#payFor{margin-top:4px}
 .qr{width:240px;width:clamp(200px,34vh,256px);max-width:100%;margin:14px auto 0;padding:3px;border:1.5px solid var(--dash);border-radius:20px;overflow:hidden;background:#fff}
 .qr svg{display:block;width:100%;height:auto}
-.payapps{display:grid;grid-template-columns:repeat(auto-fit,minmax(4.75em,1fr));gap:8px 6px;margin-top:10px;font-size:14px}
+/* on a phone: the "Pay with UPI" button first, then the UPI ID, then the code for another phone */
+.paynow{margin-top:14px;text-align:center}
+.paynow[hidden]{display:none}
+.paynow .cta{width:100%}
+.paynow .nudge{text-align:start}
+.payapps{margin-top:10px;padding:12px;border-radius:14px;background:var(--brandsoft)}
 .payapps[hidden]{display:none}
-.payapps a{display:flex;align-items:center;justify-content:center;min-height:48px;padding:4px 2px;border-radius:12px;border:1px solid var(--go);color:var(--go);font-weight:600;line-height:1.15;text-align:center;text-decoration:none}
-@media(max-width:380px){.payapps{font-size:13.5px}}
-@media(max-width:359px){.payapps{grid-template-columns:1fr 1fr}}
+.payapps p{margin:0 0 10px;font-size:14px;font-weight:600}
+.payapps div{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.payapps a,.payapps button{display:flex;align-items:center;justify-content:center;min-height:48px;padding:4px 8px;border-radius:12px;border:1.5px solid var(--go);background:var(--card);color:var(--go);font-weight:600;font-size:15px;line-height:1.2;text-decoration:none}
 .upirow{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px;padding:10px 10px 10px 14px;border-radius:14px;background:var(--bg);text-align:start}
 .upirow small{display:block;color:var(--mute);font-size:13px;line-height:1.35}
 .upirow b{display:block;font-size:15px;font-weight:600;word-break:break-word}
@@ -732,7 +778,7 @@ fieldset.cocard .payopts{clear:both;padding-top:10px}
 body.co-on{overflow:hidden}
 body.co-on>*:not(.co){visibility:hidden}
 
-@media(hover:hover){.coback:hover{background:rgba(255,255,255,.26)}.more:hover{background:var(--brandsoft)}#delBox>.locbtn:hover{background:#f2e3cc}.cta:hover{background:var(--deep)}.cta.send:hover{background:#0f6636}.clear:hover{color:var(--red)}}
+@media(hover:hover){.coback:hover{background:rgba(255,255,255,.26)}.more:hover{background:var(--brandsoft)}.locbtn:hover,.adr:not(.on) .adpick:hover{background:var(--brandsoft)}.mapbox .locbtn:hover{background:var(--deep)}.cta:hover{background:var(--deep)}.cta.send:hover{background:#0f6636}.clear:hover{color:var(--red)}}
 
 /* computers: steps left, bill and button right */
 @media(min-width:900px){
@@ -746,23 +792,34 @@ body.co-on>*:not(.co){visibility:hidden}
   .cobar .cowrap{max-width:none;padding:0}
   .coside .cobar{margin:14px 0 12px}
   .coside .ctal{display:none}
-  .pgrid{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 26px;align-items:center;text-align:start}
-  .qr{width:250px;margin:14px 0 0}
+  .pgrid{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 26px;text-align:start}
+  .qr{grid-column:1;grid-row:1/3;width:250px;margin:14px 0 0}
+  #qrTip{grid-column:2;grid-row:1;align-self:end;margin:0}
+  .pgrid .upirow{grid-column:2;grid-row:2;align-self:start}
   .f2{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
   .row2 button{flex:none;padding:0 20px}
 }
 /* iPhones before iOS 14.5 and Chrome before 84 ignore gap in flex rows: the script then sets .nogap and margins do the same job */
-.nogap .tabs>*+*,.nogap .promo>*+*,.nogap .row2>*+*,.nogap .sachips>*+*,.nogap .arrows>*+*{margin-left:8px}
-.nogap .shead>*+*:not(.x),.nogap .arow>*+*,.nogap .popt>*+*,.nogap .upirow>*+*,.nogap .saacts>*+*,.nogap .cohead>*+*,.nogap .tgrid>*+*,.nogap .rsum>*+*,.nogap .ch>*+*,.nogap .ahead>*+*,.nogap .addpic>label~*{margin-left:10px}
+.nogap .tabs>*+*,.nogap .promo>*+*,.nogap .row2>*+*,.nogap .arrows>*+*{margin-left:8px}
+.nogap .shead>*+*:not(.x),.nogap .arow>*+*,.nogap .popt>*+*,.nogap .upirow>*+*,.nogap .hrow>*+*,.nogap .cohead>*+*,.nogap .tgrid>*+*,.nogap .rsum>*+*,.nogap .ch>*+*,.nogap .ahead>*+*,.nogap .addpic>label~*{margin-left:10px}
 .nogap .corow>.ctal:not(:empty)~*,.nogap .brow>*+*,.nogap .tot>*+*{margin-left:14px}
-.nogap .tab svg,.nogap h2::before,.nogap .trail svg,.nogap .cta svg,.nogap .wabtn svg,.nogap .acall svg,.nogap .locbtn svg,.nogap .more svg,.nogap .fd>svg,.nogap .tver svg,.nogap .addpic label svg{margin-right:8px}
+.nogap .tab svg,.nogap h2::before,.nogap .trail svg,.nogap .cta svg,.nogap .wabtn svg,.nogap .acall svg,.nogap .locbtn svg,.nogap .whoseg svg,.nogap .salabels svg,.nogap .locset>svg,.nogap .ck input,.nogap .more svg,.nogap .fd>svg,.nogap .tver svg,.nogap .addpic label svg{margin-right:8px}
 .nogap .tab .n{margin-left:6px}.nogap .salabels>*,.nogap .rhead>*,.nogap .rnew>*{margin:0 10px 10px 0}.nogap .payopts>*+*{margin-top:8px}.nogap .otx>*+*{margin-top:2px}.nogap .fd .fdbar{margin-top:8px}
 
 </style>
 </head>
 <body>
 <!-- the WhatsApp logo as WhatsApp draws it (Simple Icons, CC0); used by every WhatsApp button -->
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-wa" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></symbol></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-wa" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></symbol>
+<!-- line icons of the Delivery screen, 24 x 24; the colour and the line come from the style of the svg that uses them -->
+<symbol id="i-me" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.6"/><path d="M4.8 19.6c.9-3.6 3.7-5.4 7.2-5.4s6.3 1.8 7.2 5.4"/></symbol>
+<symbol id="i-two" viewBox="0 0 24 24"><circle cx="9" cy="8.4" r="3.2"/><path d="M2.8 19c.7-3.3 3-5 6.2-5s5.5 1.7 6.2 5M15.6 5.6a3.2 3.2 0 0 1 0 5.7M17.3 14.4c2 .6 3.4 2.1 3.9 4.6"/></symbol>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11.2 12 4.5l8 6.7V19a1 1 0 0 1-1 1h-4.6v-5.2H9.6V20H5a1 1 0 0 1-1-1z"/></symbol>
+<symbol id="i-work" viewBox="0 0 24 24"><rect x="3.5" y="7.5" width="17" height="12" rx="2"/><path d="M8.8 7.5V6a1.5 1.5 0 0 1 1.5-1.5h3.4A1.5 1.5 0 0 1 15.2 6v1.5M3.5 12.6h17"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-6.2-6.5-11.3a6.5 6.5 0 0 1 13 0C18.5 14.8 12 21 12 21Z"/><circle cx="12" cy="9.7" r="2.3"/></symbol>
+<symbol id="i-gps" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6.2"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3"/></symbol>
+<symbol id="i-map" viewBox="0 0 24 24"><path d="m3.5 6.5 5.5-2 6 2 5.5-2v13l-5.5 2-6-2-5.5 2zM9 4.5v13M15 6.5v13"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5.5v13M5.5 12h13"/></symbol></svg>
 <header>
   <img class="art art-t" src="images/art-top.webp" alt="" aria-hidden="true" loading="lazy">
   <img class="art art-s" src="images/art-sprig-bottom.webp" alt="" aria-hidden="true" loading="lazy">
@@ -887,29 +944,26 @@ body.co-on>*:not(.co){visibility:hidden}
           <p class="sr" id="osay" aria-live="polite"></p>
         </div>
       </section>
-      <!-- step 2: delivery details -->
+      <!-- step 2: delivery details. The first card says who the order is for, then shows the saved addresses or, for a new one, the form -->
       <section class="cs" data-step="2" hidden>
         <div class="cocard">
           <h4 class="ch" id="whoHd">Who is this order for?</h4>
           <div class="whoseg" id="whoSeg" role="group" aria-labelledby="whoHd">
-            <button type="button" data-who="me" aria-pressed="true">Me</button>
-            <button type="button" data-who="other" aria-pressed="false">Someone else</button>
+            <button type="button" data-who="me" aria-pressed="true"><svg aria-hidden="true"><use href="#i-me"/></svg>Me</button>
+            <button type="button" data-who="other" aria-pressed="false"><svg aria-hidden="true"><use href="#i-two"/></svg>Someone else</button>
           </div>
           <p class="note" id="whoNote" hidden></p>
-        </div>
-        <div class="cocard" id="savedBox" hidden>
-          <h4 class="ch">Saved addresses</h4>
-          <div class="sachips" id="saChips" role="group" aria-label="Saved addresses"></div>
-          <div class="saacts" id="saActs" hidden><span id="saNow"></span><button type="button" id="saEdit">Edit</button><button type="button" id="saDel" class="del">Delete</button></div>
-          <p class="note" id="saMsg" aria-live="polite"></p>
-        </div>
-        <div class="cocard">
-          <h4 class="ch" id="whereHd">Where should we deliver?</h4>
-          <p class="note" id="areaNote"></p>
-          <div id="delBox">
-            <label for="cmap">Location on Google Maps <span class="req" aria-hidden="true">*</span></label>
-            <button type="button" class="locbtn" id="cloc"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.3 7 13 7 13s7-7.7 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg><span>Use my location</span></button>
-            <button type="button" class="locbtn" id="cpick" aria-expanded="false" aria-controls="mapBox"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="m3.5 6.5 5.5-2 6 2 5.5-2v13l-5.5 2-6-2-5.5 2zM9 4.5v13M15 6.5v13"/></svg><span>Choose on the map</span></button>
+          <div class="hrow adhead"><h4 class="ch" id="whereHd" tabindex="-1">Where should we deliver?</h4><button type="button" class="link" id="adCancel" hidden>Cancel</button></div>
+          <p class="note" id="saMsg" role="status"></p>
+          <div class="adlist" id="adList" role="group" aria-labelledby="whereHd" hidden></div>
+          <div class="adform" id="adForm">
+            <p class="note" id="areaNote"></p>
+            <label for="cmap">Location on the map <span class="req" aria-hidden="true">*</span></label>
+            <div class="locset" id="locSet" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="currentColor"/><path fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="m7.3 12.5 3.2 3.2 6.3-7"/></svg><span><b id="locOk">Location added</b><a id="locSee" target="_blank" rel="noopener">See it on Google Maps</a></span><button type="button" class="link" id="locEdit" aria-describedby="locOk">Change</button></div>
+            <div class="locway" id="locWay">
+              <button type="button" class="locbtn" id="cloc"><svg aria-hidden="true"><use href="#i-gps"/></svg><span>Use my location</span></button>
+              <button type="button" class="locbtn" id="cpick" aria-expanded="false" aria-controls="mapBox"><svg aria-hidden="true"><use href="#i-map"/></svg><span>Choose on map</span></button>
+            </div>
             <div class="mapbox" id="mapBox" hidden>
               <label for="mapQ" style="margin-top:0">Find the area, street or a landmark</label>
               <div class="promo"><input class="in" id="mapQ" type="search" enterkeyhint="search" autocomplete="off" placeholder="For example Benz Circle"><button type="button" id="mapGo">Search</button></div>
@@ -924,70 +978,73 @@ body.co-on>*:not(.co){visibility:hidden}
             <p class="nudge" id="locfar" role="status" hidden></p>
             <p class="err" id="eaddr" hidden></p>
             <label for="caddr">House or flat number, street and area <span class="req" aria-hidden="true">*</span></label>
-            <textarea class="in" id="caddr" rows="2" autocomplete="street-address" required aria-required="true" aria-describedby="ehome"></textarea>
+            <textarea class="in grow" id="caddr" rows="2" autocomplete="street-address" required aria-required="true" aria-describedby="ehome"></textarea>
             <p class="err" id="ehome" hidden></p>
-          </div>
-        </div>
-        <div class="cocard">
-          <h4 class="ch">Who receives it?</h4>
-          <p class="note" id="recNote" hidden>The delivery partner calls this number.</p>
-          <div class="f2">
-            <div><label for="cname">Full name <span class="req" aria-hidden="true">*</span></label>
-            <input class="in" id="cname" autocomplete="name" maxlength="60" required aria-required="true" aria-describedby="ename">
-            <p class="err" id="ename" hidden></p></div>
-            <div><label for="cphone">Mobile number <span class="req" aria-hidden="true">*</span></label>
-            <div class="tel"><span aria-hidden="true">+91</span><input class="in" id="cphone" type="tel" inputmode="tel" autocomplete="tel" placeholder="10 digits" required aria-required="true" aria-describedby="ephone"></div>
-            <p class="err" id="ephone" hidden></p></div>
-          </div>
-          <label for="cnote">Notes <span class="soft">(other items, brand, delivery time)</span></label>
-          <textarea class="in" id="cnote" rows="2"></textarea>
-          <div class="savebox" id="saveBox">
-            <h5 id="saveHd">Save this address as</h5>
-            <div class="salabels" id="saLabels" role="group" aria-labelledby="saveHd">
-              <button type="button" data-sl="Home" aria-pressed="false">Home</button>
-              <button type="button" data-sl="Work" aria-pressed="false">Work</button>
-              <button type="button" data-sl="other" aria-pressed="false">Other</button>
-              <button type="button" data-sl="" aria-pressed="false">Don&rsquo;t save</button>
+            <div class="f2">
+              <div><label for="cname"><span id="cnameL">Your full name</span> <span class="req" aria-hidden="true">*</span></label>
+              <input class="in" id="cname" autocomplete="name" maxlength="60" required aria-required="true" aria-describedby="ename">
+              <p class="err" id="ename" hidden></p></div>
+              <div><label for="cphone"><span id="cphoneL">Your mobile number</span> <span class="req" aria-hidden="true">*</span></label>
+              <div class="tel"><span aria-hidden="true">+91</span><input class="in" id="cphone" type="tel" inputmode="tel" autocomplete="tel" placeholder="10 digits" required aria-required="true" aria-describedby="ephone"></div>
+              <p class="err" id="ephone" hidden></p></div>
             </div>
-            <label for="saName" id="saNameL" hidden>Name for this address</label>
-            <input class="in" id="saName" maxlength="24" autocomplete="off" placeholder="For example Mom's house, Shop" hidden>
+            <p class="note" id="recNote" hidden>The delivery partner calls this number.</p>
+            <div class="savebox">
+              <label class="ck" id="saveCk"><input type="checkbox" id="saKeep" checked>Save this address for next time</label>
+              <p class="sahd" id="saHd" hidden>Save it as</p>
+              <div class="salabels" id="saLabels" role="group" aria-label="Save this address as">
+                <button type="button" data-sl="Home" aria-pressed="false"><svg aria-hidden="true"><use href="#i-home"/></svg>Home</button>
+                <button type="button" data-sl="Work" aria-pressed="false"><svg aria-hidden="true"><use href="#i-work"/></svg>Work</button>
+                <button type="button" data-sl="other" aria-pressed="false"><svg aria-hidden="true"><use href="#i-pin"/></svg>Other</button>
+              </div>
+              <input class="in" id="saName" maxlength="24" autocomplete="off" aria-label="Name for this address" hidden>
+              <p class="note" id="saWarn" aria-live="polite"></p>
+              <button type="button" class="locbtn" id="saDone" hidden>Save changes</button>
+            </div>
           </div>
         </div>
         <div class="cocard" id="buyBox" hidden>
-          <h4 class="ch">Your details</h4>
-          <p class="note">You pay for the order. We message or call you about it.</p>
-          <div class="f2">
-            <div><label for="bname">Your name <span class="req" aria-hidden="true">*</span></label>
+          <div class="hrow"><h4 class="ch">Your details</h4><button type="button" class="link" id="buyEdit" aria-label="Change your details">Change</button></div>
+          <p class="buytx" id="buyTx"></p>
+          <div class="f2" id="buyForm">
+            <div><label for="bname">Your full name <span class="req" aria-hidden="true">*</span></label>
             <input class="in" id="bname" autocomplete="name" maxlength="60" required aria-required="true" aria-describedby="ebname">
             <p class="err" id="ebname" hidden></p></div>
             <div><label for="bphone">Your mobile number <span class="req" aria-hidden="true">*</span></label>
             <div class="tel"><span aria-hidden="true">+91</span><input class="in" id="bphone" type="tel" inputmode="tel" autocomplete="tel" placeholder="10 digits" required aria-required="true" aria-describedby="ebphone"></div>
             <p class="err" id="ebphone" hidden></p></div>
           </div>
+          <p class="note">You pay for the order, and we message or call you about it.</p>
         </div>
-        <fieldset class="cocard" id="payBox">
+        <div class="cocard">
+          <label for="cnote">Note for the shop <span class="soft">(optional)</span></label>
+          <textarea class="in grow" id="cnote" rows="1" placeholder="Other items, brand, delivery time"></textarea>
+        </div>
+        <fieldset class="cocard" id="payBox" hidden>
           <legend class="ch">Payment</legend>
-          <div class="payopts">
-            <label class="popt on"><input type="radio" name="pay" value="upi" checked><span><b>Pay by UPI</b><small>PhonePe, Google Pay, Paytm or any UPI app. You pay on the next screen.</small></span></label>
+          <div class="payopts" id="payOpts">
+            <label class="popt on"><input type="radio" name="pay" value="upi" checked><span><b>Pay with UPI</b><small>Any UPI app. You pay on the next screen.</small></span></label>
             <label class="popt" id="codOpt"><input type="radio" name="pay" value="cod"><span><b id="codLabel">Cash on delivery</b></span></label>
           </div>
           <p class="note" id="payNote"></p>
         </fieldset>
       </section>
-      <!-- step 3: UPI QR, UPI reference number and the WhatsApp message -->
+      <!-- step 3: pay by UPI, UPI reference number and the WhatsApp message -->
       <section class="cs" data-step="3" hidden>
         <p class="nudge ok" id="sentNote" hidden>You have already sent this order. Pay only if you have not paid yet.</p>
         <div class="cocard upi" id="upiPay" hidden>
-          <h4 class="ch"><span class="num">1</span><span>Pay <span id="payAmt"></span> by UPI</span></h4>
+          <h4 class="ch"><span class="num">1</span><span>Pay <span id="payAmt"></span></span></h4>
+          <p class="note" id="payFor"></p>
+          <div class="paynow" id="payNow" hidden>
+            <a class="cta" id="payLink" href="#">Pay with UPI</a>
+            <button type="button" class="cta" id="payPick" aria-expanded="false" aria-controls="payApps">Pay with UPI</button>
+            <div class="payapps" id="payApps" hidden><p id="payAsk">Choose your UPI app</p><div id="payList" role="group" aria-labelledby="payAsk"></div></div>
+            <p class="nudge" id="payTip" role="status" hidden></p>
+          </div>
           <div class="pgrid">
+            <div class="upirow"><span><small>UPI ID</small><b id="payId"></b><small id="payName"></small></span><button type="button" id="copyUpi" aria-label="Copy the UPI ID">Copy</button></div>
+            <p class="note" id="qrTip"></p>
             <div class="qr" id="qr" role="img" aria-label="UPI payment QR code"></div>
-            <div>
-              <p class="note" id="qrTip"></p>
-              <div class="payapps" id="payApps" role="group" aria-label="Pay with a UPI app on this phone" hidden></div>
-              <p class="nudge" id="payTip" role="status" hidden></p>
-              <div class="upirow"><span><small>UPI ID</small><b id="payId"></b><small id="payName"></small></span><button type="button" id="copyUpi" aria-label="Copy the UPI ID">Copy</button></div>
-              <p class="note" id="payFor"></p>
-            </div>
           </div>
         </div>
         <div class="cocard" id="utrBox" hidden>
@@ -1076,7 +1133,7 @@ const SHOP = {
    ================================================================ */
 const DELIVERY = { freeFrom: 899, payText: "Rider fare on receipt",
   short: "rider fare on receipt",
-  area: "Home delivery is available only for locations in Vijayawada at the moment.",
+  area: "We deliver only within Vijayawada at the moment.",
   // a map location more than farKm km from this point in the city cannot go on to payment; farStop: false only warns
   city: "Vijayawada", centre: [16.51, 80.63], farKm: 25, farStop: true,
   note: "Delivery charges are paid separately to the delivery partner on receipt. We do not inflate prices to cover delivery." };
@@ -1096,16 +1153,19 @@ const ORDER_ID_URL = "https://script.google.com/macros/s/AKfycbwG8sXQDdzYsZ2AMDc
 
 /* ================================================================
    1g. UPI PAYMENT
-   The Payment screen shows a QR code for the amount to pay, with the
-   order ID as the payment note, the UPI ID with a Copy button and, on
-   a phone, buttons that open the UPI app. An iPhone has no "choose an
-   app" list for UPI links, so each button there uses that app's own
-   link. name must be the name the UPI ID is registered under. The
-   money goes straight to this UPI ID; check the UPI app (for example
-   PhonePe) for the payment before sending the order. id: "" hides
-   the UPI option.
-   linkMax: above this amount the screen adds that some UPI apps do not
-   take a payment link or a saved QR picture, and to pay the UPI ID.
+   The Payment screen has one "Pay with UPI" button on a phone, the UPI
+   ID with a Copy button, and a QR code for another phone. The amount
+   and the order ID (as the payment note) are filled in. On Android the
+   button makes the phone list all its UPI apps. An iPhone has no such
+   list, so there the button opens a short list of our own (UPI_APPS).
+   name must be the name the UPI ID is registered under. The money goes
+   straight to this UPI ID; check the UPI app (for example PhonePe) for
+   the payment before sending the order. id: "" hides the UPI option.
+   A UPI app may open, show the payment and still refuse it: NPCI's rules
+   do not let apps take a payment that starts on a website when the UPI ID
+   belongs to a person. The UPI ID of an online merchant account (a payment
+   gateway) does not have this limit. The screen therefore also says to
+   copy the UPI ID and pay to it; above linkMax it says so from the start.
    ================================================================ */
 const UPI = { id: "9440582082-3@ibl", name: "Murali Krishna Murthy Chalavadi", linkMax: 2000 };   // name as registered on the UPI ID
 /* Cash on delivery: false hides it, so customers pay online by UPI.
@@ -1717,10 +1777,10 @@ const stepper = (q, act, label) => '<span class="step" role="group" aria-label="
 
 /* Redraws part of the page and puts the focus back on the button that was used (keyboards and screen readers lose their place otherwise). */
 function redraw(box, draw) {
-  const key = b => b.dataset.act || b.dataset.offer || b.dataset.tab || "terms " + b.dataset.terms, a = document.activeElement, was = a && box.contains(a) ? key(a) : "";
+  const key = b => b.dataset.act || b.dataset.offer || b.dataset.tab || b.dataset.ad || "terms " + b.dataset.terms, a = document.activeElement, was = a && box.contains(a) ? key(a) : "";
   draw();
   if (!was) return;
-  const all = Array.from(box.querySelectorAll("[data-act],[data-offer],[data-tab],[data-terms]")), find = k => all.find(b => key(b) === k);
+  const all = Array.from(box.querySelectorAll("[data-act],[data-offer],[data-tab],[data-terms],[data-ad]")), find = k => all.find(b => key(b) === k);
   const b = find(was) || find(was.replace(/-$/, "+")) || (step ? $("coTitle") : null);
   if (b) b.focus({ preventScroll: true });
 }
@@ -2298,11 +2358,12 @@ const payMode = () => COD ? (document.querySelector('input[name="pay"]:checked')
 const useUpi = (b = bill()) => upiOk(b) && payMode() === "upi";
 const codText = () => COD ? "Cash on delivery" : "UPI after the shop sends the price";
 const payText = b => useUpi(b) ? "UPI (customer says paid " + inr(b.amount) + ")" : codText();
-const upiLink = (b, id) => "upi://pay?pa=" + UPI.id + "&pn=" + encodeURIComponent(UPI.name) + "&am=" + b.amount.toFixed(2) + "&cu=INR&tn=" + encodeURIComponent(id || "Order");
+/* the payment note has letters, digits and spaces only ("RST 171226 001"), because BHIM refuses any other sign */
+const upiLink = (b, id) => "upi://pay?pa=" + UPI.id + "&pn=" + encodeURIComponent(UPI.name) + "&am=" + b.amount.toFixed(2) + "&cu=INR&tn=" + encodeURIComponent(String(id || "Order").replace(/[^A-Za-z0-9]+/g, " "));
 function drawPay(b) {
   const ok = upiOk(b), upi = document.querySelector('input[name="pay"][value="upi"]'), cod = document.querySelector('input[name="pay"][value="cod"]');
-  $("payBox").hidden = !UPI.id && !COD; $("payBox").classList.toggle("one", !COD);
-  $("codOpt").hidden = !COD;
+  $("payBox").hidden = !COD && (ok || !UPI.id);   // nothing to choose, and the big button says "with UPI"
+  $("payOpts").hidden = !COD;
   if (COD) {
     upi.disabled = !ok;
     if (!ok && upi.checked) cod.checked = true;
@@ -2343,16 +2404,21 @@ function kmAway(v) {   // from the centre of the city; 0 when the link does not 
   const p = isMapLink(v) ? mapPoint(v) : null, c = DELIVERY.centre;
   return p ? 111.2 * Math.hypot(p[0] - c[0], (p[1] - c[1]) * Math.cos(c[0] * Math.PI / 180)) : 0;
 }
+/* The place on the map: the ways to give it or, once it is there, one line that says so.
+   locOpen: "Change" was tapped, or a link is being typed. */
+let locOpen = false;
 function drawFar() {
-  const km = kmAway($("cmap").value.trim()), far = km > DELIVERY.farKm;
+  const v = $("cmap").value.trim(), km = kmAway(v), far = km > DELIVERY.farKm, set = isMapLink(v) && !far && !locOpen;
+  $("locSet").hidden = !set; $("locWay").hidden = $("cmap").hidden = set;
+  if (set) { $("locSee").href = v; hideMap(); }
   $("locfar").hidden = !far;
   const other = who === "other";
   $("locfar").textContent = far ? "This place is about " + inr(Math.round(km)).slice(1) + " km from " + DELIVERY.city + ". We deliver only within " + DELIVERY.city + " at the moment. " + (other ? "Choose the place on the map, or paste the Google Maps link of their address." : "Is the order for someone in the city?") +
     (TEST && DELIVERY.farStop ? " (Test mode: a customer would not be able to go on to payment.)" : "") : "";
-  if (far && !other) { const b = document.createElement("button"); b.type = "button"; b.textContent = "Order for someone in " + DELIVERY.city; b.addEventListener("click", () => { setWho("other"); $("whoSeg").scrollIntoView({ block: "center" }); $("cpick").focus({ preventScroll: true }); }); $("locfar").appendChild(b); }
+  if (far && !other) { const b = document.createElement("button"); b.type = "button"; b.textContent = "Order for someone in " + DELIVERY.city; b.addEventListener("click", () => { setWho("other"); $("whoSeg").scrollIntoView({ block: "center" }); $("whereHd").focus({ preventScroll: true }); }); $("locfar").appendChild(b); }
 }
 /* Checks for details that are plainly made up. The script in the sheet makes the same checks and writes what it finds
-   in the "Check" column. A name or an address that looks random is asked about once: if the customer taps Proceed again
+   in the "Check" column. A name or an address that looks random is asked about once: if the customer taps the button again
    without changing it, it is accepted, so an unusual but real name never stops an order. */
 const KEY_ROWS = ["qwertyuiop", "asdfghjkl", "zxcvbnm"];
 const sideBySide = (a, b) => KEY_ROWS.some(r => r.includes(a) && r.includes(b) && Math.abs(r.indexOf(a) - r.indexOf(b)) === 1);
@@ -2375,13 +2441,14 @@ function junk(v) {   // a name
 const junkPlace = v => !otherScript(v) && (v.trim().length < 8 || (!/\d/.test(v) && !/\s/.test(v.trim())) || wordsOf(v).split(" ").some(randomWord));   // an address
 const fakeDigits = d => /(\d)\1{7}/.test(d) || [1, 9].some(up => { let n = 0; for (let i = 1; i < d.length; i++) if ((d[i] - d[i - 1] + 10) % 10 === up) n++; return n >= d.length - 2; });   // 9999999999, 9876543210
 const asked = {}, stood = {};   // what the customer was asked about, and what they then left as it is
-function tidyMap() { const f = $("cmap"), v = mapClean(f.value); if (v !== f.value) f.value = v; drawFar(); }
+function tidyMap() { const f = $("cmap"), v = mapClean(f.value); if (v !== f.value) f.value = v; locOpen = false; drawFar(); }
 /* name, phone: the person who receives the order. payName, payPhone: the customer who orders and pays, which is the
    same person unless "Someone else" is chosen. The sheet, the reviews and the coupons go by the customer. */
 let who = "me";
+const phoneText = p => "+91 " + p.slice(0, 5) + " " + p.slice(5);
 function form() {
   const ph = cleanPhone($("cphone").value), other = who === "other", from = other ? "bphone" : "cphone", pay = cleanPhone($(from).value);
-  const shown = (p, id) => p ? "+91 " + p.slice(0, 5) + " " + p.slice(5) : $(id).value.trim();
+  const shown = (p, id) => p ? phoneText(p) : $(id).value.trim();
   return {
     other, payName: $(other ? "bname" : "cname").value.trim(), payRaw: $(from).value.trim(), payPhone: pay, payShown: shown(pay, from),
     name: $("cname").value.trim(), phoneRaw: $("cphone").value.trim(), phone: ph,
@@ -2394,35 +2461,42 @@ function setErr(id, field, text) {
   $(id).textContent = text || ""; $(id).hidden = !text;
   for (const f of [].concat(field)) { const tel = $(f).closest(".tel"); $(f).classList.toggle("bad", !!text); if (tel) tel.classList.toggle("bad", !!text); $(f).setAttribute("aria-invalid", text ? "true" : "false"); }
 }
-function check(show) {
-  const f = form(), errs = [];
-  const eName = !f.name ? (f.other ? "Please enter the name of the person who receives it." : "Please enter your name.") : step === 2 && junk(f.name) && stood.cname !== f.name ? "Please enter " + (f.other ? "their" : "your") + " full name, because the delivery partner asks for it. If this is right, tap Proceed again." : "";
-  const ePhone = !f.phoneRaw ? (f.other ? "Please enter their mobile number." : "Please enter your mobile number.") : !f.phone ? "Enter a 10-digit mobile number." : fakeDigits(f.phone) ? "Please enter " + (f.other ? "their real" : "your own") + " mobile number, because the delivery partner calls it." : "";
-  const eHome = !f.addr ? "Please enter the delivery address, with house or flat number." : step === 2 && junkPlace(f.addr) && stood.caddr !== f.addr ? "Please write the full address: house or flat number, street and area. If this is right, tap Proceed again." : "";
-  let eAddr = "";
-  const eBuyer = !f.other ? "" : !f.payName ? "Please enter your name." : step === 2 && junk(f.payName) && stood.bname !== f.payName ? "Please enter your full name. If this is right, tap Proceed again." : "";
-  const eBuyPh = !f.other ? "" : !f.payRaw ? "Please enter your mobile number." : !f.payPhone ? "Enter a 10-digit mobile number." : fakeDigits(f.payPhone) ? "Please enter your own mobile number, because we contact you on it." : "";
-  if (!f.map && f.other) eAddr = "Please show us where they live. Tap Choose on the map, or paste a Google Maps link.";
-  else if (!f.map) eAddr = "Please share your Google Maps location. Tap Use my location or Choose on the map, or paste a Google Maps link.";
-  else if (!isMapLink(f.map)) eAddr = "This does not look like a Google Maps link. Paste the link from Google Maps, or tap Choose on the map.";
-  else if (DELIVERY.farStop && !TEST && kmAway(f.map) > DELIVERY.farKm) eAddr = "Please choose a location in " + DELIVERY.city + " to go on.";
-  if (show) {
-    setErr("ename", "cname", eName); setErr("ephone", "cphone", ePhone); setErr("ehome", "caddr", eHome); setErr("eaddr", "cmap", eAddr);
-    setErr("ebname", "bname", eBuyer); setErr("ebphone", "bphone", eBuyPh);
+/* the fields of the Delivery screen, in the order in which they appear there, and the line under each for what is wrong */
+const ERR_AT = { cmap: "eaddr", caddr: "ehome", cname: "ename", cphone: "ephone", bname: "ebname", bphone: "ebphone" };
+function check(show) {   // the fields that still need something
+  const f = form(), e = {}, odd = (k, v, bad) => step === 2 && bad(v) && stood[k] !== v, again = " If this is right, tap the button again.";
+  if (!f.map) e.cmap = f.other ? "Please show us where they live. Tap Choose on map, or paste a Google Maps link." : "Please share your location. Tap Use my location or Choose on map, or paste a Google Maps link.";
+  else if (!isMapLink(f.map)) e.cmap = "This does not look like a Google Maps link. Paste the link from Google Maps, or tap Choose on map.";
+  else if (DELIVERY.farStop && !TEST && kmAway(f.map) > DELIVERY.farKm) e.cmap = "Please choose a location in " + DELIVERY.city + " to go on.";
+  if (!f.addr) e.caddr = "Please enter the delivery address, with house or flat number.";
+  else if (odd("caddr", f.addr, junkPlace)) e.caddr = "Please write the full address: house or flat number, street and area." + again;
+  if (!f.name) e.cname = f.other ? "Please enter the name of the person who receives it." : "Please enter your name.";
+  else if (odd("cname", f.name, junk)) e.cname = "Please enter " + (f.other ? "their" : "your") + " full name, because the delivery partner asks for it." + again;
+  if (!f.phoneRaw) e.cphone = f.other ? "Please enter their mobile number." : "Please enter your mobile number.";
+  else if (!f.phone) e.cphone = "Enter a 10-digit mobile number.";
+  else if (fakeDigits(f.phone)) e.cphone = "Please enter " + (f.other ? "their real" : "your own") + " mobile number, because the delivery partner calls it.";
+  if (f.other) {
+    if (!f.payName) e.bname = "Please enter your name."; else if (odd("bname", f.payName, junk)) e.bname = "Please enter your full name." + again;
+    if (!f.payRaw) e.bphone = "Please enter your mobile number."; else if (!f.payPhone) e.bphone = "Enter a 10-digit mobile number."; else if (fakeDigits(f.payPhone)) e.bphone = "Please enter your own mobile number, because we contact you on it.";
   }
-  if (eAddr) errs.push("cmap"); if (eHome) errs.push("caddr"); if (eName) errs.push("cname"); if (ePhone) errs.push("cphone"); if (eBuyer) errs.push("bname"); if (eBuyPh) errs.push("bphone");   // in the order they appear on the Delivery screen
-  return errs;
+  if (show) for (const k in ERR_AT) setErr(ERR_AT[k], k, e[k]);
+  return Object.keys(ERR_AT).filter(k => e[k]);
 }
-function guard(e) {
+const noErrs = () => { tried = false; $("msg").textContent = ""; for (const k in ERR_AT) setErr(ERR_AT[k], k, ""); };
+function guard(e, only) {   // only: the fields that matter for this button (all, unless given)
   tidyMap();
   if (!buildText()) { if (e) e.preventDefault(); return false; }
   tried = true;
   for (const [k, bad] of [["cname", junk], ["caddr", junkPlace], ["bname", junk]]) { const v = $(k).value.trim(); if (v && bad(v)) { if (asked[k] === v) stood[k] = v; asked[k] = v; } }
-  const errs = check(true);
+  const errs = check(true).filter(k => !only || only.includes(k));
   if (errs.length) {
     if (e) e.preventDefault();
+    if (saGet(saCur) && !saEditing && errs.some(k => SA_FIELDS.includes(k))) saEdit(saGet(saCur));   // open what is folded away
+    if (errs.some(k => !SA_FIELDS.includes(k))) buyOpen = true;
+    drawSaved(); drawBuyer();
     $("msg").textContent = "Please fill in the details marked in red first.";
-    $(errs[0]).focus(); $(errs[0]).scrollIntoView({ block: "center", behavior: "smooth" });
+    const v = $("cmap").value, at = $(errs[0] !== "cmap" || v && !isMapLink(v) ? errs[0] : v || who === "other" ? "cpick" : "cloc");   // a button, so that no keyboard covers the ways to give the place
+    at.focus({ preventScroll: true }); at.scrollIntoView({ block: "center", behavior: "smooth" });
     return false;
   }
   $("msg").textContent = "";
@@ -2534,7 +2608,8 @@ const waLink = t => "https://wa.me/" + SHOP.phone + "?text=" + encodeURIComponen
    ================================================================ */
 let step = 0;   // 0 = checkout closed
 let sent = "";  // order ID that was already sent on WhatsApp
-let paying = false;   // a UPI app was opened from the Payment screen
+let paying = false;   // the customer went to a UPI app from the Payment screen
+let tapped = false;   // with "Pay with UPI", so the screen also says what to do if the app refused
 const STEP_TITLE = ["", "Your cart", "Delivery details", "Payment", "Order sent"];
 const curId = () => { const t = buildText(); return t ? savedId(t) : ""; };
 /* The open step, the details typed and the promo are kept in this tab (sessionStorage). A phone
@@ -2542,8 +2617,8 @@ const curId = () => { const t = buildText(); return t ? savedId(t) : ""; };
    from the same step, with the same amount and order ID. Nothing here leaves the phone. */
 const CO_KEY = "rst-checkout";
 function coStore() {
-  const f = {}; for (const k of SA_FIELDS.concat("bname", "bphone")) f[k] = $(k).value;
-  tabStore.set(CO_KEY, JSON.stringify({ step, sent, paying, who, promo: promo ? promo.code : "", own: promo && promo.mine ? promo : null, f, sa: saCur, utr: $("utr").value, noRef, t: Date.now() }));   // own: a coupon is off the list once the order is sent
+  const f = {}; for (const k of KEPT) f[k] = $(k).value;
+  tabStore.set(CO_KEY, JSON.stringify({ step, sent, paying, tapped, who, promo: promo ? promo.code : "", own: promo && promo.mine ? promo : null, f, sa: saCur, utr: $("utr").value, noRef, t: Date.now() }));   // own: a coupon is off the list once the order is sent
 }
 /* on a computer the message line and the big button sit under the bill, on a phone at the bottom of the screen */
 const WIDE = window.matchMedia ? matchMedia("(min-width:900px)") : { matches: false };
@@ -2598,7 +2673,7 @@ function drawCta() {
   next.hidden = step === 3; send.hidden = step !== 3;
   $("coSub").textContent = step === 1 ? s.items + (s.items === 1 ? " item" : " items") : step >= 3 && id ? "Order ID " + id : "";
   $("ctaL").innerHTML = step <= 2 && b.amount ? '<small>' + (b.payLater ? "To pay, delivery extra" : "To pay") + '</small><b>' + esc(inr(b.amount)) + '</b>' : "";
-  $("ctaR").textContent = step === 1 ? "Proceed" : step === 4 ? "Start a new order" : busyNext ? "One moment…" : upi ? "Proceed to pay" : "Proceed";
+  $("ctaR").textContent = step === 1 ? "Proceed" : step === 4 ? "Start a new order" : busyNext ? "One moment…" : upi ? "Proceed to pay with UPI" : "Proceed";
   if (step === 3) drawPayStep(t, id, b, upi);
   if (step === 4) drawDone(t, id, b, upi);
   coStore();
@@ -2615,14 +2690,15 @@ function drawPayStep(t, id, b, upi) {
   $("sentNote").hidden = !(id && sent === id);
   $("saveQr").hidden = !(upi && id && PHONE);
   if (upi && id) {
-    const link = upiLink(b, id), q = link.slice(link.indexOf("?") + 1);
-    $("payAmt").textContent = inr(b.amount);
+    const link = upiLink(b, id);
+    $("payAmt").textContent = inr(b.amount) + (PHONE ? "" : " by UPI");
     $("payFor").textContent = b.payLater ? "This is without delivery charges, which you pay to the delivery partner on receipt." : "";
     $("payId").textContent = UPI.id; $("payName").textContent = UPI.name;
-    $("qrTip").textContent = PHONE ? "Scan it from another phone, or pay from this phone with:" : "Scan this code with PhonePe, Google Pay, Paytm or any UPI app on your phone.";
-    $("payApps").hidden = !PHONE;
-    $("payApps").innerHTML = PHONE ? UPI_APPS.map(([n, a]) => '<a href="' + esc(IOS ? a + "?" + q : a ? "intent://pay?" + q + "#Intent;scheme=upi;package=" + a + ";end" : link) + '"' + (n === "GPay" ? ' aria-label="GPay (Google Pay)"' : n === "Other" ? ' aria-label="Other UPI app"' : "") + '>' + esc(n) + '</a>').join("") : "";
-    payTip(PHONE && b.amount > UPI.linkMax ? "Above " + inr(UPI.linkMax) + ", some UPI apps do not accept a payment link or a saved QR picture. If yours does not, copy the UPI ID below and pay to it." : "");
+    $("payNow").hidden = !PHONE; $("payLink").hidden = IOS; $("payPick").hidden = !IOS;
+    $("payLink").href = link;
+    $("payList").innerHTML = IOS ? UPI_APPS.map(([n, a]) => '<a href="' + esc(a + link.slice(link.indexOf("?"))) + '">' + esc(n) + '</a>').join("") + '<button type="button">Another app</button>' : "";
+    $("qrTip").textContent = PHONE ? "Or scan this code from another phone" : "Scan this code with any UPI app on your phone";
+    drawTip();
     if ($("qr").dataset.link !== link) {
       $("qr").dataset.link = link; qrFile = null;
       if (typeof qrcode === "function") { $("qr").innerHTML = qrSvg(link); if (PHONE) qrPicture("Pay " + inr(b.amount) + " to " + SHOP.name, "Order " + id + "  |  UPI ID " + UPI.id); }
@@ -2637,16 +2713,19 @@ function qrFetch() {
   const s = document.createElement("script"), next = () => { if (step === 3) drawCta(); };
   qrTries++; s.src = "js/qrcode.js"; s.onload = next; s.onerror = next; document.body.appendChild(s);
 }
-const payTip = t => { $("payTip").hidden = !t; $("payTip").textContent = t; };
-/* Buttons that open a UPI app on the phone. Android: the app's package name ("" lets Android show
-   all UPI apps). iPhone: the app's own link, because an iPhone has no such list. */
-const UPI_APPS = IOS ? [["PhonePe", "phonepe://pay"], ["GPay", "gpay://upi/pay"], ["Paytm", "paytmmp://pay"], ["BHIM", "bhim://upi/pay"]]
-  : [["PhonePe", "com.phonepe.app"], ["GPay", "com.google.android.apps.nbu.paisa.user"], ["Paytm", "net.one97.paytm"], ["Other", ""]];
-$("payApps").addEventListener("click", e => {
-  if (!e.target.closest("a")) return;
-  paying = true; coStore();
-  setTimeout(() => { if (step === 3 && document.visibilityState === "visible") payTip((INAPP ? "This app's built-in browser may block UPI apps: open this page in " + (IOS ? "Safari" : "Chrome") + ". " : "") + "If the app did not open, try another button, or copy the UPI ID below and pay to it."); }, 2500);
-});
+/* iPhone only: the apps under "Pay with UPI", each with its own link. A upi:// link would open whichever app the
+   iPhone picks, sometimes WhatsApp, and a web page cannot see which apps are there. */
+const UPI_APPS = [["PhonePe", "phonepe://pay"], ["Google Pay", "gpay://upi/pay"], ["Paytm", "paytmmp://pay"], ["BHIM", "bhim://upi/pay"], ["CRED", "credpay://upi/pay"]];
+/* what to do when the app does not open or refuses: after the tap, and from the start where that is likely */
+function drawTip() {
+  const amt = bill().amount, on = PHONE && (tapped || INAPP || amt > UPI.linkMax);
+  $("payTip").hidden = !on;
+  $("payTip").textContent = on ? "If your UPI app does not open or does not accept the payment, copy the UPI ID below and pay " + inr(amt) + " to it." : "";
+}
+function payTapped() { paying = tapped = true; coStore(); setTimeout(() => { if (step === 3) drawTip(); }, 2500); }
+$("payLink").addEventListener("click", payTapped);
+$("payList").addEventListener("click", e => { if (e.target.closest("a")) payTapped(); else if (e.target.closest("button")) $("copyUpi").click(); });   // "Another app": the UPI ID is copied, to be paid from that app
+$("payPick").addEventListener("click", () => { const on = $("payApps").hidden; $("payApps").hidden = !on; $("payPick").setAttribute("aria-expanded", String(on)); });
 const PAID_MSG = "If you have paid, enter the UPI reference number and send your order on WhatsApp. The order is placed only when you send it.";
 document.addEventListener("visibilitychange", () => { if (document.visibilityState !== "visible") return; if (paying && step === 3) $("msg").textContent = PAID_MSG; tellPaid(); });
 /* UPI reference number (UTR): 12 digits, given by the UPI app for every payment. It is what tells a paid order from a made-up one. */
@@ -2752,7 +2831,7 @@ function drawGift() {   // the coupon for the next order, when the shop gives on
 $("gift").addEventListener("click", async e => { const b = e.target.closest("#giftCopy"), g = savedOid().gift; if (b && g && await copyText(g.code)) b.textContent = "Copied"; });
 function newOrder() {   // after the Done screen: empty cart, back to the shop
   cart = {}; save(); promo = null; termsOpen = ""; $("pcode").value = ""; setPmsg("");
-  sent = ""; paying = false; $("cnote").value = ""; $("utr").value = ""; noRef = false; setErr("eutr", "utr", "");
+  sent = ""; paying = tapped = false; $("cnote").value = ""; $("utr").value = ""; noRef = false; setErr("eutr", "utr", "");
   tabStore.del(OID_KEY); try { localStorage.removeItem(SENT_KEY); } catch (e) {}
   $("oid").hidden = true; closeCo(); drawGrid(); drawBar(); window.scrollTo(0, 0);
 }
@@ -2847,7 +2926,7 @@ window.addEventListener("popstate", () => {
 });
 (() => {   // swipe right on a checkout step goes back one step (rows that scroll sideways are left alone)
   const co = $("co"); let x0 = 0, y0 = 0, on = false;
-  co.addEventListener("touchstart", e => { on = e.touches.length === 1 && !e.target.closest(".arow,.sachips,input,textarea") && e.touches[0].clientX > 24; if (on) { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; } }, { passive: true });
+  co.addEventListener("touchstart", e => { on = e.touches.length === 1 && !e.target.closest(".arow,.mapwrap,input,textarea") && e.touches[0].clientX > 24; if (on) { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; } }, { passive: true });
   co.addEventListener("touchend", e => { if (!on) return; on = false; const t = e.changedTouches[0], dx = t.clientX - x0, dy = Math.abs(t.clientY - y0); if (dx > 80 && dx > dy * 2) backStep(); }, { passive: true });
   co.addEventListener("touchcancel", () => { on = false; }, { passive: true });
 })();
@@ -2878,151 +2957,201 @@ function swipeClose(sheetId, veilId) {
   sh.addEventListener("touchend", end); sh.addEventListener("touchcancel", end);
 }
 for (const id of VEILS) swipeClose($(id).firstElementChild.id, id);
-for (const id of ["cname", "cphone", "caddr", "cmap", "cnote", "bname", "bphone"]) $(id).addEventListener("input", () => { if (tried && !check(true).length && step === 2) $("msg").textContent = ""; if (id === "cmap") drawFar(); drawCta(); });
+for (const id of ["cname", "cphone", "caddr", "cmap", "cnote", "bname", "bphone"]) $(id).addEventListener("input", () => { if (tried && !check(true).length && step === 2) $("msg").textContent = ""; if (id === "cmap") { locOpen = true; drawFar(); } drawCta(); });
 for (const id of ["cphone", "bphone"]) $(id).addEventListener("change", () => { const p = cleanPhone($(id).value); if (p) $(id).value = p; });
-$("cmap").addEventListener("change", () => { tidyMap(); if (tried) check(true); drawCta(); drawSaved(); });
-$("cmap").addEventListener("paste", () => setTimeout(() => { tidyMap(); if (tried) check(true); drawCta(); drawSaved(); }, 0));
+const mapTyped = () => { const on = document.activeElement === $("cmap"); tidyMap(); if (tried) check(true); drawCta(); drawSaved(); if (on && $("cmap").hidden) $("locEdit").focus({ preventScroll: true }); };
+$("cmap").addEventListener("change", mapTyped);
+$("cmap").addEventListener("paste", () => setTimeout(mapTyped, 0));
+$("cmap").addEventListener("focus", () => $("cmap").select());   // a pasted link takes the place of the old one
+$("locEdit").addEventListener("click", () => { locOpen = true; drawFar(); $(who === "other" ? "cpick" : "cloc").focus({ preventScroll: true }); });
+/* a box that starts small and grows with the text in it */
+function growBox(t) { t.style.height = "auto"; const h = t.scrollHeight + 3; t.style.height = h + "px"; t.style.overflowY = h > 148 ? "auto" : ""; }
+const growAll = () => document.querySelectorAll("textarea.grow").forEach(t => { if (t.offsetParent) growBox(t); });
+document.querySelectorAll("textarea.grow").forEach(t => t.addEventListener("input", () => growBox(t)));
+window.addEventListener("resize", growAll);
 document.querySelectorAll('input[name="pay"]').forEach(r => r.addEventListener("change", () => { payTouched = true; drawPay(bill()); drawCta(); }));
 /* ================================================================
    1i. SAVED ADDRESSES (no sign-in)
    Kept in localStorage on the customer's own phone only, never sent to the
    sheet or any server. A new phone, another browser or cleared site data
-   starts empty. Up to SA_MAX entries; the last used one is filled in when the
-   Delivery screen opens with empty fields.
+   starts empty. Up to SA_MAX entries. "Me" and "Someone else" each show
+   their own. The Delivery screen opens with the last used one chosen; the
+   form is open only for a new address, for Edit, and when something in the
+   chosen one has to be corrected. The note for the shop belongs to the
+   order, so it is not saved with an address.
    ================================================================ */
-const SA_KEY = "rst-addr-v1", SA_MAX = 8, SA_FIELDS = ["cmap", "caddr", "cname", "cphone", "cnote"];
-let saData = { list: [], last: "" }, saCur = "", saPick = null, saDelArm = 0, saEditing = false;
+const SA_KEY = "rst-addr-v1", SA_MAX = 8, SA_FIELDS = ["cmap", "caddr", "cname", "cphone"], KEPT = SA_FIELDS.concat("cnote", "bname", "bphone");   // KEPT: what comes back when the page loads again
+let saData = { list: [], last: "" }, saCur = "", saEditing = false;   // saCur: the chosen one, "" while a new one is typed
+let saBack = "", saPick = "", saAll = false, saDelArm = 0;   // the one to go back to on Cancel; the name button tapped; the whole list is shown; the timer that runs once Delete was tapped
 try { const d = JSON.parse(localStorage.getItem(SA_KEY) || "null"); if (d && Array.isArray(d.list)) saData = { list: d.list.filter(a => a && a.id && a.label).slice(0, SA_MAX), last: String(d.last || ""), by: d.by || null }; } catch (e) {}
 const saStore = () => { try { localStorage.setItem(SA_KEY, JSON.stringify(saData)); } catch (e) {} };
 const saGet = id => saData.list.find(a => a.id === id);
 const saVals = () => { const o = {}; for (const f of SA_FIELDS) o[f] = $(f).value.trim(); return o; };
 saData.list.forEach(a => { a.cphone = cleanPhone(a.cphone || "") || a.cphone; });   // the field shows +91 by itself
-const saSame = a => a && (a.who || who) === who && SA_FIELDS.every(f => (a[f] || "") === $(f).value.trim());
-const saEmpty = () => SA_FIELDS.every(f => !$(f).value.trim());
+const saSame = a => SA_FIELDS.every(f => (a[f] || "") === $(f).value.trim());
+const saMine = () => saData.list.filter(a => (a.who || who) === who);   // those saved before "Someone else" existed fit both
+const saBest = () => { const m = saMine(); return m.find(a => a.id === saData.last) || m.sort((a, b) => (b.t || 0) - (a.t || 0))[0]; };   // the last used one
 function saFill(a) {
-  if (a.who && a.who !== who) turnWho(a.who);   // addresses saved before this choice existed fit both
+  if (a.who && a.who !== who) turnWho(a.who);
   for (const f of SA_FIELDS) $(f).value = a[f] || "";
-  saCur = a.id; saPick = null; saEditing = false;
+  stood.cname = $("cname").value.trim(); stood.caddr = $("caddr").value.trim();   // these were accepted when they were saved
+  saCur = a.id; saEditing = false; locOpen = false; $("locmsg").textContent = "";
+  if (check(false).some(k => SA_FIELDS.includes(k))) saEdit(a);   // for example a place outside the city: the form says what is wrong
   if (tried) check(true);
-  $("locmsg").textContent = ""; drawFar();
-  drawSaved(); drawCta();
+  drawFar(); drawSaved(); drawCta();
 }
-function saLabelOf(sel) { return sel === "other" ? $("saName").value.trim().replace(/\s+/g, " ").slice(0, 24) || "Other" : sel; }
+/* the name under which the address is saved */
+const saSel = () => who === "other" ? "other" : saPick || (saMine().some(a => a.label === "Home") ? "other" : "Home");
+const saTaken = l => saMine().find(a => a.label.toLowerCase() === l.toLowerCase() && !(saEditing && a.id === saCur));
+function saLabel() {
+  if (saSel() !== "other") return saSel();
+  const typed = $("saName").value.trim().replace(/\s+/g, " ").slice(0, 24); if (typed) return typed;
+  const base = who === "other" && $("cname").value.trim().slice(0, 24) || "Other"; let l = base;
+  for (let n = 2; saTaken(l); n++) l = base.slice(0, 22) + " " + n;
+  return l;
+}
+/* the list: one row for each address; the chosen one is opened up */
+const lineIcon = n => '<svg aria-hidden="true"><use href="#i-' + n + '"/></svg>';
+const saIcon = a => lineIcon(/^home$/i.test(a.label) ? "home" : /^(work|office|shop)$/i.test(a.label) ? "work" : a.who === "other" ? "me" : "pin");
+function saRow(a) {
+  const on = a.id === saCur, id = esc(a.id), l = esc(a.label), to = [a.cname === a.label ? "" : a.cname, cleanPhone(a.cphone || "") ? phoneText(cleanPhone(a.cphone)).replace(/ /g, "\u00a0") : a.cphone].filter(Boolean).join(", ");
+  return '<div class="adr' + (on ? " on" : "") + '"><button type="button" class="adpick" data-ad="pick ' + id + '" aria-pressed="' + on + '"><span class="adico">' + saIcon(a) + '</span><span class="adtx"><b>' + l + '</b><span>' + esc((a.caddr || "").trim().replace(/,?\s*\n\s*/g, ", ")) + '</span>' + (on ? '<span>' + esc(to) + '</span>' : "") + '</span><i class="adtick" aria-hidden="true"></i></button>' +
+    (on ? '<div class="adacts"><button type="button" data-ad="edit ' + id + '" aria-label="Edit ' + l + '">Edit</button><button type="button" data-ad="del ' + id + '" class="del' + (saDelArm ? ' arm">Tap again to delete' : '" aria-label="Delete ' + l + '">Delete') + '</button></div>' : "") + '</div>';
+}
 function drawSaved() {
-  const list = saData.list, cur = saGet(saCur);
-  $("savedBox").hidden = !list.length && !$("saMsg").textContent;   // keep it open to show "deleted"
-  $("saChips").innerHTML = list.map(a => '<button type="button" class="sachip' + (a.id === saCur ? " on" : "") + '" data-said="' + esc(a.id) + '" aria-pressed="' + (a.id === saCur) + '"><b>' + esc(a.label) + '</b><small>' + esc((a.caddr || "").split("\n")[0] || a.cname || "") + '</small></button>').join("");
-  $("saActs").hidden = !cur;
-  $("saNow").textContent = cur ? (saSame(cur) ? "Using " + cur.label : "Changed from " + cur.label) : "";
-  $("saDel").textContent = saDelArm ? "Tap again to delete" : "Delete";
-  // which "Save as" button is pressed
-  // untouched: first address defaults to Home; after that a changed or new address is not
-  // saved unless they pick a name, so a one-off address never overwrites Home by mistake
-  const sel = saPick !== null ? saPick : (list.length ? "" : who === "other" ? "other" : "Home");
+  const list = saMine(), cur = saGet(saCur), open = !cur || saEditing, other = who === "other";
+  $("whereHd").textContent = !open ? "Deliver to" : saEditing ? "Edit " + cur.label : list.length ? "New address" : other ? "Where do they live?" : "Where should we deliver?";
+  $("adCancel").hidden = !open || !list.length;
+  $("whoNote").hidden = !open || !other;
+  $("adForm").hidden = !open; $("adList").hidden = open;
+  if (!open) {
+    const some = saAll || list.length < 5 ? list : list.filter((a, i) => i < 3 || a === cur);
+    redraw($("adList"), () => { $("adList").innerHTML = some.map(saRow).join("") + (some.length < list.length ? '<button type="button" class="admore" data-ad="all">Show ' + (list.length - some.length) + ' more</button>' : "") +
+      '<div class="adr"><button type="button" class="adpick" data-ad="new"><span class="adico">' + lineIcon("plus") + '</span><span class="adtx solo">Add a new address</span></button></div>'; });
+    return;
+  }
+  const keepIt = saEditing || $("saKeep").checked, sel = saSel(), old = keepIt && saTaken(saLabel());
+  $("saveCk").hidden = saEditing; $("saHd").hidden = $("saDone").hidden = !saEditing;
+  $("saLabels").hidden = !keepIt || other;   // Home and Work are the customer's own
   document.querySelectorAll("#saLabels [data-sl]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.sl === sel)));
-  document.querySelectorAll('#saLabels [data-sl="Home"],#saLabels [data-sl="Work"]').forEach(b => { b.hidden = who === "other"; });   // Home and Work are the customer's own
-  document.querySelector('#saLabels [data-sl="other"]').textContent = who === "other" ? "Give it a name" : "Other";
-  $("saName").hidden = $("saNameL").hidden = sel !== "other";
-  $("saveBox").hidden = !!(cur && saSame(cur) && saPick === null);   // nothing new to save
+  $("saName").hidden = !keepIt || sel !== "other";
+  $("saName").placeholder = other ? "Name, for example Mom’s house" : "Name, for example Shop";
+  $("saWarn").textContent = old ? "This takes the place of your saved address “" + old.label + "”." : "";
+  growAll();
 }
-function saSel() { const b = document.querySelector('#saLabels [aria-pressed="true"]'); return b ? b.dataset.sl : ""; }
+/* "Your details", when the order is for someone else: one line, unless something is missing or "Change" was tapped */
+let buyOpen = false;
+function drawBuyer() {
+  const f = form();
+  if (!f.payName || !f.payPhone) buyOpen = true;
+  $("buyBox").hidden = !f.other; $("buyForm").hidden = !buyOpen; $("buyTx").hidden = $("buyEdit").hidden = buyOpen;
+  $("buyTx").textContent = buyOpen ? "" : f.payName + ", " + f.payShown;
+}
+$("buyEdit").addEventListener("click", () => { buyOpen = true; drawBuyer(); $("bname").focus(); });
 function saEnter() {   // the Delivery screen opened
-  saDelArm = 0; $("saMsg").textContent = "";
-  if (saEmpty() && saData.list.length) { const a = saGet(saData.last) || saData.list[0]; saFill(a); return; }
-  if (saCur && !saGet(saCur)) saCur = "";
-  drawSaved();
+  saDelArm = 0; $("saMsg").textContent = ""; buyOpen = false;
+  if (!saGet(saCur)) { saCur = ""; saEditing = false; }
+  if (!saCur && saData.list.length && SA_FIELDS.every(f => !$(f).value.trim())) saFill(saGet(saData.last) || saBest() || saData.list[0]);
+  drawFar(); drawSaved(); drawBuyer(); growAll();
 }
 function saSaveNow() {   // called once the details pass the checks
-  const was = saGet(saCur);
-  if (!(was && saSame(was) && saPick === null)) {
-    const sel = saSel(), label = saLabelOf(sel);
-    if (sel && label) {
-      const cur = saGet(saCur), lc = label.toLowerCase();
-      // Edit keeps the same entry even if renamed; otherwise a matching name is replaced
-      let a = cur && (saEditing || cur.label.toLowerCase() === lc) ? cur : saData.list.find(x => x.label.toLowerCase() === lc);
-      if (!a) a = { id: "a" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6) };
-      Object.assign(a, saVals(), { label, who, t: Date.now() });
-      saData.list = [a].concat(saData.list.filter(x => x.id !== a.id && x.label.toLowerCase() !== lc)).slice(0, SA_MAX);
+  const cur = saGet(saCur);
+  if (cur ? saEditing : $("saKeep").checked) {
+    const twin = !cur && !saPick && !$("saName").value.trim() && saMine().find(saSame);
+    if (twin) saCur = twin.id;   // typed again just as it is saved
+    else {
+      const label = saLabel(), old = saTaken(label), a = cur || old || { id: "a" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6) };
+      Object.assign(a, saVals(), { label, who }); delete a.cnote;
+      saData.list = cur ? saData.list.filter(x => x !== old) : [a].concat(saData.list.filter(x => x !== a)).slice(0, SA_MAX);
       saCur = a.id;
     }
   }
-  const cur = saGet(saCur);
-  if (cur && saSame(cur)) { saData.last = cur.id; if (who === "other") saData.by = { n: $("bname").value.trim(), p: $("bphone").value.trim() }; }
-  saPick = null; saEditing = false; saStore(); drawSaved();
+  const now = saGet(saCur);
+  if (now) { now.t = Date.now(); saData.last = now.id; if (who === "other") saData.by = { n: $("bname").value.trim(), p: $("bphone").value.trim() }; }
+  saEditing = false; saPick = ""; $("saName").value = ""; saStore(); drawSaved();
 }
-$("saChips").addEventListener("click", e => {
-  const b = e.target.closest("[data-said]"); if (!b) return;
-  const a = saGet(b.dataset.said); if (!a) return;
-  saDelArm = 0; $("saMsg").textContent = "";
-  saFill(a);
+function saEdit(a) {   // the form, with the chosen address in it
+  saEditing = true;
+  saPick = who === "me" && /^(Home|Work)$/.test(a.label) ? a.label : "other";
+  $("saName").value = saPick !== "other" || /^Other( \d+)?$/.test(a.label) || a.label === (a.cname || "").slice(0, 24) ? "" : a.label;
+}
+function saBlank(all) {   // an empty form; the customer's own name and number stay in it
+  saCur = ""; saEditing = false; saPick = ""; $("saName").value = ""; $("saKeep").checked = true; locOpen = false; $("locmsg").textContent = ""; hideMap();
+  for (const f of all ? SA_FIELDS : ["cmap", "caddr"]) $(f).value = "";
+}
+const toWhere = () => { $("whereHd").focus({ preventScroll: true }); $("whereHd").scrollIntoView({ block: "nearest" }); };
+$("adList").addEventListener("click", e => {
+  const b = e.target.closest("[data-ad]"); if (!b) return;
+  const act = b.dataset.ad.split(" ")[0], a = saGet(b.dataset.ad.slice(act.length + 1)), arm = act === "del" && !saDelArm;
+  $("saMsg").textContent = ""; clearTimeout(saDelArm); saDelArm = 0;
+  if (act === "all") { saAll = true; drawSaved(); }
+  else if (act === "new") { saBack = saCur; noErrs(); saBlank(who === "other"); drawFar(); drawSaved(); drawCta(); toWhere(); }
+  else if (!a) drawSaved();
+  else if (act === "pick") saFill(a);
+  else if (act === "edit") { saEdit(a); drawSaved(); toWhere(); }
+  else if (arm) { saDelArm = setTimeout(() => { saDelArm = 0; drawSaved(); }, 6000); drawSaved(); }
+  else {   // Delete, tapped twice
+    saData.list = saData.list.filter(x => x !== a); if (saData.last === a.id) saData.last = "";
+    saStore(); saBlank(who === "other");
+    const next = saBest(); if (next) saFill(next); else { drawFar(); drawSaved(); drawCta(); }
+    $("saMsg").textContent = a.label + " was deleted from this phone.";
+    toWhere();
+  }
 });
-$("saEdit").addEventListener("click", () => {
-  const a = saGet(saCur); if (!a) return;
-  saPick = who === "me" && (a.label === "Home" || a.label === "Work") ? a.label : "other"; saEditing = true;
-  if (saPick === "other") $("saName").value = a.label;
-  drawSaved(); $("saveBox").hidden = false;
-  $("saMsg").textContent = "Change the details below, then tap Proceed to update " + a.label + ".";
-  $("caddr").focus(); $("caddr").scrollIntoView({ block: "center", behavior: "smooth" });
-});
-$("saDel").addEventListener("click", () => {
-  const a = saGet(saCur); if (!a) return;
-  if (!saDelArm) { saDelArm = 1; drawSaved(); setTimeout(() => { if (saDelArm) { saDelArm = 0; drawSaved(); } }, 6000); return; }
-  saDelArm = 0;
-  saData.list = saData.list.filter(x => x.id !== a.id);
-  if (saData.last === a.id) saData.last = "";
-  saCur = ""; saPick = null; saEditing = false; saStore();
-  $("saMsg").textContent = a.label + " was deleted from this phone. The details below stay for this order.";
-  drawSaved();
-});
-$("saLabels").addEventListener("click", e => {
-  const b = e.target.closest("[data-sl]"); if (!b) return;
-  saPick = b.dataset.sl; drawSaved(); $("saveBox").hidden = false;
-  if (saPick === "other") $("saName").focus();
-});
-$("saName").addEventListener("input", () => { if (saPick === null) saPick = "other"; });
-for (const id of SA_FIELDS) $(id).addEventListener("input", () => { if (saData.list.length || saCur) drawSaved(); });
+$("adCancel").addEventListener("click", () => { const a = saGet(saCur) || saGet(saBack) || saBest(); noErrs(); hideMap(); if (a) saFill(a); saEditing = false; drawSaved(); toWhere(); });   // always back to the list, where an address can also be deleted
+$("saDone").addEventListener("click", () => { if (!guard(null, SA_FIELDS)) return; saSaveNow(); $("saMsg").textContent = "Your changes are saved."; drawCta(); toWhere(); });
+$("saKeep").addEventListener("change", drawSaved);
+$("saLabels").addEventListener("click", e => { const b = e.target.closest("[data-sl]"); if (!b) return; saPick = b.dataset.sl; drawSaved(); if (saPick === "other") $("saName").focus(); });
+for (const id of ["cname", "saName"]) $(id).addEventListener("input", drawSaved);   // the name to save under may be taken
 /* "Who is this order for?" Each choice keeps its own address on this visit, so the customer's own address is never
    sent by mistake with an order for someone else, and nothing typed is lost by changing the choice. */
 const whoWas = {};
 function drawWho() {
   const other = who === "other";
   document.querySelectorAll("#whoSeg button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.who === who)));
-  $("whoNote").hidden = $("recNote").hidden = $("buyBox").hidden = !other;
   $("whoNote").textContent = "You can order from any place. Enter the address in " + DELIVERY.city + " of the person who receives it.";
-  $("whereHd").textContent = other ? "Where do they live?" : "Where should we deliver?";
+  $("recNote").hidden = !other; $("areaNote").hidden = other;
+  $("cnameL").textContent = (other ? "Their" : "Your") + " full name"; $("cphoneL").textContent = (other ? "Their" : "Your") + " mobile number";
   $("cloc").hidden = other;   // it would give the place of the customer
-  $("cmap").placeholder = other ? "or paste the Google Maps link they send you" : "or paste a Google Maps link";
+  $("cmap").placeholder = other ? "or paste their Google Maps link" : "or paste a Google Maps link";
   for (const [id, own] of [["cname", "name"], ["cphone", "tel"], ["caddr", "street-address"]]) $(id).setAttribute("autocomplete", other ? "off" : own);
+  drawBuyer();
 }
 function turnWho(w) {   // changes the choice; the address fields are filled by the caller
-  whoWas[who] = { v: saVals(), cur: saCur };
-  if (w === "other") {
-    const by = saData.by || {}, me = saData.list.find(a => a.who === "me") || {};
-    if (!$("bname").value) $("bname").value = $("cname").value.trim() || by.n || me.cname || "";
+  const v = saVals(); whoWas[who] = saCur || SA_FIELDS.some(f => v[f]) ? { v, cur: saCur, edit: saEditing } : null;
+  if (w === "other") {   // the customer's own details, as far as they are known
+    const by = saData.by || {}, me = saData.list.find(a => a.who === "me") || {}, n = $("cname").value.trim();
+    if (!$("bname").value) { $("bname").value = n || by.n || me.cname || ""; if (!n || n === stood.cname) stood.bname = $("bname").value.trim(); }
     if (!$("bphone").value) $("bphone").value = $("cphone").value.trim() || by.p || me.cphone || "";
   }
   who = w; locRun++; $("cloc").disabled = false;   // a location still on its way is not for this address
-  $("locmsg").textContent = ""; hideMap(); drawWho();
+  buyOpen = false; saAll = false; saDelArm = 0; hideMap(); drawWho();
 }
 function setWho(w) {
   if (w === who) return;
-  turnWho(w);
-  const was = whoWas[w], a = was ? null : saData.list.find(x => x.who === w);
-  if (a) { saFill(a); return; }
-  for (const f of SA_FIELDS) $(f).value = was ? was.v[f] : "";
-  saCur = was && saGet(was.cur) ? was.cur : ""; saPick = null; saEditing = false; $("saMsg").textContent = ""; $("saName").value = "";
-  tried = false; $("msg").textContent = "";
-  for (const [e, f] of [["ename", "cname"], ["ephone", "cphone"], ["ehome", "caddr"], ["eaddr", "cmap"], ["ebname", "bname"], ["ebphone", "bphone"]]) setErr(e, f, "");
+  turnWho(w); noErrs(); $("saMsg").textContent = "";
+  const was = whoWas[w], a = was ? saGet(was.cur) : saBest();
+  if (a && !(was && was.edit)) { saFill(a); return; }
+  saBlank(true);
+  if (was) for (const f of SA_FIELDS) $(f).value = was.v[f];
+  else if (w === "me") { $("cname").value = $("bname").value; $("cphone").value = $("bphone").value; }
+  if (a) { saCur = a.id; saEdit(a); }
   drawFar(); drawSaved(); drawCta();
 }
 $("whoSeg").addEventListener("click", e => { const b = e.target.closest("[data-who]"); if (b) setWho(b.dataset.who); });
 drawWho(); drawSaved();
-/* "Choose on the map": for an address where the customer is not. The map is OpenStreetMap, drawn by js/leaflet
+/* "Choose on map": for an address where the customer is not. The map is OpenStreetMap, drawn by js/leaflet
    (loaded only when the map is opened); the search is OpenStreetMap's Nominatim, asked only when Search is tapped, as
    its rules require. The place goes into the same field as a Google Maps link. Without a network answer the
    customer can still paste a link. */
 let map = null, mapAsk = null;
 function hideMap() { $("mapBox").hidden = true; $("cpick").setAttribute("aria-expanded", "false"); }
+function setPlace(u) {   // a place from the map or from the phone; the keyboard's place moves along, but not away from a field that is being typed in
+  const a = document.activeElement, here = !a || a === document.body || $("locWay").contains(a) || $("mapBox").contains(a) || a === $("cmap");
+  $("cmap").value = u; locOpen = false; $("locmsg").textContent = "";
+  drawFar(); if (tried) check(true); drawCta(); drawSaved();
+  if (here) $($("locSet").hidden ? "cpick" : "locEdit").focus({ preventScroll: true });
+}
 function needLeaflet() {
   return mapAsk = mapAsk || new Promise((ok, no) => {
     const c = document.createElement("link"); c.rel = "stylesheet"; c.href = "js/leaflet/leaflet.css"; document.head.appendChild(c);
@@ -3069,9 +3198,7 @@ $("mapUse").addEventListener("click", () => {
   if (map.getZoom() < 16) { map.setZoom(16, { animate: false }); $("mapMsg").textContent = "Now move the map until the pin is on the house, then tap the button again."; $("mapMsg").scrollIntoView({ block: "center" }); return; }
   const c = map.getCenter();
   locRun++; $("cloc").disabled = false;
-  $("cmap").value = mapUrl(c.lat, c.lng); hideMap();
-  $("locmsg").innerHTML = 'Place added. <a href="' + esc($("cmap").value) + '" target="_blank" rel="noopener">See it on Google Maps</a> to check it.';
-  drawFar(); if (tried) check(true); drawCta(); drawSaved(); $("cpick").focus({ preventScroll: true });
+  hideMap(); setPlace(mapUrl(c.lat, c.lng));
 });
 /* "Use my location". iPhone needs more care than Android: Safari, Chrome on iPhone and the
    browsers built into other apps can wait for ever, or fail with no reason given. So the
@@ -3101,9 +3228,7 @@ $("cloc").addEventListener("click", () => {
   const got = pos => {   // a late answer after the safety timer still counts, unless the button was tapped again
     if (run !== locRun) return;
     const { latitude: la, longitude: lo } = pos.coords;
-    $("cmap").value = mapUrl(la, lo);
-    finish(""); msg.innerHTML = 'Location added. <a href="' + esc($("cmap").value) + '" target="_blank" rel="noopener">See it on Google Maps</a> to check that it is where you want the delivery.';
-    drawFar(); if (tried) check(true); drawCta(); drawSaved();
+    finish(""); setPlace(mapUrl(la, lo));
   };
   const ask = exact => navigator.geolocation.getCurrentPosition(got, err => {
     if (run !== locRun || !open) return;
@@ -3202,7 +3327,7 @@ $("send").addEventListener("click", e => {
   const b = bill(), f = form(), why = useUpi(b) && !noRef ? refErr() : "";
   if (why) { e.preventDefault(); setErr("eutr", "utr", why); $("utr").focus(); $("utrBox").scrollIntoView({ block: "center", behavior: "smooth" }); return; }
   $("send").href = waLink(buildText(id));   // the tap opens WhatsApp with the order; this page moves on to Done
-  const first = sent !== id; sent = id; paying = false;
+  const first = sent !== id; sent = id; paying = tapped = false;
   keep.set(SENT_KEY, JSON.stringify(cart));
   if (!TEST) {
     if (first) keep.set(LAST_KEY, JSON.stringify({ id, t: Date.now(), name: f.payName, phone: f.payPhone }));
@@ -3229,7 +3354,7 @@ $("clear").addEventListener("click", () => {
   const arm = on => { armed = on; $("clear").textContent = on ? "Tap again to clear" : "Clear cart"; $("clear").classList.toggle("arm", on); };
   if (!armed) { arm(true); setTimeout(() => arm(false), 3000); return; }
   arm(false);
-  cart = {}; save(); sent = ""; paying = false; tabStore.del(OID_KEY); $("oid").hidden = true; drawGrid(); drawBar(); closeCo();
+  cart = {}; save(); sent = ""; paying = tapped = false; tabStore.del(OID_KEY); $("oid").hidden = true; drawGrid(); drawBar(); closeCo();
 });
 
 /* Page loaded again in the same tab: put back the details typed and the promo, and reopen the
@@ -3241,9 +3366,10 @@ $("clear").addEventListener("click", () => {
   if (!s || !s.f || Date.now() - s.t > 12 * 3600e3) s = null;
   if (!s) { try { if (localStorage.getItem(SENT_KEY) === JSON.stringify(cart)) { cart = {}; save(); } localStorage.removeItem(SENT_KEY); } catch (e) {} }
   else {
-    for (const k of SA_FIELDS.concat("bname", "bphone")) $(k).value = String(s.f[k] || "");
+    for (const k of KEPT) $(k).value = String(s.f[k] || "");
     who = s.who === "other" ? "other" : "me"; drawWho();
-    saCur = saGet(s.sa) ? s.sa : ""; sent = String(s.sent || ""); paying = s.paying === true; $("utr").value = String(s.utr || ""); noRef = s.noRef === true;
+    saCur = saGet(s.sa) ? s.sa : ""; if (saCur && !saSame(saGet(saCur))) saEdit(saGet(saCur));
+    sent = String(s.sent || ""); paying = s.paying === true; tapped = s.tapped === true; $("utr").value = String(s.utr || ""); noRef = s.noRef === true;
     promo = s.promo && (findPromo(s.promo) || s.own) || null;
   }
   setReviews(fromSheet.reviews); drawTicker(); drawTabs(); drawGrid(); drawBar(); drawReviews(); drawAsk(); tellPaid();
