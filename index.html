@@ -698,7 +698,7 @@ body.lock .wafab{visibility:hidden}
 .locset>span{flex:1;line-height:1.35;font-size:13.5px}
 .locset b{display:block;font-size:15px;font-weight:600;color:var(--leaf)}
 .locset a{color:var(--ink);text-underline-offset:3px}
-.nudge button{display:block;min-height:40px;margin-top:8px;padding:0 14px;border:0;border-radius:10px;background:var(--go);color:#fff;font-weight:600;font-size:14px}
+.nudge button{display:block;min-height:40px;margin-top:8px;padding:8px 14px;border:0;border-radius:10px;background:var(--go);color:#fff;font-weight:600;font-size:14px}
 .mapbox{margin:8px 0 0;padding:12px;border:1.5px solid var(--dash);border-radius:12px;background:var(--field)}
 .mapbox[hidden]{display:none}
 .mapbox .promo .in{text-transform:none}
@@ -991,7 +991,6 @@ body.co-on>*:not(.co){visibility:hidden}
             <button type="button" data-who="me" aria-pressed="true"><svg aria-hidden="true"><use href="#i-me"/></svg>Me</button>
             <button type="button" data-who="other" aria-pressed="false"><svg aria-hidden="true"><use href="#i-two"/></svg>Someone else</button>
           </div>
-          <p class="note" id="whoNote" hidden></p>
           <div class="hrow adhead"><h4 class="ch" id="whereHd" tabindex="-1">Where should we deliver?</h4><button type="button" class="link" id="adCancel" hidden>Cancel</button></div>
           <p class="note" id="saMsg" role="status"></p>
           <div class="adlist" id="adList" role="group" aria-labelledby="whereHd" hidden></div>
@@ -1004,12 +1003,11 @@ body.co-on>*:not(.co){visibility:hidden}
               <button type="button" class="locbtn" id="cpick" aria-expanded="false" aria-controls="mapBox"><svg aria-hidden="true"><use href="#i-map"/></svg><span>Choose on map</span></button>
             </div>
             <div class="mapbox" id="mapBox" hidden>
-              <label for="mapQ" style="margin-top:0">Find the area, street or a landmark</label>
-              <div class="promo"><input class="in" id="mapQ" type="search" enterkeyhint="search" autocomplete="off" placeholder="For example Benz Circle"><button type="button" id="mapGo">Search</button></div>
+              <div class="promo"><input class="in" id="mapQ" type="search" enterkeyhint="search" autocomplete="off" placeholder="Area or landmark" aria-label="Find an area, street or landmark on the map"><button type="button" id="mapGo">Search</button></div>
               <div class="mapres" id="mapRes"></div>
               <p class="note" id="mapMsg" aria-live="polite"></p>
               <div class="mapwrap"><div id="map"></div><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.3 7 13 7 13s7-7.7 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg></div>
-              <p class="note">Move the map until the pin is on the house, then tap the button.</p>
+              <p class="note">Move the map to place the pin.</p>
               <button type="button" class="locbtn" id="mapUse">Deliver to this place</button>
             </div>
             <input class="in" id="cmap" type="url" inputmode="url" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="or paste a Google Maps link" required aria-required="true" aria-describedby="eaddr locfar">
@@ -1027,7 +1025,6 @@ body.co-on>*:not(.co){visibility:hidden}
               <div class="tel"><span aria-hidden="true">+91</span><input class="in" id="cphone" type="tel" inputmode="tel" autocomplete="tel" placeholder="10 digits" required aria-required="true" aria-describedby="ephone"></div>
               <p class="err" id="ephone" hidden></p></div>
             </div>
-            <p class="note" id="recNote" hidden>The delivery partner calls this number.</p>
             <div class="savebox">
               <label class="ck" id="saveCk"><input type="checkbox" id="saKeep" checked>Save this address for next time</label>
               <p class="sahd" id="saHd" hidden>Save it as</p>
@@ -1053,7 +1050,6 @@ body.co-on>*:not(.co){visibility:hidden}
             <div class="tel"><span aria-hidden="true">+91</span><input class="in" id="bphone" type="tel" inputmode="tel" autocomplete="tel" placeholder="10 digits" required aria-required="true" aria-describedby="ebphone"></div>
             <p class="err" id="ebphone" hidden></p></div>
           </div>
-          <p class="note">You pay for the order, and we message or call you about it.</p>
         </div>
         <div class="cocard">
           <label for="cnote">Note for the shop <span class="soft">(optional)</span></label>
@@ -2455,7 +2451,7 @@ function drawFar() {
   if (set) { $("locSee").href = v; hideMap(); }
   $("locfar").hidden = !far;
   const other = who === "other";
-  $("locfar").textContent = far ? "This place is about " + inr(Math.round(km)).slice(1) + " km from " + DELIVERY.city + ". We deliver only within " + DELIVERY.city + " at the moment. " + (other ? "Choose the place on the map, or paste the Google Maps link of their address." : "Is the order for someone in the city?") +
+  $("locfar").textContent = far ? "This place is about " + inr(Math.round(km)).slice(1) + " km from " + DELIVERY.city + "." + (other ? " Please choose a place in the city." : "") +
     (TEST && DELIVERY.farStop ? " (Test mode: a customer would not be able to go on to payment.)" : "") : "";
   if (far && !other) { const b = document.createElement("button"); b.type = "button"; b.textContent = "Order for someone in " + DELIVERY.city; b.addEventListener("click", () => { setWho("other"); $("whoSeg").scrollIntoView({ block: "center" }); $("whereHd").focus({ preventScroll: true }); }); $("locfar").appendChild(b); }
 }
@@ -2507,19 +2503,19 @@ function setErr(id, field, text) {
 const ERR_AT = { cmap: "eaddr", caddr: "ehome", cname: "ename", cphone: "ephone", bname: "ebname", bphone: "ebphone" };
 function check(show) {   // the fields that still need something
   const f = form(), e = {}, odd = (k, v, bad) => step === 2 && bad(v) && stood[k] !== v, again = " If this is right, tap the button again.";
-  if (!f.map) e.cmap = f.other ? "Please show us where they live. Tap Choose on map, or paste a Google Maps link." : "Please share your location. Tap Use my location or Choose on map, or paste a Google Maps link.";
-  else if (!isMapLink(f.map)) e.cmap = "This does not look like a Google Maps link. Paste the link from Google Maps, or tap Choose on map.";
+  if (!f.map) e.cmap = "Please add " + (f.other ? "their" : "your") + " location.";
+  else if (!isMapLink(f.map)) e.cmap = "This does not look like a Google Maps link. Tap Choose on map instead.";
   else if (DELIVERY.farStop && !TEST && kmAway(f.map) > DELIVERY.farKm) e.cmap = "Please choose a location in " + DELIVERY.city + " to go on.";
   if (!f.addr) e.caddr = "Please enter the delivery address, with house or flat number.";
   else if (odd("caddr", f.addr, junkPlace)) e.caddr = "Please write the full address: house or flat number, street and area." + again;
   if (!f.name) e.cname = f.other ? "Please enter the name of the person who receives it." : "Please enter your name.";
-  else if (odd("cname", f.name, junk)) e.cname = "Please enter " + (f.other ? "their" : "your") + " full name, because the delivery partner asks for it." + again;
+  else if (odd("cname", f.name, junk)) e.cname = "Please enter " + (f.other ? "their" : "your") + " full name." + again;
   if (!f.phoneRaw) e.cphone = f.other ? "Please enter their mobile number." : "Please enter your mobile number.";
   else if (!f.phone) e.cphone = "Enter a 10-digit mobile number.";
-  else if (fakeDigits(f.phone)) e.cphone = "Please enter " + (f.other ? "their real" : "your own") + " mobile number, because the delivery partner calls it.";
+  else if (fakeDigits(f.phone)) e.cphone = "Please enter a working mobile number.";
   if (f.other) {
     if (!f.payName) e.bname = "Please enter your name."; else if (odd("bname", f.payName, junk)) e.bname = "Please enter your full name." + again;
-    if (!f.payRaw) e.bphone = "Please enter your mobile number."; else if (!f.payPhone) e.bphone = "Enter a 10-digit mobile number."; else if (fakeDigits(f.payPhone)) e.bphone = "Please enter your own mobile number, because we contact you on it.";
+    if (!f.payRaw) e.bphone = "Please enter your mobile number."; else if (!f.payPhone) e.bphone = "Enter a 10-digit mobile number."; else if (fakeDigits(f.payPhone)) e.bphone = "Please enter a working mobile number.";
   }
   if (show) for (const k in ERR_AT) setErr(ERR_AT[k], k, e[k]);
   return Object.keys(ERR_AT).filter(k => e[k]);
@@ -2531,17 +2527,16 @@ function guard(e, only) {   // only: the fields that matter for this button (all
   tried = true;
   for (const [k, bad] of [["cname", junk], ["caddr", junkPlace], ["bname", junk]]) { const v = $(k).value.trim(); if (v && bad(v)) { if (asked[k] === v) stood[k] = v; asked[k] = v; } }
   const errs = check(true).filter(k => !only || only.includes(k));
+  $("msg").textContent = "";   // each field says what is missing
   if (errs.length) {
     if (e) e.preventDefault();
     if (saGet(saCur) && !saEditing && errs.some(k => SA_FIELDS.includes(k))) saEdit(saGet(saCur));   // open what is folded away
     if (errs.some(k => !SA_FIELDS.includes(k))) buyOpen = true;
     drawSaved(); drawBuyer();
-    $("msg").textContent = "Please fill in the details marked in red first.";
     const v = $("cmap").value, at = $(errs[0] !== "cmap" || v && !isMapLink(v) ? errs[0] : v || who === "other" ? "cpick" : "cloc");   // a button, so that no keyboard covers the ways to give the place
     at.focus({ preventScroll: true }); at.scrollIntoView({ block: "center", behavior: "smooth" });
     return false;
   }
-  $("msg").textContent = "";
   return true;
 }
 /* order ID: RST-DDMMYY-NNN from the Google Sheet counter, or RST-DDMMYY-THHMMSS when it cannot be reached */
@@ -2989,7 +2984,7 @@ function swipeClose(sheetId, veilId) {
   sh.addEventListener("touchend", end); sh.addEventListener("touchcancel", end);
 }
 for (const id of VEILS) swipeClose($(id).firstElementChild.id, id);
-for (const id of ["cname", "cphone", "caddr", "cmap", "cnote", "bname", "bphone"]) $(id).addEventListener("input", () => { if (tried && !check(true).length && step === 2) $("msg").textContent = ""; if (id === "cmap") { locOpen = true; drawFar(); } drawCta(); });
+for (const id of ["cname", "cphone", "caddr", "cmap", "cnote", "bname", "bphone"]) $(id).addEventListener("input", () => { if (tried) check(true); if (id === "cmap") { locOpen = true; drawFar(); } drawCta(); });
 for (const id of ["cphone", "bphone"]) $(id).addEventListener("change", () => { const p = cleanPhone($(id).value); if (p) $(id).value = p; });
 const mapTyped = () => { const on = document.activeElement === $("cmap"); tidyMap(); if (tried) check(true); drawCta(); drawSaved(); if (on && $("cmap").hidden) $("locEdit").focus({ preventScroll: true }); };
 $("cmap").addEventListener("change", mapTyped);
@@ -3054,7 +3049,6 @@ function drawSaved() {
   const list = saMine(), cur = saGet(saCur), open = !cur || saEditing, other = who === "other";
   $("whereHd").textContent = !open ? "Deliver to" : saEditing ? "Edit " + cur.label : list.length ? "New address" : other ? "Where do they live?" : "Where should we deliver?";
   $("adCancel").hidden = !open || !list.length;
-  $("whoNote").hidden = !open || !other;
   $("adForm").hidden = !open; $("adList").hidden = open;
   if (!open) {
     const some = saAll || list.length < 5 ? list : list.filter((a, i) => i < 3 || a === cur);
@@ -3141,8 +3135,6 @@ const whoWas = {};
 function drawWho() {
   const other = who === "other";
   document.querySelectorAll("#whoSeg button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.who === who)));
-  $("whoNote").textContent = "You can order from any place. Enter the address in " + DELIVERY.city + " of the person who receives it.";
-  $("recNote").hidden = !other; $("areaNote").hidden = other;
   $("cnameL").textContent = (other ? "Their" : "Your") + " full name"; $("cphoneL").textContent = (other ? "Their" : "Your") + " mobile number";
   $("cloc").hidden = other;   // it would give the place of the customer
   $("cmap").placeholder = other ? "or paste their Google Maps link" : "or paste a Google Maps link";
@@ -3218,7 +3210,7 @@ async function findPlace() {
   if (run !== mapRun) return;
   if (!Array.isArray(list)) { $("mapMsg").textContent = "The search did not answer. Move the map by hand, or paste a Google Maps link."; return; }
   if (!list.length) { $("mapMsg").textContent = "Nothing found in " + DELIVERY.city + " for this. Try only the area or a well-known place nearby, then move the map."; return; }
-  const go = x => { map.setView([Number(x.lat), Number(x.lon)], 17, { animate: false }); $("mapRes").innerHTML = ""; $("mapMsg").textContent = "Now move the map until the pin is on the house."; };
+  const go = x => { map.setView([Number(x.lat), Number(x.lon)], 17, { animate: false }); $("mapRes").innerHTML = ""; $("mapMsg").textContent = ""; };
   if (list.length === 1) { go(list[0]); return; }
   $("mapMsg").textContent = "Choose the nearest one:";
   for (const x of list) { const b = document.createElement("button"); b.type = "button"; b.textContent = String(x.display_name || "").split(", ").slice(0, 4).join(", "); b.addEventListener("click", () => go(x)); $("mapRes").appendChild(b); }
@@ -3227,7 +3219,7 @@ $("mapGo").addEventListener("click", findPlace);
 $("mapQ").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); findPlace(); } });
 $("mapUse").addEventListener("click", () => {
   if (!map) return;
-  if (map.getZoom() < 16) { map.setZoom(16, { animate: false }); $("mapMsg").textContent = "Now move the map until the pin is on the house, then tap the button again."; $("mapMsg").scrollIntoView({ block: "center" }); return; }
+  if (map.getZoom() < 16) { map.setZoom(16, { animate: false }); $("mapMsg").textContent = "Place the pin on the house, then tap the button again."; $("mapMsg").scrollIntoView({ block: "center" }); return; }
   const c = map.getCenter();
   locRun++; $("cloc").disabled = false;
   hideMap(); setPlace(mapUrl(c.lat, c.lng));
@@ -3236,23 +3228,22 @@ $("mapUse").addEventListener("click", () => {
    browsers built into other apps can wait for ever, or fail with no reason given. So the
    request is retried once with a quicker, less exact reading, a safety timer always gives
    the button back with a message, and every failure says what to do next. */
-const MAPS_TIP = " To share it yourself: in Google Maps, press and hold your place to drop a pin, tap Share, copy the link and paste it above.";
 function locFailText(code) {
-  if (INAPP) return "This app's built-in browser did not share your location. Open this page in " + (IOS ? "Safari" : "Chrome") + " and tap Use my location, or paste a Google Maps link." + MAPS_TIP;
+  if (INAPP) return "This app's browser does not share your location. Tap Choose on map instead.";
   if (code === 1) {
     if (IOS) {
       const app = /CriOS/.test(UA) ? "Chrome" : /FxiOS/.test(UA) ? "Firefox" : /EdgiOS/.test(UA) ? "Edge" : "Safari Websites";
-      return "Location is turned off for this page. On your iPhone, open Settings > Privacy & Security > Location Services, make sure it is on, and set " + app + " to While Using the App. Then come back and tap Use my location again, or paste a Google Maps link." + MAPS_TIP;
+      return "Location is off for this page. Tap Choose on map, or turn it on in Settings > Privacy & Security > Location Services > " + app + ".";
     }
-    return "Location permission was not given. Allow location for this site, or paste a Google Maps link." + MAPS_TIP;
+    return "Location is not allowed for this site. Tap Choose on map, or allow it in your browser.";
   }
-  if (code === 9) return "Still waiting for your location. If your phone asked for permission, tap Allow. Otherwise check that Location Services is on and tap Use my location again, or paste a Google Maps link." + MAPS_TIP;
-  return "Could not get your location. Check that Location Services is on and try again, or paste a Google Maps link." + MAPS_TIP;
+  if (code === 9) return "Your phone did not give the location. Try again, or tap Choose on map.";
+  return "Could not get your location. Try again, or tap Choose on map.";
 }
 let locRun = 0;
 $("cloc").addEventListener("click", () => {
   const btn = $("cloc"), msg = $("locmsg");
-  if (!navigator.geolocation || !window.isSecureContext) { msg.textContent = "This browser cannot share your location. Paste a Google Maps link instead." + MAPS_TIP; return; }
+  if (!navigator.geolocation || !window.isSecureContext) { msg.textContent = "This browser cannot share your location. Tap Choose on map instead."; return; }
   const run = ++locRun; let open = true;
   btn.disabled = true; msg.textContent = "Finding your location…";
   const finish = text => { if (run !== locRun) return; open = false; clearTimeout(guard); btn.disabled = false; msg.textContent = text; };
