@@ -10,7 +10,7 @@ and unpaid orders apart.
 | --- | --- | --- |
 | Customer taps **Proceed to pay with UPI** | tab **Not paid yet** | Not paid |
 | Customer pays, types the 12-digit UPI reference number and sends the order on WhatsApp | moves to the tab **Orders** | To check |
-| Customer taps "I can't find it" instead of typing the number | stays in **Not paid yet** | Says paid |
+| Customer taps "I have paid but can't find the number" instead of typing the number | stays in **Not paid yet** | Says paid |
 | Items without a price: you still have to send the price | stays in **Not paid yet** | Price asked |
 | You found the money in PhonePe | **Orders** | you pick **Paid** |
 | The money never came | **Orders** | you pick **Not received** |
@@ -24,6 +24,11 @@ So an order that nobody paid for never gets into **Orders**.
    calls it UTR).
 3. Money is there: set **Payment** to **Paid** and pack the order.
    Money is not there: ask the customer on WhatsApp, or set **Not received**.
+
+The Payment screen shows **Send order on WhatsApp** only after the customer has
+typed a 12-digit number or tapped "I have paid but can't find the number". The
+website cannot see the shop's bank account, so it cannot tell whether the money
+really came.
 
 A typed number alone proves nothing, because anyone can type 12 digits. Pack
 only after you have seen the money.
