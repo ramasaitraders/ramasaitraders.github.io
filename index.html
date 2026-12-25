@@ -2765,7 +2765,7 @@ const UPI_APPS = [["PhonePe", "phonepe://pay"], ["Google Pay", "gpay://upi/pay"]
 function drawTip() {
   const amt = bill().amount, on = PHONE && (tapped || INAPP || amt > UPI.linkMax);
   $("payTip").hidden = !on;
-  $("payTip").textContent = on ? "If your UPI app does not open or does not accept the payment, copy the UPI ID below and pay " + inr(amt) + " to it." : "";
+  $("payTip").textContent = on ? "If the app does not open or refuses, pay " + inr(amt) + " to the UPI ID below." : "";
 }
 function payTapped() { paying = tapped = true; coStore(); setTimeout(() => { if (step === 3) drawTip(); }, 2500); }
 $("payLink").addEventListener("click", payTapped);
