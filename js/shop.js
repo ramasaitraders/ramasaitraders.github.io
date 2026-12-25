@@ -166,13 +166,18 @@ const ABOUT = [
    2. CATEGORIES (tabs across the top), in display order.
    pic: the round picture in the tab, 168 x 168 ("" draws the icon). The one for "All" is in drawTabs.
    find: what customers type to see the whole category.
+   page: the category's own page (dry-fruits is the file dry-fruits.html). Categories with the same page stand on it together.
    ================================================================ */
 const CATS = [
-  { id: "dry",    name: "Dry fruits",       icon: "almond", pic: "images/cat-dry.webp", find: "dry fruits, fruits" },
-  { id: "nuts",   name: "Nuts and seeds",   icon: "peanut", pic: "images/cat-nuts.webp", find: "nuts and seeds, nuts seeds" },
-  { id: "spice",  name: "Whole spices",     icon: "star",   pic: "images/cat-spice.webp", find: "whole spices, spices" },
-  { id: "masala", name: "Masala and more",  icon: "heap:#8a4a24", pic: "images/cat-masala.webp" }
+  { id: "dry",    name: "Dry fruits",       icon: "almond", pic: "images/cat-dry.webp", find: "dry fruits, fruits", page: "dry-fruits" },
+  { id: "nuts",   name: "Nuts and seeds",   icon: "peanut", pic: "images/cat-nuts.webp", find: "nuts and seeds, nuts seeds", page: "dry-fruits" },
+  { id: "spice",  name: "Whole spices",     icon: "star",   pic: "images/cat-spice.webp", find: "whole spices, spices", page: "spices" },
+  { id: "masala", name: "Masala and more",  icon: "heap:#8a4a24", pic: "images/cat-masala.webp", page: "masalas" }
 ];
+const PAGE = document.body.getAttribute("data-page") || "";   // the category page that is open; "" on the home page, which has everything
+const SHOWN = PAGE ? CATS.filter(c => c.page === PAGE) : CATS;   // what this page lists. Search, cart and checkout always know all products
+const linkTo = page => page || "./";   // the address of a category page, or of the home page
+const PAGE_LINK = { "dry-fruits": "Dry fruits page", "spices": "Spices page", "masalas": "Masalas page" };   // the links beside the headings on the home page
 
 /* ================================================================
    3. PRODUCTS: one block per product.
@@ -642,9 +647,12 @@ indexProducts();
 let catSeen = "";
 try { const c = localStorage.getItem(CAT_KEY) || ""; if (c && setCatalogue(JSON.parse(c))) catSeen = c; } catch (e) {}
 
-let cart = {};
-try { cart = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) { cart = {}; }
-for (const k of Object.keys(cart)) if (!OPT[k] || OPT[k].o.out || !(cart[k] > 0)) delete cart[k];
+function readCart() {
+  let c = {}; try { c = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) {}
+  for (const k of Object.keys(c)) if (!OPT[k] || OPT[k].o.out || !(c[k] > 0)) delete c[k];
+  return c;
+}
+let cart = readCart();
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(cart)); } catch (e) {} };
 /* Values for this tab only (sessionStorage). Browsers built into some apps, and browsers with all
    cookies blocked, have no storage: a copy in memory keeps the checkout working for the visit. */
@@ -798,7 +806,7 @@ function drawReviews() {
 /* with enough reviews the section comes after the first product group of the All tab; otherwise it stays above About us */
 const homeReviews = () => { if ($("tst").parentNode !== document.body) document.body.insertBefore($("tst"), $("about")); };
 function placeReviews() {
-  const grid = REV.n >= REVIEWS.midFrom && tab === "all" && !$("q").value.trim() ? document.querySelector("#main .grid") : null;
+  const grid = !PAGE && REV.n >= REVIEWS.midFrom && tab === "all" && !$("q").value.trim() ? document.querySelector("#main .grid") : null;
   if (!grid) homeReviews(); else if (grid.nextSibling !== $("tst")) grid.parentNode.insertBefore($("tst"), grid.nextSibling);
 }
 /* photos are asked for only when the reviews come near the screen */
@@ -919,8 +927,8 @@ function drawAsk() {
 }
 const askDone = () => { const l = keep.json(LAST_KEY); if (l && !l.asked) { l.asked = 1; keep.set(LAST_KEY, JSON.stringify(l)); } drawAsk(); };
 
-/* about us */
-if (ABOUT.length) {
+/* about us, on the home page */
+if (ABOUT.length && !PAGE) {
   $("about").hidden = false;
   const rich = t => esc(t).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>"), year = t => /^([^|]{1,14}?) \| (.+)$/.exec(t);
   $("aboutBody").innerHTML = ABOUT.map((t, i) => {
@@ -939,13 +947,15 @@ $("contactBody").innerHTML = '<p>Call us to ask about products, prices or your o
 $("waFab").href = "https://wa.me/" + SHOP.phone;
 if (!PHONE) for (const id of ["waFab", "send"]) { $(id).target = "_blank"; $(id).rel = "noopener"; }
 
-/* tabs */
+/* tabs. On the home page they choose what is listed; on a category page they are links to the other pages */
 let tab = "all";
+const firstOf = c => CATS.find(x => x.page === c.page) === c;   // a page opens with this category
 function drawTabs() {
   const all = [{ id: "all", name: "All", icon: "mixed", pic: "images/cat-all.webp" }].concat(CATS);
   $("tabs").innerHTML = all.map(c => {
     const n = c.id === "all" ? PRODUCTS.length : PRODUCTS.filter(p => p.cat === c.id).length;
-    return '<button class="tab' + (tab === c.id ? ' on' : '') + '" type="button" data-tab="' + c.id + '" aria-pressed="' + (tab === c.id) + '">' + (c.pic ? '<img src="' + esc(c.pic) + '" alt="" width="46" height="46" decoding="sync">' : iconSVG(c.icon)) + esc(c.name.replace(" and ", " & ")) + ' <span class="n">' + n + '</span></button>';
+    return (PAGE ? '<a class="tab" href="' + esc(linkTo(c.page)) + (c.page && !firstOf(c) ? '#' + c.id : '') + '" data-tab="' + c.id + '">'
+      : '<button class="tab' + (tab === c.id ? ' on' : '') + '" type="button" data-tab="' + c.id + '" aria-pressed="' + (tab === c.id) + '">') + (c.pic ? '<img src="' + esc(c.pic) + '" alt="" width="46" height="46" decoding="sync">' : iconSVG(c.icon)) + esc(c.name.replace(" and ", " & ")) + ' <span class="n">' + n + '</span>' + (PAGE ? '</a>' : '</button>');
   }).join("");
 }
 
@@ -976,14 +986,16 @@ const hay = p => sound([p.name, p.te, p.types.map(t => t.type).join(" "), extraW
 function drawGrid() {
   const q = $("q").value.trim().toLowerCase(), words = sound(q).split(/[\s,]+/).filter(Boolean);
   const match = p => { if (!words.length) return true; const h = hay(p), run = h.replace(/[\s(),]+/g, ""); return words.every(w => h.includes(w) || run.includes(w)); };   // "jeedipappu" finds "jeedi pappu"
-  const cats = (q || tab === "all") ? CATS : CATS.filter(c => c.id === tab);
+  const cats = q ? CATS : tab === "all" ? SHOWN : CATS.filter(c => c.id === tab), one = PAGE && !q && SHOWN.length < 2;   // one: the page's own heading is enough
   let html = "", any = false;
   for (const c of cats) {
     const whole = wholeCat(c, q), ps = PRODUCTS.filter(p => p.cat === c.id && (whole || match(p)));
     if (!ps.length) continue; any = true;
-    html += '<h2 data-sec="' + c.id + '">' + esc(c.name) + '</h2><div class="grid">' + ps.map(card).join("") + '</div>';
+    const more = !PAGE && !q && c.page && firstOf(c) ? '<a class="h2more" href="' + esc(linkTo(c.page)) + '">' + esc(PAGE_LINK[c.page] || "See the page") + '</a>' : "";
+    html += (one ? '' : '<h2' + (PAGE ? ' id="' + c.id + '"' : '') + ' data-sec="' + c.id + '">' + esc(c.name) + more + '</h2>') + '<div class="grid">' + ps.map(card).join("") + '</div>';
   }
   homeReviews();
+  if (PAGE) $("intro").hidden = !!q;   // the page's heading and introduction make room for what was found
   $("main").innerHTML = any ? html : '<p class="empty">Nothing matches “' + esc(q) + '”. You can type it in the notes when you send the order.</p>';
   placeReviews(); spyCat = null; spy(); fabClear();
 }
@@ -1001,19 +1013,24 @@ let spyCat = null, spyQueued = false;
 function spy() {
   let cur = "";
   if (tab === "all" && !$("q").value.trim()) {
-    const line = document.querySelector(".top").getBoundingClientRect().bottom - 4;   // a section counts once its heading slides under the sticky bar
+    const line = document.querySelector(".top").getBoundingClientRect().bottom + (PAGE ? 40 : -4);   // a section counts once its heading slides under the sticky bar (on a category page: once it is just below it, where a link to it stops)
     for (const h of document.querySelectorAll("#main h2[data-sec]")) { if (h.getBoundingClientRect().top < line) cur = h.dataset.sec; else break; }
   }
   if (cur === spyCat) return;
   spyCat = cur;
-  const want = cur || tab;
+  const want = cur || (PAGE ? SHOWN[0].id : tab);
   let el = null;
-  document.querySelectorAll("#tabs .tab").forEach(b => { const on = b.dataset.tab === want; b.classList.toggle("on", on); b.setAttribute("aria-pressed", String(on)); if (on) el = b; });
+  document.querySelectorAll("#tabs .tab").forEach(b => { const on = b.dataset.tab === want; b.classList.toggle("on", on); b.setAttribute(PAGE ? "aria-current" : "aria-pressed", String(on)); if (on) el = b; });
   const row = $("tabs");
   if (el && row.scrollWidth > row.clientWidth) {   // keep the highlighted chip visible in the sideways chip row
     const r = row.getBoundingClientRect(), b = el.getBoundingClientRect();
     if (b.left < r.left || b.right > r.right) row.scrollTo({ left: row.scrollLeft + b.left - r.left - 12, behavior: "smooth" });
   }
+}
+/* a category page: to one of its categories */
+function toSection(id) {
+  const first = id === SHOWN[0].id, y = Math.max(0, (first ? $("intro") : $(id)).getBoundingClientRect().top + window.scrollY - document.querySelector(".top").offsetHeight - (first ? 0 : 6));
+  if (!first || window.scrollY > y) window.scrollTo(0, y);
 }
 window.addEventListener("scroll", () => { if (spyQueued) return; spyQueued = true; requestAnimationFrame(() => { spyQueued = false; spy(); }); }, { passive: true });
 window.addEventListener("scroll", fabSoon, { passive: true });
@@ -1795,6 +1812,10 @@ document.addEventListener("click", e => {
   }
   const t = e.target.closest("[data-tab],[data-act],[data-close]");
   if (!t) { if (e.target.classList.contains("veil")) hide(e.target.id); return; }
+  if (t.dataset.tab && PAGE) {
+    if (!SHOWN.some(c => c.id === t.dataset.tab)) return;   // the link opens the other page
+    e.preventDefault(); if ($("q").value) { $("q").value = ""; drawGrid(); } toSection(t.dataset.tab); return;
+  }
   if (t.dataset.tab) { tab = t.dataset.tab; $("q").value = ""; redraw($("tabs"), drawTabs); drawGrid(); const y = $("main").getBoundingClientRect().top + window.scrollY - document.querySelector(".top").offsetHeight; if (window.scrollY > y) window.scrollTo(0, y); return; }
   if (t.hasAttribute("data-close")) { hide(t.closest(".veil").id); return; }
   const act = t.dataset.act, cardEl = t.closest(".card"), p = cardEl ? PRODUCTS[cardEl.dataset.p] : null;
@@ -2288,6 +2309,22 @@ $("clear").addEventListener("click", () => {
   } else if (back) { try { history.go(-back); } catch (e) {} }   // entries left over from before the reload
   else if (location.hash === "#review") { try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {} openReview(0); }   // the link the shop sends to a customer
 })();
+
+/* a link to a part of a category page, for example dry-fruits#nuts; after Back or a reload the phone returns to its own place */
+if (PAGE && SHOWN.some(c => "#" + c.id === location.hash)) {
+  let how = ""; try { how = performance.getEntriesByType("navigation")[0].type; } catch (e) {}
+  if (!/back_forward|reload/.test(how)) toSection(location.hash.slice(1));
+}
+
+/* The pages share one cart, kept on the phone. It is read again when the customer comes back to a page that the phone had
+   kept open, or changes it in another tab; otherwise an older copy here would take the place of what was added there. */
+function cartAgain() {
+  const c = readCart(); if (step >= 3 || JSON.stringify(c) === JSON.stringify(cart)) return;   // never change the order while the customer is paying
+  cart = c; drawGrid(); drawBar(); if (!$("optVeil").hidden) drawOpt();
+  if (step) { if (!Object.keys(cart).length) closeCo(); else setStep(step); }
+}
+window.addEventListener("pageshow", e => { if (e.persisted) cartAgain(); });
+window.addEventListener("storage", e => { if (e.key === KEY || e.key === null) cartAgain(); });
 
 /* live catalogue: ask the sheet, apply it if it changed since the last visit */
 function takeCatalogue(t) {
