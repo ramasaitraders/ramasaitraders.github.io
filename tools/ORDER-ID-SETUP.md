@@ -9,47 +9,46 @@ and unpaid orders apart.
 | Step | Where the order is | Payment column |
 | --- | --- | --- |
 | Customer taps **Proceed to pay with UPI** | tab **Not paid yet** | Not paid |
-| Customer pays, types the 12-digit UPI reference number and sends the order on WhatsApp | moves to the tab **Orders** | To check |
-| Customer taps "I have paid but can't find the number" instead of typing the number | stays in **Not paid yet** | Says paid |
+| Customer pays and taps **I have paid**, which opens WhatsApp with the order | stays in **Not paid yet** | Says paid |
 | Items without a price: you still have to send the price | stays in **Not paid yet** | Price asked |
-| You found the money in PhonePe | **Orders** | you pick **Paid** |
-| The money never came | **Orders** | you pick **Not received** |
+| You found the money in PhonePe: you pick **Paid** | moves to **Orders** by itself | Paid |
+| The money never came: you pick **Not paid** | stays in **Not paid yet** | Not paid |
 
 So an order that nobody paid for never gets into **Orders**.
 
 ## What to do with a new order
 
-1. Open **Orders**. New rows say **To check**.
-2. Look in PhonePe for the amount and the number in **UPI ref no.** (PhonePe
-   calls it UTR).
-3. Money is there: set **Payment** to **Paid** and pack the order.
-   Money is not there: ask the customer on WhatsApp, or set **Not received**.
+1. Open **Not paid yet**. New orders say **Says paid**.
+2. Look in PhonePe for the amount. Payments made with the QR code or the "Pay
+   with UPI" button also carry the order ID as the note, with spaces (such as
+   RST 171226 001).
+3. Money is there: set **Payment** to **Paid**. The row moves to **Orders**;
+   pack the order.
+   Money is not there: ask the customer on WhatsApp for a screenshot, and set
+   **Not paid** if they never paid.
 
-The Payment screen shows **Send order on WhatsApp** only after the customer has
-typed a 12-digit number or tapped "I have paid but can't find the number". The
-website cannot see the shop's bank account, so it cannot tell whether the money
-really came.
+The website cannot see the shop's bank account, so "I have paid" is only what
+the customer says. Pack only after you have seen the money.
 
-A typed number alone proves nothing, because anyone can type 12 digits. Pack
-only after you have seen the money.
+Since 25 December 2026 the website no longer asks for the 12-digit UPI reference
+number. The column **UPI ref no.** stays empty, and the Check column says "No UPI
+ref no." on every order; that alone means nothing is wrong.
 
 When the **Address** starts with **Deliver to:**, the customer ordered for
 someone else. **Name** and **Phone** are the customer who pays; give the rider
 the name and number after "Deliver to:".
 
-**Not paid yet** needs a look only for rows that say **Says paid** or **Price
-asked**, or when money arrives in PhonePe and no order matches it (the payment
-note is the order ID with spaces, such as RST 171226 001). Set **Payment** to **Paid** there and the row moves to
-**Orders** by itself. Rows marked Not paid or Price asked are deleted after 30
-days; Says paid rows stay.
+Look also at rows that say **Price asked**, and at rows that say **Not paid**
+when money arrives in PhonePe and no order matches it. Rows marked Not paid or
+Price asked are deleted after 30 days; Says paid rows stay.
 
 ## The Check column
 
-Empty means that nothing looked wrong. Otherwise it says what did:
+Apart from "No UPI ref no.", it is empty when nothing looked wrong. Otherwise it
+says what did:
 
 - the name looks made up, or the address looks incomplete
 - the location is more than 25 km from Vijayawada
-- the UPI reference number was already used for another order
 - the total does not match the prices and offers in this sheet
 - earlier orders from the same number were marked Not received
 - a coupon came from an order that is not marked Paid yet, or another order had

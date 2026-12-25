@@ -715,8 +715,7 @@ fieldset.cocard .payopts{clear:both;padding-top:10px}
 .payopts[hidden]{display:none}
 #payNote{clear:both}
 
-/* step 3: pay, then the UPI reference number */
-.num{flex:none;width:26px;height:26px;border-radius:50%;background:var(--hd1);color:#fff;font-size:14px;font-weight:600;display:grid;place-items:center}
+/* step 3: pay */
 .upi[hidden]{display:none}
 .pgrid{text-align:center}
 #payAmt{font-size:21px;font-weight:700}
@@ -745,29 +744,27 @@ fieldset.cocard .payopts{clear:both;padding-top:10px}
 .upirow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 10px 10px 14px;border-radius:14px;background:var(--bg);text-align:start}
 .upirow small{display:block;color:var(--mute);font-size:13px;line-height:1.35}
 .upirow b{display:block;font-size:15px;font-weight:600;word-break:break-word}
-#utr{letter-spacing:.06em}
-#utr::placeholder{letter-spacing:0}
 .row2{display:flex;gap:10px;margin-top:12px}
 .row2[hidden]{display:none}
 .row2 button{flex:1;min-height:44px;border-radius:12px;border:1px solid var(--dash);background:var(--card);font-weight:500}
 
 /* step 4: done */
-.donebox{padding:28px 18px 20px;text-align:center}
-.donetick{width:60px;height:60px;margin:0 auto;border-radius:50%;background:var(--leaf);color:#fff;display:grid;place-items:center}
-.donetick svg{width:32px;height:32px}
-.donebox h4{margin:14px 0 0;font-size:20px;font-weight:600}
-.doneid{margin:4px 0 0;color:var(--mute)}
-.doneid b{color:var(--ink);font-weight:600;letter-spacing:.02em}
-.next{list-style:none;margin:20px 0 0;padding:0;text-align:start;line-height:1.45}
-.next li{position:relative;padding:0 0 16px 28px}
-.next li::before{content:"";position:absolute;top:6px;left:4px;width:10px;height:10px;border-radius:50%;background:var(--gold)}
-.next li::after{content:"";position:absolute;top:20px;bottom:-2px;left:8px;width:2px;background:var(--line)}
-.next li:last-child{padding-bottom:0}.next li:last-child::after{display:none}
+.donebox{padding:30px 18px 24px;text-align:center}
+.donetick{width:68px;height:68px;margin:0 auto;border-radius:50%;background:var(--leaf);color:#fff;display:grid;place-items:center;box-shadow:0 0 0 9px var(--leafsoft)}
+.donetick svg{width:36px;height:36px}
+.donebox h4{margin:24px 0 0;font-size:25px;line-height:1.25;font-weight:700}
+.donesub{margin:4px 0 0;color:var(--leaf);font-size:16px;font-weight:600}
+.doneid{margin:18px auto 0;max-width:290px;padding:10px 14px 12px;border:1.5px dashed var(--dash);border-radius:14px;background:var(--brandsoft);color:var(--mute);font-size:13.5px}
+.doneid:empty{display:none}
+.doneid b{display:block;color:var(--ink);font-size:21px;font-weight:700;letter-spacing:.03em}
 .wabtn{display:flex;align-items:center;justify-content:center;gap:9px;min-height:48px;margin-top:20px;border:1px solid #147d43;border-radius:12px;color:#147d43;font-weight:600;text-decoration:none}
 .wabtn svg{width:21px;height:21px;fill:currentColor}
 .gift{margin:0 0 14px}
 .gift[hidden]{display:none}
 .gift .ocard{margin-top:10px}
+.gift .ocode{font-size:18px}
+.gift .ofoot button{width:100%;justify-content:space-between}
+.gift .obox{margin-top:2px}
 
 /* the button bar */
 .cobar{flex:none;position:relative;z-index:1;padding:10px 0 calc(10px + env(safe-area-inset-bottom));background:var(--card);border-top:1px solid var(--line)}
@@ -782,7 +779,9 @@ fieldset.cocard .payopts{clear:both;padding-top:10px}
 .cta[hidden]{display:none}
 .cta:disabled,.cta[aria-busy=true]{opacity:.7}
 .cta.send{background:#147d43}
-/* "I have paid" stays an outline until the customer has gone to pay, so that paying is the one solid button */
+/* outline: "I have paid" until the customer has gone to pay, so that paying is the one solid button; "Start a new order" */
+.cta small{display:block;font-size:12.5px;font-weight:500;opacity:.92}
+.cta small:empty{display:none}
 .cta.quiet{border:1.5px solid var(--go);background:var(--card);color:var(--go)}
 .cta svg{flex:none;width:22px;height:22px;fill:currentColor}
 body.co-on{overflow:hidden}
@@ -1038,11 +1037,11 @@ body.co-on>*:not(.co){visibility:hidden}
           <p class="note" id="payNote"></p>
         </fieldset>
       </section>
-      <!-- step 3: pay by UPI, UPI reference number and the WhatsApp message -->
+      <!-- step 3: pay by UPI, then "I have paid" sends the order on WhatsApp -->
       <section class="cs" data-step="3" hidden>
         <p class="nudge ok" id="sentNote" hidden>You have already sent this order. Pay only if you have not paid yet.</p>
         <div class="cocard upi" id="upiPay" hidden>
-          <h4 class="ch"><span class="num">1</span><span>Pay <span id="payAmt"></span></span></h4>
+          <h4 class="ch"><span>Pay <span id="payAmt"></span></span></h4>
           <p class="note" id="payFor"></p>
           <div class="pgrid">
             <div class="qrside">
@@ -1063,20 +1062,6 @@ body.co-on>*:not(.co){visibility:hidden}
             </div>
           </div>
         </div>
-        <div class="cocard" id="utrBox" hidden>
-          <h4 class="ch"><span class="num">2</span><span>Enter the UPI reference number</span></h4>
-          <div id="utrAsk">
-            <p class="note" id="utrHelp">After you pay, open the payment in your UPI app and copy the 12-digit number called UTR, UPI Ref No or UPI transaction ID. The shop uses it to find your payment.</p>
-            <label class="sr" for="utr">UPI reference number</label>
-            <input class="in" id="utr" style="margin-top:12px" inputmode="numeric" autocomplete="off" spellcheck="false" maxlength="40" placeholder="12-digit number" aria-describedby="utrHelp eutr">
-            <p class="err" id="eutr" hidden></p>
-            <button type="button" class="link" id="utrNo" style="margin-top:6px">I have paid but can&rsquo;t find the number</button>
-          </div>
-          <div id="utrShot" hidden>
-            <p class="note" style="font-size:14px">Send the order now, and then send a screenshot of the payment in the same WhatsApp chat. We start on your order once we find the payment.</p>
-            <button type="button" class="link" id="utrYes" style="margin-top:6px">Enter the number instead</button>
-          </div>
-        </div>
         <div class="cocard" id="payLater" hidden>
           <h4 class="ch" id="payLaterHd">Pay by UPI after we send the price</h4>
           <p class="note" id="payLaterTx" style="font-size:14px"></p>
@@ -1088,9 +1073,8 @@ body.co-on>*:not(.co){visibility:hidden}
         <div class="cocard donebox">
           <div class="donetick" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="m5.5 12.5 4.3 4.3 8.7-9.3"/></svg></div>
           <h4 id="doneHead">Thank you</h4>
+          <p class="donesub">Your order has been placed</p>
           <p class="doneid" id="doneId"></p>
-          <ol class="next" id="doneNext"></ol>
-          <a class="wabtn" id="waAgain" href="#"><svg aria-hidden="true"><use href="#i-wa"/></svg>Open WhatsApp again</a>
         </div>
         <div class="cocard gift" id="gift" hidden></div>
       </section>
@@ -1109,7 +1093,7 @@ body.co-on>*:not(.co){visibility:hidden}
       <div class="corow">
         <span class="ctal" id="ctaL"></span>
         <button class="cta" id="coNext" type="button"><span id="ctaR"></span></button>
-        <a class="cta send" id="send" href="#" hidden><svg aria-hidden="true"><use href="#i-wa"/></svg><span id="sendTx">Send order on WhatsApp</span></a>
+        <a class="cta send" id="send" href="#" hidden><svg aria-hidden="true"><use href="#i-wa"/></svg><span><span id="sendTx">Send order on WhatsApp</span><small id="sendSub"></small></span></a>
       </div>
     </div>
   </div>
@@ -1169,9 +1153,9 @@ const ORDER_ID_URL = "https://script.google.com/macros/s/AKfycbwG8sXQDdzYsZ2AMDc
 /* ================================================================
    1g. UPI PAYMENT
    The Payment screen has the QR code, then on a phone one "Pay with
-   UPI" button, then the UPI ID with a Copy button. "Send order on
-   WhatsApp" appears only after the customer has typed the UPI reference
-   number or says that it cannot be found. The amount
+   UPI" button, then the UPI ID with a Copy button. "I have paid" at
+   the bottom sends the order on WhatsApp. The page cannot see whether
+   the money came: the shop looks in PhonePe. The amount
    and the order ID (as the payment note) are filled in. On Android the
    button makes the phone list all its UPI apps. An iPhone has no such
    list, so there the button opens a short list of our own (UPI_APPS).
@@ -2047,7 +2031,7 @@ $("contactBody").innerHTML = '<p>Call us to ask about products, prices or your o
 
 /* floating WhatsApp button; on a computer WhatsApp opens in a new tab, so the shop page stays open */
 $("waFab").href = "https://wa.me/" + SHOP.phone;
-if (!PHONE) for (const id of ["waFab", "send", "waAgain"]) { $(id).target = "_blank"; $(id).rel = "noopener"; }
+if (!PHONE) for (const id of ["waFab", "send"]) { $(id).target = "_blank"; $(id).rel = "noopener"; }
 
 /* tabs */
 let tab = "all";
@@ -2249,7 +2233,7 @@ function buildText(id) {
   if (b.payLater) L.push("To pay is without delivery charges. " + DELIVERY.note);
   else if (b.delNote) L.push(DELIVERY.note);
   if (id) L.push(RULE, "*Payment: " + payText(b) + "*");
-  if (id && useUpi(b)) L.push(refOk() && !noRef ? "UPI reference no.: " + refOk() : "UPI reference no.: not given. Screenshot of the payment to follow.", "_Please verify in PhonePe before confirming._");
+  if (id && useUpi(b)) L.push("_Please verify in PhonePe before confirming._");
   if (f.note) L.push(RULE, "*Notes:* " + f.note);
   if (f.addr || f.map) {
     L.push(RULE, "*Delivery address*");
@@ -2600,7 +2584,7 @@ const PAID_KEY = "rst-paid";
 let telling = false;
 function paidNote(id, b) {
   const upi = useUpi(b);
-  keep.set(PAID_KEY, JSON.stringify(Object.assign({ act: "paid", id, utr: upi && !noRef ? refOk() : "", how: upi ? "upi" : COD && payMode() === "cod" ? "cod" : "price", t: Date.now() }, orderLog())));
+  keep.set(PAID_KEY, JSON.stringify(Object.assign({ act: "paid", id, how: upi ? "upi" : COD && payMode() === "cod" ? "cod" : "price", t: Date.now() }, orderLog())));
   tellPaid();
 }
 async function tellPaid() {
@@ -2626,7 +2610,7 @@ let step = 0;   // 0 = checkout closed
 let sent = "";  // order ID that was already sent on WhatsApp
 let paying = false;   // the customer went to a UPI app from the Payment screen
 let tapped = false;   // with "Pay with UPI", so the screen also says what to do if the app refused
-const STEP_TITLE = ["", "Your cart", "Delivery details", "Payment", "Order sent"];
+const STEP_TITLE = ["", "Your cart", "Delivery details", "Payment", "Order placed"];
 const curId = () => { const t = buildText(); return t ? savedId(t) : ""; };
 /* The open step, the details typed and the promo are kept in this tab (sessionStorage). A phone
    often drops the page while the customer is in the UPI app; when it loads again it carries on
@@ -2634,7 +2618,7 @@ const curId = () => { const t = buildText(); return t ? savedId(t) : ""; };
 const CO_KEY = "rst-checkout";
 function coStore() {
   const f = {}; for (const k of KEPT) f[k] = $(k).value;
-  tabStore.set(CO_KEY, JSON.stringify({ step, sent, paying, tapped, who, promo: promo ? promo.code : "", own: promo && promo.mine ? promo : null, f, sa: saCur, utr: $("utr").value, noRef, t: Date.now() }));   // own: a coupon is off the list once the order is sent
+  tabStore.set(CO_KEY, JSON.stringify({ step, sent, paying, tapped, who, promo: promo ? promo.code : "", own: promo && promo.mine ? promo : null, f, sa: saCur, t: Date.now() }));   // own: a coupon is off the list once the order is sent
 }
 /* on a computer the message line and the big button sit under the bill, on a phone at the bottom of the screen */
 const WIDE = window.matchMedia ? matchMedia("(min-width:900px)") : { matches: false };
@@ -2686,20 +2670,21 @@ function drawCta() {
   if (!step) return;
   const t = buildText(), id = t ? savedId(t) : "", b = bill(), upi = useUpi(b), s = summary();
   const next = $("coNext"), send = $("send");
-  const ask = step === 3 && upi && !!id && sent !== id && !noRef && !refOk();   // not paid yet, as far as the page can tell: no WhatsApp button
-  next.hidden = step === 3 && !ask; send.hidden = step !== 3 || ask; next.classList.toggle("quiet", ask && !paying);
-  $("copyRow").hidden = ask;
-  $("coSub").textContent = step === 1 ? s.items + (s.items === 1 ? " item" : " items") : step >= 3 && id ? "Order ID " + id : "";
+  const ask = step === 3 && upi && !!id, again = ask && sent === id;
+  next.hidden = step === 3; send.hidden = step !== 3; next.classList.toggle("quiet", step === 4);
+  send.classList.toggle("quiet", ask && !paying);
+  $("sendTx").textContent = again ? "Send order again" : ask ? "I have paid" : "Send order on WhatsApp"; $("sendSub").textContent = again ? "on WhatsApp" : ask ? "Send order on WhatsApp" : "";
+  $("copyRow").hidden = ask && !paying && !again;
+  $("coSub").textContent = step === 1 ? s.items + (s.items === 1 ? " item" : " items") : step === 3 && id ? "Order ID " + id : "";
   $("ctaL").innerHTML = (step <= 2 || ask) && b.amount ? '<small>' + (b.payLater ? "To pay, delivery extra" : "To pay") + '</small><b>' + esc(inr(b.amount)) + '</b>' : "";
-  $("ctaR").textContent = step === 1 ? "Proceed" : step === 4 ? "Start a new order" : ask ? "I have paid" : busyNext ? "One moment…" : upi ? "Proceed to pay with UPI" : "Proceed";
+  $("ctaR").textContent = step === 1 ? "Proceed" : step === 4 ? "Start a new order" : busyNext ? "One moment…" : upi ? "Proceed to pay with UPI" : "Proceed";
   if (step === 3) drawPayStep(t, id, b, upi);
-  if (step === 4) drawDone(t, id, b, upi);
+  if (step === 4) drawDone(id);
   coStore();
 }
 function drawPayStep(t, id, b, upi) {
   $("send").href = t && id ? waLink(buildText(id)) : "#";
-  $("upiPay").hidden = $("utrBox").hidden = !(upi && id);
-  $("utrAsk").hidden = noRef; $("utrShot").hidden = !noRef;
+  $("upiPay").hidden = !(upi && id);
   const cod = COD && payMode() === "cod";
   $("payLater").hidden = upi || !id;
   $("payLaterHd").textContent = cod ? "Cash on delivery" : "Pay by UPI after we send the price";
@@ -2742,24 +2727,8 @@ function payTapped() { paying = tapped = true; coStore(); setTimeout(() => { if 
 $("payLink").addEventListener("click", payTapped);
 $("payList").addEventListener("click", e => { if (e.target.closest("a")) payTapped(); else if (e.target.closest("button")) $("copyUpi").click(); });   // "Another app": the UPI ID is copied, to be paid from that app
 $("payPick").addEventListener("click", () => { const on = $("payApps").hidden; $("payApps").hidden = !on; $("payPick").setAttribute("aria-expanded", String(on)); });
-const PAID_MSG = "If you have paid, enter the UPI reference number and send your order on WhatsApp. The order is placed only when you send it.";
+const PAID_MSG = "Paid? Tap “I have paid” to send us your order on WhatsApp.";
 document.addEventListener("visibilitychange", () => { if (document.visibilityState !== "visible") return; if (paying && step === 3) { drawCta(); if (sent !== curId()) $("msg").textContent = PAID_MSG; } tellPaid(); });
-/* UPI reference number (UTR): 12 digits, given by the UPI app for every payment. It is what tells a paid order from a made-up one. */
-let noRef = false;   // the customer cannot find it and sends a screenshot instead
-const refDigits = () => $("utr").value.replace(/\D/g, "");
-const refOk = () => { const d = refDigits(); return d.length === 12 && !fakeDigits(d) ? d : ""; };
-function refErr() {
-  const v = $("utr").value.trim(), d = refDigits();
-  if (!v) return "Enter the 12-digit number from your UPI app, or tap “I have paid but can’t find the number”.";
-  if (/^T\d{12,}$/i.test(v)) return "This is the PhonePe transaction ID. We need the UTR, the 12 digits shown under Debited from.";
-  if (d.length !== 12) return "The number we need has 12 digits" + (d.length ? ", and this one has " + d.length : "") + ". Look for UTR, UPI Ref No or UPI transaction ID.";
-  return refOk() ? "" : "This does not look like a real reference number. Please copy it from the payment in your UPI app.";
-}
-const setNoRef = on => { noRef = on; setErr("eutr", "utr", ""); $("msg").textContent = ""; drawCta(); };
-$("utr").addEventListener("input", () => { if (refOk()) setErr("eutr", "utr", ""); drawCta(); });
-$("utr").addEventListener("change", () => { if (refOk()) $("utr").value = refOk(); else if ($("utr").value.trim()) setErr("eutr", "utr", refErr()); drawCta(); });
-$("utrNo").addEventListener("click", () => { setNoRef(true); $("utrYes").focus({ preventScroll: true }); });
-$("utrYes").addEventListener("click", () => { setNoRef(false); $("utr").focus(); });
 /* UPI QR code laid out around the shop's almond. ALMOND_EDGE is the outline of the almond and its
    leaf with a small margin; the squares of the code that would touch it are left out, so the code
    runs around the almond and nothing is pasted over it. The code uses error correction H, which
@@ -2805,6 +2774,7 @@ function qrPicture(line1, line2) {
 $("saveQr").addEventListener("click", async () => {
   const name = "Rama-Sai-Traders-" + (curId() || "UPI") + ".png", shot = "Please take a screenshot of the QR code instead, then open it from the scan screen of your UPI app.";
   if (!qrFile) { $("msg").textContent = shot; return; }
+  paying = true; coStore();
   try {
     const file = typeof File === "function" ? new File([qrFile], name, { type: "image/png" }) : null;
     if (IOS && file && navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file] }); return; }
@@ -2825,29 +2795,28 @@ $("copyUpi").addEventListener("click", async () => {
   if (ok) { b.textContent = "Copied"; setTimeout(() => { b.textContent = "Copy"; }, 2500); }
   b.focus({ preventScroll: true });
 });
-function drawDone(t, id, b, upi) {
+function drawDone(id) {
   const f = form();
   $("doneHead").textContent = "Thank you" + (f.payName ? ", " + f.payName.split(/\s+/)[0] : "") + "!";
-  $("doneId").innerHTML = id ? 'Your order ID: <b>' + esc(id) + '</b>' : "";
-  $("waAgain").href = t && id ? waLink(buildText(id)) : "#";
-  const steps = [
-    "Send the order message in WhatsApp, if you have not done so." + (upi && noRef ? " Then send the screenshot of your payment in the same chat." : ""),
-    upi ? "We find your UPI payment of " + inr(b.amount) + " and confirm the order on WhatsApp." : COD && payMode() === "cod" ? "We confirm the order on WhatsApp." : "We reply on WhatsApp with the price, and you pay by UPI then.",
-    (f.other ? "We deliver to " + f.name + " in " : "We deliver to your address in ") + DELIVERY.city + "." + (b.payLater ? (f.other ? " They pay" : " You pay") + " the rider fare to the delivery partner on receipt." : "")
-  ];
-  $("doneNext").innerHTML = steps.map(x => "<li>" + esc(x) + "</li>").join("");
+  $("doneId").innerHTML = id ? 'Your order ID <b>' + esc(id) + '</b>' : "";
   drawGift();
 }
-function drawGift() {   // the coupon for the next order, when the shop gives one
+function drawGift() {   // the coupon for the next order, when the shop gives one: the code and Copy; everything else is under the terms
   const g = savedOid().gift;
   $("gift").hidden = !g; if (!g) return;
-  $("gift").innerHTML = '<h4 class="ch">A thank you for your next order</h4><div class="ocard"><div class="otop"><span class="ostub"><b>' + esc(inr(g.value)) + '</b>off</span><div class="otx"><span class="ocode">' + esc(g.code) + '</span><span class="olab">On orders of ' + esc(inr(g.min)) + ' and above, from tomorrow until ' + esc(dayShown(g.until)) + '</span></div><button type="button" id="giftCopy">Copy</button></div></div>' +
-    '<p class="note">It works once, ' + (couponFor() === "any" ? "for you or for someone you give it to" : "with the mobile number of this order") + '. It is saved on this phone and is also in your WhatsApp message.</p>';
+  const rules = [inr(g.value) + " off one order of " + inr(g.min) + " and above.", "Valid from tomorrow until " + dayShown(g.until) + ".",
+    couponFor() === "any" ? "Works once, for you or for someone you give it to." : "Works once, with the mobile number of this order.", "Only one offer can be used on an order.", "The code is saved on this phone and is also in your WhatsApp message."];
+  $("gift").innerHTML = '<h4 class="ch">A thank you for your next order</h4><div class="ocard"><div class="otop"><span class="ostub"><b>' + esc(inr(g.value)) + '</b>off</span><div class="otx"><span class="ocode">' + esc(g.code) + '</span></div><button type="button" id="giftCopy">Copy</button></div>' +
+    '<div class="ofoot"><button type="button" id="giftTc" aria-expanded="false" aria-controls="giftBox"><span>Terms and conditions</span>' + CHEV + '</button></div><div class="obox" id="giftBox" hidden><ul>' + rules.map(t => '<li>' + esc(t) + '</li>').join("") + '</ul></div></div>';
 }
-$("gift").addEventListener("click", async e => { const b = e.target.closest("#giftCopy"), g = savedOid().gift; if (b && g && await copyText(g.code)) b.textContent = "Copied"; });
+$("gift").addEventListener("click", async e => {
+  const t = e.target.closest("#giftTc"), b = e.target.closest("#giftCopy"), g = savedOid().gift;
+  if (t) { const open = $("giftBox").hidden; $("giftBox").hidden = !open; t.setAttribute("aria-expanded", String(open)); if (open) $("gift").scrollIntoView({ block: "nearest" }); }
+  if (b && g && await copyText(g.code)) b.textContent = "Copied";
+});
 function newOrder() {   // after the Done screen: empty cart, back to the shop
   cart = {}; save(); promo = null; termsOpen = ""; $("pcode").value = ""; setPmsg("");
-  sent = ""; paying = tapped = false; $("cnote").value = ""; $("utr").value = ""; noRef = false; setErr("eutr", "utr", "");
+  sent = ""; paying = tapped = false; $("cnote").value = ""; 
   tabStore.del(OID_KEY); try { localStorage.removeItem(SENT_KEY); } catch (e) {}
   closeCo(); drawGrid(); drawBar(); window.scrollTo(0, 0);
 }
@@ -2855,7 +2824,6 @@ let busyNext = false;
 $("coNext").addEventListener("click", async () => {
   if (step === 1) { goStep(2); return; }
   if (step === 4) { newOrder(); return; }
-  if (step === 3) { $("utr").focus({ preventScroll: true }); $("utrBox").scrollIntoView({ block: "center", behavior: "smooth" }); return; }   // "I have paid"
   if (step !== 2 || busyNext) return;
   if (!guard()) return;
   saSaveNow();
@@ -3341,8 +3309,7 @@ let busy = false;
 $("send").addEventListener("click", e => {
   const id = curId();
   if (!id || !guard(e)) { e.preventDefault(); if (!id) setStep(2); return; }
-  const b = bill(), f = form(), why = useUpi(b) && !noRef ? refErr() : "";
-  if (why) { e.preventDefault(); setErr("eutr", "utr", why); $("utr").focus(); $("utrBox").scrollIntoView({ block: "center", behavior: "smooth" }); return; }
+  const b = bill(), f = form();
   $("send").href = waLink(buildText(id));   // the tap opens WhatsApp with the order; this page moves on to Done
   const first = sent !== id; sent = id; paying = tapped = false;
   keep.set(SENT_KEY, JSON.stringify(cart));
@@ -3386,7 +3353,7 @@ $("clear").addEventListener("click", () => {
     for (const k of KEPT) $(k).value = String(s.f[k] || "");
     who = s.who === "other" ? "other" : "me"; drawWho();
     saCur = saGet(s.sa) ? s.sa : ""; if (saCur && !saSame(saGet(saCur))) saEdit(saGet(saCur));
-    sent = String(s.sent || ""); paying = s.paying === true; tapped = s.tapped === true; $("utr").value = String(s.utr || ""); noRef = s.noRef === true;
+    sent = String(s.sent || ""); paying = s.paying === true; tapped = s.tapped === true;
     promo = s.promo && (findPromo(s.promo) || s.own) || null;
   }
   setReviews(fromSheet.reviews); drawTicker(); drawTabs(); drawGrid(); drawBar(); drawReviews(); drawAsk(); tellPaid();
