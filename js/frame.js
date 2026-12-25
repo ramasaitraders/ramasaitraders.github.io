@@ -56,7 +56,10 @@ document.body.insertAdjacentHTML("afterbegin", `<!-- the WhatsApp logo as WhatsA
     <div class="badge" id="badge" hidden></div>
   </div>
 </header>
-
+${RST_PAGE ? "" : `
+<!-- home page only: what the shop is and where, with directions and a call button. js/shop.js fills in the two addresses (SHOP.maps, SHOP.phone) -->
+<section class="wrap shopline" aria-label="Our shop"><p>Dry fruits shop in One&nbsp;Town, Vijayawada</p><span class="slbtns"><a id="slMap" href="#" target="_blank" rel="noopener"></a><a id="slCall" href="#"></a></span></section>
+`}
 <section class="wrap ticker" aria-label="Offers"><button class="tick" id="tick" type="button" aria-pressed="false" title="Tap to pause or play"><span class="trail" id="trail"></span></button></section>
 
 <section class="wrap" aria-label="Rate your last order"><div class="ask" id="ask" hidden></div></section>

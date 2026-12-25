@@ -18,6 +18,7 @@ const SHOP = {
   phoneShown: "+91 94405-82082",
   phone2: "919629606785",
   phone2Shown: "+91 96296-06785",
+  maps: "https://www.google.com/maps/search/?api=1&query=Gulabchand%20Street%2C%20One%20Town%2C%20Vijayawada%20520001",   // Directions button on the home page. It opens the street; put the link of the shop's own Google Maps listing here once Google has approved it
   years: "22",
   experience: "Serving health, Estd. 2004",
   badgeRibbon: "ESTD. 2004",
@@ -719,6 +720,12 @@ const wideLogo = !!(SHOP.logo && SHOP.logoHasName);
 const setWide = on => { $("logo").classList.toggle("wide", on); $("shopName").classList.toggle("sr", on); };
 setWide(wideLogo);
 const logoImg = $("logo").querySelector("img"); if (logoImg) logoImg.addEventListener("error", () => { setWide(false); $("logo").innerHTML = MARK; });
+
+/* the line about the shop under the header (home page) */
+if ($("slMap")) {
+  $("slMap").href = SHOP.maps; $("slMap").innerHTML = ICO.pin + "Directions";
+  $("slCall").href = "tel:+" + SHOP.phone; $("slCall").innerHTML = ICO.call + "Call"; $("slCall").setAttribute("aria-label", "Call " + SHOP.phoneShown);
+}
 
 /* offers: free-delivery rule and any running promo */
 const today = new Date(Date.now() + 330 * 60000).toISOString().slice(0, 10);   // the date in India, whatever the phone's time zone
