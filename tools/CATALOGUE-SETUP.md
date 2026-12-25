@@ -6,7 +6,7 @@ the next time any customer opens or refreshes the website, it shows the change.
 No change to the website files is needed.
 
 If the sheet cannot be read (no internet to Google, tabs not set up yet, or a
-broken tab), the website shows the list built into `index.html`, so the shop is
+broken tab), the website shows the list built into `js/shop.js`, so the shop is
 never empty.
 
 ## One-time setup (about 5 minutes)
@@ -60,7 +60,7 @@ never empty.
 | Show in cart | **No**: not listed in the cart; works only when the customer types the code. |
 
 If the sheet cannot be read, the website uses the copy of LAUNCH10 in section 1c of
-`index.html`, so keep its minimum, maximum and end date the same as here.
+`js/shop.js`, so keep its minimum, maximum and end date the same as here.
 
 In the cart each offer has a **T&C** button. The website writes these terms and
 conditions from the columns above, so they always match what the offer does. An
@@ -113,7 +113,7 @@ When Cloves is in a cart, Cashews and Raisins are then suggested first (in
 their cheapest pack, up to ₹150 each), even though they are from another or
 the same category. The automatic picks fill the rest of the row. Until the
 column is added, the row works with the automatic picks only. The limits
-(₹99 floor, ₹150, 25%, 8 items) are in section 1h of `index.html`.
+(₹99 floor, ₹150, 25%, 8 items) are in section 1h of `js/shop.js`.
 
 ## Notes
 

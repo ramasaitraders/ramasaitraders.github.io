@@ -18,6 +18,9 @@ Key facts, as shown on the shop's website:
 ## Website
 
 - [Shop and product catalogue](https://ramasaitraders.github.io/): all products by category, with grades, pack sizes, prices and stock
+- [Dry fruits, nuts and seeds](https://ramasaitraders.github.io/dry-fruits): that part of the catalogue on its own page, with the same cart
+- [Whole spices](https://ramasaitraders.github.io/spices): whole spices on their own page, with the same cart
+- [Masalas and spice powders](https://ramasaitraders.github.io/masalas): masalas, spice powders and other cooking needs on their own page, with the same cart
 - [About us](https://ramasaitraders.github.io/#about): history of the family and the firm, grades and pricing policy
 - [Customer reviews](https://ramasaitraders.github.io/#tst): reviews left on the website; those marked "Verified order" match a paid order
 - [Contact us](https://ramasaitraders.github.io/#contactUs): phone numbers for questions about products, prices or orders
