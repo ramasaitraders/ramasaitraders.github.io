@@ -41,7 +41,6 @@ header .wrap{position:relative;z-index:1}
 .logo.wide img{width:auto;height:48px;max-width:none}
 .sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 .sname{font-size:23px;font-weight:700;line-height:1.15;margin:0;letter-spacing:-.01em;text-shadow:0 1px 2px rgba(var(--tsh),.25)}
-a.brand{color:inherit;text-decoration:none}
 .owner{margin:0;font-size:14.5px;font-weight:600;line-height:1.25;color:#fff}
 .chips{grid-area:chips;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin-top:14px;padding-bottom:2px}
 .chips::-webkit-scrollbar{display:none}
@@ -87,18 +86,9 @@ a.brand{color:inherit;text-decoration:none}
   .nogap .tabs .tab{margin-left:0}.nogap .tabs .tab svg,.nogap .tabs .tab img{margin:0 0 4px}
 }
 @media(max-width:385px){.tabs{padding-left:4px;padding-right:4px;scroll-padding:0 4px}.tab{padding-left:3px;padding-right:3px;font-size:11.5px}}
-h2{font-size:19px;margin:20px 0 10px;display:flex;align-items:center;gap:8px}
-h2::before{content:"";width:6px;height:20px;border-radius:3px;background:var(--brand)}
-.h2more{margin-left:auto;padding:8px 0;color:var(--go);font-size:14px;font-weight:600;text-underline-offset:3px;white-space:nowrap}
-/* category pages: heading and introduction above the products, links to the other pages below them */
-.intro[hidden]{display:none}
-.intro h1{margin:18px 0 0;font-size:21px;line-height:1.25;letter-spacing:-.01em}
-.intro p{margin:6px 0 14px;max-width:46em;color:var(--mute);font-size:14.5px;line-height:1.5}
-#main h2[id]{scroll-margin-top:140px}
-.plinks{display:flex;flex-wrap:wrap;margin:0 -5px}
-.plinks a{display:flex;align-items:center;margin:0 5px 10px;padding:6px 16px 6px 6px;border:1.5px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);font-weight:600;text-decoration:none}
-.plinks img{flex:none;width:40px;height:40px;margin-right:10px;border-radius:50%;background:var(--tile)}
-@media(hover:hover){.plinks a:hover{background:var(--brandsoft)}}
+h2,#main h1{font-size:19px;margin:20px 0 10px;display:flex;align-items:center;gap:8px}
+h2::before,#main h1::before{content:"";width:6px;height:20px;border-radius:3px;background:var(--brand)}
+#main [data-sec]{scroll-margin-top:140px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
 .card{position:relative;background:var(--card);border:1px solid var(--cardline);border-radius:16px;padding:8px;display:flex;flex-direction:column;box-shadow:var(--shadow);transition:transform .15s,box-shadow .15s}
 .pic{aspect-ratio:1;border-radius:12px;background:var(--tile);display:grid;place-items:center;overflow:hidden;border:0;padding:0;width:100%}
@@ -291,11 +281,8 @@ body.lock .wafab{visibility:hidden}
   .te{font-size:14px}
   .price.req{font-size:13px}
   .add{height:40px;min-width:84px}
-  h2{font-size:21px;margin-top:26px}
-  .intro h1{margin-top:26px;font-size:25px}
-  .intro p{font-size:16px;margin-bottom:18px}
-  .h2more{font-size:15px}
-  #main h2[id]{scroll-margin-top:90px}
+  h2,#main h1{font-size:21px;margin-top:26px}
+  #main [data-sec]{scroll-margin-top:90px}
   .veil{align-items:center}
   .sheet{border-radius:20px;max-height:86vh}
   .grab{display:none}

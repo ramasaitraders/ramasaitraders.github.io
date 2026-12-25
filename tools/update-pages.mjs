@@ -1,5 +1,5 @@
 /* Run after a change to js/shop.js, js/frame.js or css/shop.css:   node tools/update-pages.mjs
-   1. Writes the product names of the built-in list (js/shop.js) into the category pages, between the lines
+   1. Writes the section names and product names of the built-in list (js/shop.js) into the category pages, between the lines
       <!-- products --> and <!-- /products -->, so that search engines find them in the page itself. The shop draws
       the live cards, with prices from the sheet, over them.
    2. Gives the shared files a new number (?v=...) in every page when they have changed, so that phones take the new ones at once.
@@ -23,7 +23,7 @@ function card(p) {
 function products(page) {
   const cats = CATS.filter(c => c.page === page);
   if (!cats.length) throw new Error("No category in js/shop.js has page: \"" + page + "\"");
-  return cats.map(c => (cats.length > 1 ? '<h2 id="' + c.id + '">' + esc(c.name) + "</h2>\n" : "") + '<div class="grid">\n' + PRODUCTS.filter(p => p.cat === c.id).map(card).join("\n") + "\n</div>").join("\n");
+  return cats.map((c, i) => "<h" + (i ? 2 : 1) + ' id="' + c.id + '" data-sec="' + c.id + '">' + esc(c.name) + "</h" + (i ? 2 : 1) + ">\n" + '<div class="grid">\n' + PRODUCTS.filter(p => p.cat === c.id).map(card).join("\n") + "\n</div>").join("\n");
 }
 
 for (const f of readdirSync(root).filter(f => f.endsWith(".html"))) {
