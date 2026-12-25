@@ -101,7 +101,7 @@ last tick box.
    normal for a script you wrote yourself.
 7. Copy the **Web app URL**. It looks like
    `https://script.google.com/macros/s/AKfy.../exec`. Put it between the quotes
-   of `ORDER_ID_URL` in section **1f. ORDER IDs** of `index.html`.
+   of `ORDER_ID_URL` in section **1f. ORDER IDs** of `js/shop.js`.
 8. In the function list next to **Run**, choose **setupCatalogue** and click
    **Run**, then do the same with **setupOrders**. All tabs are now there.
 9. Optional check: open the URL in a browser. It should show
@@ -112,6 +112,6 @@ last tick box.
 Paste the new code, click **Save**, then use **Deploy > Manage deployments >
 Edit (pencil) > Version: New version > Deploy**. This keeps the same URL. A
 fresh "New deployment" makes a new URL, which would then need to go into
-`index.html` again. After an update of 23 December 2026 or later, run
+`js/shop.js` again. After an update of 23 December 2026 or later, run
 **setupOrders** once: it adds new tabs, columns and settings and leaves what is
 there as it is.

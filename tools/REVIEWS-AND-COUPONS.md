@@ -39,7 +39,7 @@ Send a customer this link to open the form straight away:
 
 The phone that sent an order is asked "How was your order?" once, a day later.
 Where the section sits, and when the rating joins the moving strip, is set in
-section 1d of `index.html`.
+section 1d of `js/shop.js`.
 
 To stop reviews from appearing by themselves, set **Show verified reviews at
 once** to **No** in the **Settings** tab.
