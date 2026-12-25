@@ -1070,7 +1070,7 @@ body.co-on>*:not(.co){visibility:hidden}
       </section>
       <!-- step 3: pay by UPI, then "I have paid" sends the order on WhatsApp -->
       <section class="cs" data-step="3" hidden>
-        <p class="nudge ok" id="sentNote" hidden>We have your order. Pay here only if you have not paid yet.</p>
+        <p class="nudge ok" id="sentNote" hidden>We have your order.</p>
         <div class="cocard upi" id="upiPay" hidden>
           <h4 class="ch"><span>Pay <span id="payAmt"></span></span></h4>
           <p class="note" id="payFor"></p>
@@ -2062,7 +2062,7 @@ if (ABOUT.length) {
 
 /* contact us */
 const callBtn = (n, shown) => '<a class="acall" href="tel:+' + esc(n) + '" aria-label="Call ' + esc(shown) + '">' + ICO.call + esc(shown) + '</a>';
-$("contactBody").innerHTML = '<p>Call us to ask about products, prices or your order.' + (SHOP.phone2 ? " If one number is busy, please try the other." : "") + '</p>' +
+$("contactBody").innerHTML = '<p>Call us to ask about products, prices or your order.</p>' +
   '<div class="calls">' + callBtn(SHOP.phone, SHOP.phoneShown) + (SHOP.phone2 ? callBtn(SHOP.phone2, SHOP.phone2Shown) : "") + '</div>';
 
 /* floating WhatsApp button; on a computer WhatsApp opens in a new tab, so the shop page stays open */
@@ -2776,8 +2776,7 @@ function payTapped() { paying = tapped = true; coStore(); setTimeout(() => { if 
 $("payLink").addEventListener("click", payTapped);
 $("payList").addEventListener("click", e => { if (e.target.closest("a")) payTapped(); else if (e.target.closest("button")) $("copyUpi").click(); });   // "Another app": the UPI ID is copied, to be paid from that app
 $("payPick").addEventListener("click", () => { const on = $("payApps").hidden; $("payApps").hidden = !on; $("payPick").setAttribute("aria-expanded", String(on)); });
-const PAID_MSG = "Paid? Tap “I have paid” to send us your order on WhatsApp.";
-document.addEventListener("visibilitychange", () => { if (document.visibilityState !== "visible") return; if (paying && step === 3) { drawCta(); $("msg").textContent = PAID_MSG; } tellPaid(); });
+document.addEventListener("visibilitychange", () => { if (document.visibilityState !== "visible") return; if (paying && step === 3) drawCta(); tellPaid(); });
 /* UPI QR code laid out around the shop's almond. ALMOND_EDGE is the outline of the almond and its
    leaf with a small margin; the squares of the code that would touch it are left out, so the code
    runs around the almond and nothing is pasted over it. The code uses error correction H, which
@@ -2828,7 +2827,7 @@ $("saveQr").addEventListener("click", async () => {
     const file = typeof File === "function" ? new File([qrFile], name, { type: "image/png" }) : null;
     if (IOS && file && navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file] }); return; }
     const a = document.createElement("a"); a.href = URL.createObjectURL(qrFile); a.download = name; $("co").appendChild(a); a.click(); $("co").removeChild(a); setTimeout(() => URL.revokeObjectURL(a.href), 60000);
-    $("msg").textContent = "QR picture saved. In your UPI app, open Scan and pick it from the gallery.";
+    $("msg").textContent = "QR picture saved.";
   } catch (e) { if (e && e.name !== "AbortError") $("msg").textContent = shot; }
 });
 async function copyText(t) {
@@ -2840,7 +2839,7 @@ async function copyText(t) {
 }
 $("copyUpi").addEventListener("click", async () => {
   const ok = await copyText(UPI.id), b = $("copyUpi"); paying = true; coStore();
-  $("msg").textContent = ok ? "UPI ID copied. Pay " + inr(bill().amount) + " to it in your UPI app, then come back here." : "Copy is not allowed here. Press and hold the UPI ID to copy it.";
+  $("msg").textContent = ok ? "UPI ID copied." : "Copy is not allowed here. Press and hold the UPI ID to copy it.";
   if (ok) { b.textContent = "Copied"; setTimeout(() => { b.textContent = "Copy"; }, 2500); }
   b.focus({ preventScroll: true });
 });
@@ -3415,7 +3414,6 @@ $("clear").addEventListener("click", () => {
     showCo(true); step = 0;
     if (!st.rstCo) for (let k = 1; k <= want; k++) coPush(k);
     const got = setStep(want); try { history.replaceState({ rstCo: got, d: coDepth() || want }, ""); } catch (e) {} coAt = coDepth();
-    if (got === 3 && paying) $("msg").textContent = PAID_MSG;
     if (got === 1) checkCoupons();
     drawFar();
   } else if (back) { try { history.go(-back); } catch (e) {} }   // entries left over from before the reload
