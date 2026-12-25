@@ -7,7 +7,7 @@ Key facts, as shown on the shop's website:
 - Address: 11-54-42, Vishnupriya Complex, Gulabchand Street, One Town, Vijayawada, Andhra Pradesh 520001, India.
 - Opening hours: Monday, Tuesday, Thursday, Friday and Saturday 10:30 AM to 3:00 PM and 5:30 PM to 9:00 PM; Wednesday 10:30 AM to 3:00 PM; closed on Sunday.
 - Established: 2004, by Murali Krishna Murthy Chalavadi, who has been in the trade since 1984. Proprietor: Radhika Chalavadi.
-- Phone and WhatsApp: +91 94405 82082. Second phone: +91 96296 06785.
+- Phone and WhatsApp: +91 94405 82082. Second phone, for calls when the first is busy: +91 96296 06785.
 - Grades: most products are offered in two or three grades, such as Classic, Premium and Royal. Each grade has its own pack sizes (for example 100 g, 250 g, 500 g, 750 g and 1 kg) and its own price.
 - Prices and stock: shown live on the website. Stock is confirmed on WhatsApp before delivery.
 - Delivery: home delivery only, and only to locations in Vijayawada at present. Customers can order from any place for someone in Vijayawada. Delivery is free when the items total is Rs 899 or more. Below that, the customer pays the rider fare to the delivery partner on receipt; delivery charges are never built into product prices.
@@ -20,7 +20,7 @@ Key facts, as shown on the shop's website:
 - [Shop and product catalogue](https://ramasaitraders.github.io/): all products by category, with grades, pack sizes, prices and stock
 - [About us](https://ramasaitraders.github.io/#about): history of the family and the firm, grades and pricing policy
 - [Customer reviews](https://ramasaitraders.github.io/#tst): reviews left on the website; those marked "Verified order" match a paid order
-- [Contact us](https://ramasaitraders.github.io/#contactUs): phone number for questions about products, prices or orders
+- [Contact us](https://ramasaitraders.github.io/#contactUs): phone numbers for questions about products, prices or orders
 - [Chat on WhatsApp](https://wa.me/919440582082): order or ask questions on WhatsApp
 
 ## Products

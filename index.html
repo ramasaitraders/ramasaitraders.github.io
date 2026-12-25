@@ -363,7 +363,8 @@ textarea.in{display:block;resize:vertical}
 .acard p{margin:12px 0 0}
 .acard h3{margin:14px 0 0;font-size:17px;color:var(--deep)}
 footer{color:var(--mute);font-size:12.5px;padding:26px 0 10px}
-.acard .acall{display:inline-flex;align-items:center;gap:8px;margin-top:12px;min-height:44px;padding:0 16px;border-radius:10px;border:1.5px solid var(--go);color:var(--go);font-weight:800;text-decoration:none}
+.calls{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;max-width:470px;margin-top:14px}
+.acard .acall{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 16px;border-radius:12px;border:1.5px solid var(--go);color:var(--go);font-weight:800;text-decoration:none}
 .acard .acall svg{width:20px;height:20px}
 /* round WhatsApp button, bottom right on every screen; it stands beside the cart pill and hides while a sheet is open */
 .wafab{position:fixed;right:16px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:31;width:56px;height:56px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 6px 18px rgba(0,0,0,.25);transition:transform .18s ease-out}
@@ -1135,7 +1136,8 @@ body.co-on>*:not(.co){visibility:hidden}
 {
 /* ================================================================
    1. SHOP DETAILS: edit these lines.
-   phone: country code + number, digits only (91 = India).
+   phone: country code + number, digits only (91 = India). WhatsApp and all orders use this one.
+   phone2: a second number to call, under Contact us, for when the first is busy ("" hides it).
    years / experience / badgeRibbon / badgeImage: the gold laurel badge at the top
    right ("years: ''" hides it). experience is read aloud by screen readers.
    The proprietor is named in the About us text (section 1e).
@@ -1145,6 +1147,8 @@ const SHOP = {
   name: "Rama Sai Traders",
   phone: "919440582082",
   phoneShown: "+91 94405-82082",
+  phone2: "919629606785",
+  phone2Shown: "+91 96296-06785",
   years: "22",
   experience: "Serving health, Estd. 2004",
   badgeRibbon: "ESTD. 2004",
@@ -2057,8 +2061,9 @@ if (ABOUT.length) {
 }
 
 /* contact us */
-$("contactBody").innerHTML = '<p>Call us to ask about products, prices or your order.</p>' +
-  '<a class="acall" href="tel:+' + esc(SHOP.phone) + '" aria-label="Call ' + esc(SHOP.phoneShown) + '">' + ICO.call + esc(SHOP.phoneShown) + '</a>';
+const callBtn = (n, shown) => '<a class="acall" href="tel:+' + esc(n) + '" aria-label="Call ' + esc(shown) + '">' + ICO.call + esc(shown) + '</a>';
+$("contactBody").innerHTML = '<p>Call us to ask about products, prices or your order.' + (SHOP.phone2 ? " If one number is busy, please try the other." : "") + '</p>' +
+  '<div class="calls">' + callBtn(SHOP.phone, SHOP.phoneShown) + (SHOP.phone2 ? callBtn(SHOP.phone2, SHOP.phone2Shown) : "") + '</div>';
 
 /* floating WhatsApp button; on a computer WhatsApp opens in a new tab, so the shop page stays open */
 $("waFab").href = "https://wa.me/" + SHOP.phone;
