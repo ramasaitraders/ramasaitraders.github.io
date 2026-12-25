@@ -2569,7 +2569,7 @@ async function orderId() {
   if (TEST) id = "RST-TEST-" + istParts().time;   // test mode: no number taken from the sheet
   else if (ORDER_ID_URL) {
     /* an order that is changed before it is paid keeps its ID, and the sheet updates the same row */
-    const old = savedOid(), again = old.id && old.id !== sent && !paying && old.day === istParts().day ? { prev: old.id, was: old.phone || "" } : {};
+    const old = savedOid(), again = old.id && old.id !== sent && old.id !== paying && old.day === istParts().day ? { prev: old.id, was: old.phone || "" } : {};
     const own = promo && ownCoupon(promo.code);
     const r = await post(Object.assign({ act: "start", held: own && own.held || "" }, orderLog(), again), 10000);
     if (r && r.stop) { stopOrder(r); return ""; }
@@ -2646,7 +2646,8 @@ const waLink = t => "https://wa.me/" + SHOP.phone + "?text=" + encodeURIComponen
    ================================================================ */
 let step = 0;   // 0 = checkout closed
 let sent = "";  // ID of the order that was sent on WhatsApp, as long as it is still on the screen (see endOrder)
-let paying = false;   // the customer opened a UPI app, copied the UPI ID or saved the QR code on the Payment screen
+let paying = "";      // ID of the order for which the customer opened a UPI app, copied the UPI ID or saved the QR code
+let went = false;     // the same, since this Payment screen was opened: "I have paid" is green. Every new visit to the screen starts with the outline
 let tapped = false;   // with "Pay with UPI", so the screen also says what to do if the app refused
 const STEP_TITLE = ["", "Your cart", "Delivery details", "Payment", "Order placed"];
 const curId = () => { const t = buildText(); return t ? savedId(t) : ""; };
@@ -2656,7 +2657,7 @@ const curId = () => { const t = buildText(); return t ? savedId(t) : ""; };
 const CO_KEY = "rst-checkout";
 function coStore() {
   const f = {}; for (const k of KEPT) f[k] = $(k).value;
-  tabStore.set(CO_KEY, JSON.stringify({ step, sent, paying, tapped, who, promo: promo ? promo.code : "", own: promo && promo.mine ? promo : null, f, sa: saCur, t: Date.now() }));   // own: a coupon is off the list once the order is sent
+  tabStore.set(CO_KEY, JSON.stringify({ step, sent, paying, went, tapped, who, promo: promo ? promo.code : "", own: promo && promo.mine ? promo : null, f, sa: saCur, t: Date.now() }));   // own: a coupon is off the list once the order is sent
 }
 /* on a computer the message line and the big button sit under the bill, on a phone at the bottom of the screen */
 const WIDE = window.matchMedia ? matchMedia("(min-width:900px)") : { matches: false };
@@ -2668,7 +2669,8 @@ function placeBar() {
 if (WIDE.addEventListener) WIDE.addEventListener("change", placeBar); else if (WIDE.addListener) WIDE.addListener(placeBar);
 function setStep(n) {
   if (n >= 3 && !curId()) n = 2;   // the order changed since its ID was given: details first
-  const fresh = n !== step; step = n;
+  const fresh = n !== step; if (step === 3 && fresh) went = tapped = false;   // not after a reload (step 0): the customer may be coming back from the UPI app
+  step = n;
   $("co").dataset.step = n; $("coTrack").style.setProperty("--s", Math.min(n, 3)); $("coTrack").classList.toggle("fin", n === 4); placeBar();
   document.querySelectorAll("#co .cs").forEach(s => s.hidden = Number(s.dataset.step) !== n);
   document.querySelectorAll("#coSteps li").forEach(li => { const k = Number(li.dataset.s); li.classList.toggle("on", k === n); li.classList.toggle("ok", k < n); if (k === n) li.setAttribute("aria-current", "step"); else li.removeAttribute("aria-current"); });
@@ -2698,11 +2700,11 @@ function backStep() { if (coDepth()) history.back(); else closeCo(); }
    whatever is ordered next, even exactly the same items, is a new order with its own ID and has to be paid. */
 function endOrder() {
   cart = {}; save(); promo = null; termsOpen = ""; $("pcode").value = ""; setPmsg("");
-  sent = ""; paying = tapped = false; $("cnote").value = "";
+  sent = ""; paying = ""; went = tapped = false; $("cnote").value = "";
   tabStore.del(OID_KEY); keep.del(SENT_KEY); drawGrid();
 }
 function hideCo() {
-  showCo(false); step = 0; if (sent) endOrder(); coStore(); drawBar();
+  showCo(false); step = 0; went = tapped = false; if (sent) endOrder(); coStore(); drawBar();
   if (pendingCat) { const t = pendingCat; pendingCat = ""; takeCatalogue(t); }
   if (lastFocus && document.contains(lastFocus)) lastFocus.focus({ preventScroll: true });
 }
@@ -2718,9 +2720,9 @@ function drawCta() {
   const next = $("coNext"), send = $("send");
   const ask = step === 3 && upi && !!id;
   next.hidden = step === 3; send.hidden = step !== 3; next.classList.toggle("quiet", step === 4);
-  send.classList.toggle("quiet", ask && !paying);
+  send.classList.toggle("quiet", ask && !went);
   $("sendTx").textContent = ask ? "I have paid" : "Send order on WhatsApp"; $("sendSub").textContent = ask ? "Send order on WhatsApp" : "";
-  $("copyRow").hidden = ask && !paying;
+  $("copyRow").hidden = ask && !went;
   $("coSub").textContent = step === 1 ? s.items + (s.items === 1 ? " item" : " items") : step === 3 && id ? "Order ID " + id : "";
   $("ctaL").innerHTML = (step <= 2 || ask) && b.amount ? '<small>' + (b.payLater ? "To pay, delivery extra" : "To pay") + '</small><b>' + esc(inr(b.amount)) + '</b>' : "";
   $("ctaR").textContent = step === 1 ? "Proceed" : step === 4 ? "Start a new order" : busyNext ? "One moment…" : upi ? "Proceed to pay with UPI" : "Proceed";
@@ -2769,11 +2771,13 @@ function drawTip() {
   $("payTip").hidden = !on;
   $("payTip").textContent = on ? "If the app does not open or refuses, pay " + inr(amt) + " to the UPI ID below." : "";
 }
-function payTapped() { paying = tapped = true; coStore(); setTimeout(() => { if (step === 3) drawTip(); }, 2500); }
+/* the customer goes to pay: "I have paid" turns green at once */
+function goesToPay() { paying = curId(); went = true; $("send").classList.remove("quiet"); $("copyRow").hidden = false; coStore(); }
+function payTapped() { tapped = true; goesToPay(); setTimeout(() => { if (step === 3) drawTip(); }, 2500); }
 $("payLink").addEventListener("click", payTapped);
 $("payList").addEventListener("click", e => { if (e.target.closest("a")) payTapped(); else if (e.target.closest("button")) $("copyUpi").click(); });   // "Another app": the UPI ID is copied, to be paid from that app
 $("payPick").addEventListener("click", () => { const on = $("payApps").hidden; $("payApps").hidden = !on; $("payPick").setAttribute("aria-expanded", String(on)); });
-document.addEventListener("visibilitychange", () => { if (document.visibilityState !== "visible") return; if (paying && step === 3) drawCta(); tellPaid(); });
+document.addEventListener("visibilitychange", () => { if (document.visibilityState !== "visible") return; if (went && step === 3) drawCta(); tellPaid(); });
 /* UPI QR code laid out around the shop's almond. ALMOND_EDGE is the outline of the almond and its
    leaf with a small margin; the squares of the code that would touch it are left out, so the code
    runs around the almond and nothing is pasted over it. The code uses error correction H, which
@@ -2819,7 +2823,7 @@ function qrPicture(line1, line2) {
 $("saveQr").addEventListener("click", async () => {
   const name = "Rama-Sai-Traders-" + (curId() || "UPI") + ".png", shot = "Please take a screenshot of the QR code instead, then open it from the scan screen of your UPI app.";
   if (!qrFile) { $("msg").textContent = shot; return; }
-  paying = true; coStore();
+  goesToPay();
   try {
     const file = typeof File === "function" ? new File([qrFile], name, { type: "image/png" }) : null;
     if (IOS && file && navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file] }); return; }
@@ -2835,7 +2839,7 @@ async function copyText(t) {
   $("co").removeChild(a); return ok;
 }
 $("copyUpi").addEventListener("click", async () => {
-  const ok = await copyText(UPI.id), b = $("copyUpi"); paying = true; coStore();
+  const ok = await copyText(UPI.id), b = $("copyUpi"); goesToPay();
   $("msg").textContent = ok ? "UPI ID copied." : "Copy is not allowed here. Press and hold the UPI ID to copy it.";
   if (ok) { b.textContent = "Copied"; setTimeout(() => { b.textContent = "Copy"; }, 2500); }
   b.focus({ preventScroll: true });
@@ -2845,7 +2849,7 @@ function drawDone(id, b, upi) {
   $("doneHead").textContent = "Thank you" + (f.payName ? ", " + f.payName.split(/\s+/)[0] : "") + "!";
   $("doneId").innerHTML = id ? 'Your order ID <b>' + esc(id) + '</b>' : "";
   /* "I have paid" was tapped without opening a UPI app, copying the UPI ID or saving the QR code: a way back to the payment */
-  $("payAgain").hidden = !(id && upi && !paying); $("payAgain").textContent = "Not paid yet? Pay " + inr(b.amount);
+  $("payAgain").hidden = !(id && upi && paying !== id); $("payAgain").textContent = "Not paid yet? Pay " + inr(b.amount);
   drawGift();
 }
 $("payAgain").addEventListener("click", () => goStep(3));
@@ -3378,7 +3382,7 @@ $("clear").addEventListener("click", () => {
   const arm = on => { armed = on; $("clear").textContent = on ? "Tap again to clear" : "Clear cart"; $("clear").classList.toggle("arm", on); };
   if (!armed) { arm(true); setTimeout(() => arm(false), 3000); return; }
   arm(false);
-  cart = {}; save(); sent = ""; paying = tapped = false; tabStore.del(OID_KEY); drawGrid(); drawBar(); closeCo();
+  cart = {}; save(); sent = ""; paying = ""; went = tapped = false; tabStore.del(OID_KEY); drawGrid(); drawBar(); closeCo();
 });
 
 /* Page loaded again in the same tab: put back the details typed and the promo, and reopen the
@@ -3393,7 +3397,7 @@ $("clear").addEventListener("click", () => {
     for (const k of KEPT) $(k).value = String(s.f[k] || "");
     who = s.who === "other" ? "other" : "me"; drawWho();
     saCur = saGet(s.sa) ? s.sa : ""; if (saCur && !saSame(saGet(saCur))) saEdit(saGet(saCur));
-    sent = String(s.sent || ""); paying = s.paying === true; tapped = s.tapped === true;
+    sent = String(s.sent || ""); paying = typeof s.paying === "string" ? s.paying : ""; went = s.went === true; tapped = s.tapped === true;
     promo = s.promo && (findPromo(s.promo) || s.own) || null;
   }
   if (!(sent && s.step >= 3 && curId() === sent)) {   // no sent order to show again
