@@ -73,7 +73,7 @@ const ORDER_ID_URL = "https://script.google.com/macros/s/AKfycbwG8sXQDdzYsZ2AMDc
    gateway) does not have this limit. The screen therefore also says to
    copy the UPI ID and pay to it; above linkMax it says so from the start.
    ================================================================ */
-const UPI = { id: "9440582082-3@ibl", name: "Murali Krishna Murthy Chalavadi", linkMax: 2000 };   // name as registered on the UPI ID
+const UPI = { id: "preview-only@notreal", name: "Preview, do not pay", linkMax: 2000 };   // name as registered on the UPI ID
 /* Cash on delivery: false hides it, so customers pay online by UPI.
    true shows "Cash on delivery" as a second choice on the Delivery screen. */
 const COD = false;
@@ -102,7 +102,7 @@ const ADDONS = { show: true, title: "You may also like", sub: "", maxPrice: 150,
    TEST ID made on the phone (no number is taken from the Google Sheet
    and nothing is written to it), a review is only shown and not saved,
    and a location outside Vijayawada gives a warning but does not stop. */
-const TEST = (() => { try { return new URLSearchParams(location.search).get("test") === "1"; } catch (e) { return false; } })();
+const TEST = true;   // preview: nothing is written to the sheet
 
 /* ================================================================
    1d. CUSTOMER REVIEWS
@@ -177,7 +177,7 @@ const CATS = [
 ];
 const PAGE = document.body.getAttribute("data-page") || "";   // the category page that is open; "" on the home page, which has everything
 const SHOWN = PAGE ? CATS.filter(c => c.page === PAGE) : CATS;   // what this page lists. Search, cart and checkout always know all products
-const linkTo = page => page || "./";   // the address of a category page, or of the home page
+const linkTo = page => (page || "index") + ".html";   // the address of a category page, or of the home page
 const PAGE_LINK = { "dry-fruits": "Dry fruits page", "spices": "Spices page", "masalas": "Masalas page" };   // the links beside the headings on the home page
 
 /* ================================================================
@@ -671,6 +671,7 @@ const keep = {   // values kept on this phone (localStorage)
 };
 /* Sends one note to the script in the sheet; null when there is no answer in time. */
 function post(body, ms, last) {
+  return Promise.resolve(null);   // preview: nothing is ever sent to the sheet
   const ctl = typeof AbortController === "function" ? new AbortController() : null;
   const timer = setTimeout(() => ctl && ctl.abort(), ms);
   return Promise.race([
@@ -1179,7 +1180,7 @@ function buildText(id) {
   }
   const g = id ? savedOid().gift : null;
   if (g) L.push(RULE, "*Coupon for the next order: " + g.code + "*", inr(g.value) + " off one order of " + inr(g.min) + " and above, from " + dayShown(g.from) + " to " + dayShown(g.until) + ".");
-  return L.join("\n");
+  return "*TEST from the website preview. Not a real order.*\n" + L.join("\n");
 }
 function drawCart() {
   const keys = Object.keys(cart);
@@ -1533,7 +1534,7 @@ async function tellPaid() {
   const now = keep.json(PAID_KEY); if (now && now.id === n.id) keep.del(PAID_KEY); else if (now) tellPaid();
   if (r.gift) { addCoupon(r.gift); const o = savedOid(); if (o.id === n.id) { o.gift = r.gift; tabStore.set(OID_KEY, JSON.stringify(o)); if (step === 4) drawGift(); } }
 }
-const waLink = t => "https://wa.me/" + SHOP.phone + "?text=" + encodeURIComponent(t);
+const waLink = t => "https://wa.me/?text=" + encodeURIComponent(t);   // preview: no shop number, so it cannot go to the shop by itself
 
 /* ================================================================
    Checkout steps: 1 Cart, 2 Delivery, 3 Payment, 4 Done.
@@ -1917,7 +1918,7 @@ const SA_KEY = "rst-addr-v1", SA_MAX = 8, SA_FIELDS = ["cmap", "caddr", "cname",
 let saData = { list: [], last: "" }, saCur = "", saEditing = false;   // saCur: the chosen one, "" while a new one is typed
 let saBack = "", saPick = "", saAll = false, saDelArm = 0;   // the one to go back to on Cancel; the name button tapped; the whole list is shown; the timer that runs once Delete was tapped
 try { const d = JSON.parse(localStorage.getItem(SA_KEY) || "null"); if (d && Array.isArray(d.list)) saData = { list: d.list.filter(a => a && a.id && a.label).slice(0, SA_MAX), last: String(d.last || ""), by: d.by || null }; } catch (e) {}
-const saStore = () => { try { localStorage.setItem(SA_KEY, JSON.stringify(saData)); } catch (e) {} };
+const saStore = () => {};   // preview: addresses are not saved
 const saGet = id => saData.list.find(a => a.id === id);
 const saVals = () => { const o = {}; for (const f of SA_FIELDS) o[f] = $(f).value.trim(); return o; };
 saData.list.forEach(a => { a.cphone = cleanPhone(a.cphone || "") || a.cphone; });   // the field shows +91 by itself
