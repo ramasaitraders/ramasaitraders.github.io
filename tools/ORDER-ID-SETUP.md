@@ -66,6 +66,11 @@ notes, 15 reviews and 120 coupon checks in an hour. The numbers are in
 
 ## Order IDs
 
+Every order that is sent gets its own ID, also when a customer orders exactly the
+same items again on the same day. Two rows with the same items and two IDs are
+therefore two orders, and each needs its own payment. An order that is changed
+before it is sent keeps its ID and its row.
+
 `RST-171226-001` is the first order of 17 December 2026, `RST-171226-002` the
 second. The count restarts at 001 every day (India time). If Google does not
 answer within 10 seconds, the website uses a time instead, for example

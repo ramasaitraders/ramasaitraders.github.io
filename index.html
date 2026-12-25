@@ -243,6 +243,7 @@ h1{font-size:23px;line-height:1.15;margin:0;letter-spacing:-.01em;text-shadow:0 
 @media(prefers-reduced-motion:reduce){.trail{animation:none;width:auto;justify-content:center;flex-wrap:wrap;padding:0 14px;text-align:center}.trail span{white-space:normal;padding-right:0}.trail span+span{display:none}}
 .top{position:-webkit-sticky;position:sticky;top:0;z-index:20;background:var(--topbg);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:10px 0 0}
 .search{width:100%;height:44px;padding:0 14px;font-size:16px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);box-shadow:var(--shadow)}
+.search{padding-left:43px;background:var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237a4a22' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='10.5' cy='10.5' r='6.5'/%3E%3Cpath d='m15.5 15.5 5 5'/%3E%3C/svg%3E") 13px center/21px no-repeat}
 .search:focus{border-color:var(--go);outline:0}
 .tabs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:10px 0;scroll-snap-type:x proximity}
 .tabs::-webkit-scrollbar{display:none}
@@ -251,6 +252,21 @@ h1{font-size:23px;line-height:1.15;margin:0;letter-spacing:-.01em;text-shadow:0 
 .tab.on{background:var(--go);color:#fff;border-color:var(--go);box-shadow:0 4px 12px rgba(var(--gorgb),.3)}
 .tab.on svg{background:#fff}
 .tab .n{font-weight:400;opacity:.75;font-size:13px}.tab.on .n{opacity:.92}
+/* phones: the picture above the name and a line under the open category, so that all five are in view */
+@media(max-width:699px){
+  .top{padding-top:8px}
+  .tabs{gap:0;margin:0 -14px;padding:7px 8px 0;scroll-padding:0 8px}
+  .tab{position:relative;flex:1 0 auto;flex-direction:column;gap:3px;height:auto;padding:0 5px 7px;border:0;border-radius:0;background:none;color:var(--mute);font-size:12px;line-height:1.3}
+  .tab svg{width:32px;height:32px;border:1.5px solid transparent;background:var(--brandsoft)}
+  .tab .n{display:none}
+  .tab::after{content:"";position:absolute;left:8px;right:8px;bottom:0;height:3px;border-radius:3px 3px 0 0;background:var(--go);transform:scaleX(0);transition:transform .25s}
+  .tab.on{background:none;color:var(--go);box-shadow:none}
+  .tab.on svg{border-color:var(--go);background:#fff}
+  .tab.on::after{transform:none}
+  .tab:focus-visible{outline-offset:-3px}
+  .nogap .tabs .tab{margin-left:0}.nogap .tabs .tab svg{margin-right:0}
+}
+@media(max-width:385px){.tabs{padding-left:4px;padding-right:4px;scroll-padding:0 4px}.tab{padding-left:3px;padding-right:3px;font-size:11.5px}}
 h2{font-size:19px;margin:20px 0 10px;display:flex;align-items:center;gap:8px}
 h2::before{content:"";width:6px;height:20px;border-radius:3px;background:var(--brand)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
@@ -277,12 +293,24 @@ h2::before{content:"";width:6px;height:20px;border-radius:3px;background:var(--b
 .step button{width:36px;height:40px;padding:0;border:0;background:transparent;color:#fff;font-size:20px;line-height:1}
 .step span{min-width:20px;text-align:center}
 .empty{color:var(--mute);padding:24px 0;text-align:center}
-.bar{position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px 0 calc(10px + env(safe-area-inset-bottom));pointer-events:none}
-.bar .wrap{pointer-events:auto}
-.cartbtn{width:100%;max-width:560px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:56px;padding:8px 16px;border:0;border-radius:14px;background:var(--cart1);color:#fff;box-shadow:0 8px 24px rgba(var(--gorgb),.35);text-align:start}
-.cartbtn small{display:block;font-size:12.5px;opacity:.95}
-.cartbtn strong{font-size:16px}
-.cartbtn .go{font-weight:800;white-space:nowrap}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px 0 calc(14px + env(safe-area-inset-bottom));pointer-events:none}
+/* a small pill, so that the products under it stay in view: pictures of the last three products, "View cart", an arrow */
+.bar .wrap{display:flex;justify-content:center}
+.cartbtn{flex:none;pointer-events:auto;display:flex;align-items:center;max-width:100%;min-height:52px;padding:6px;border:0;border-radius:999px;background:var(--cart1);color:#fff;box-shadow:0 6px 20px rgba(var(--gorgb),.38);text-align:start}
+.cpics{flex:none;display:flex}
+.cpics span{position:relative;display:grid;place-items:center;width:40px;height:40px;border:1.5px solid #f8eedf;border-radius:50%;background:#fff;overflow:hidden}
+.cpics span+span{margin-left:-20px}
+.cpics img{width:100%;height:100%;object-fit:cover;transform:scale(2.35);transform-origin:50% 68%}
+.cpics svg{width:78%;height:78%}
+.ctx{padding:0 14px 0 9px;line-height:1.25;white-space:nowrap}
+.ctx strong{display:block;font-size:16px;font-weight:600}
+.ctx small{display:block;font-size:13px;opacity:.92}
+.cgo{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.16)}
+.cgo svg{width:20px;height:20px}
+/* small phones: a little narrower, so that it stays in the middle with the WhatsApp button beside it */
+@media(max-width:389px){.cartbtn{min-height:48px}.cpics span{width:36px;height:36px}.cgo{width:34px;height:34px}.ctx{padding:0 11px 0 8px}.ctx strong{font-size:15.5px}}
+@media(max-width:359px){.bar .wrap{padding-right:80px}}
+@media(prefers-reduced-motion:no-preference){.cartbtn{animation:pill .24s ease-out}@keyframes pill{from{transform:translateY(24px);opacity:0}}}
 .bar[hidden]{display:none}
 body.lock .bar{visibility:hidden}
 .veil{position:fixed;top:0;right:0;bottom:0;left:0;z-index:40;background:var(--veil);display:flex;align-items:flex-end;justify-content:center;touch-action:none}
@@ -337,10 +365,10 @@ textarea.in{display:block;resize:vertical}
 footer{color:var(--mute);font-size:12.5px;padding:26px 0 10px}
 .acard .acall{display:inline-flex;align-items:center;gap:8px;margin-top:12px;min-height:44px;padding:0 16px;border-radius:10px;border:1.5px solid var(--go);color:var(--go);font-weight:800;text-decoration:none}
 .acard .acall svg{width:20px;height:20px}
-/* round WhatsApp button, bottom right on every screen; it moves up above the cart bar and hides while a sheet is open */
+/* round WhatsApp button, bottom right on every screen; it stands beside the cart pill and hides while a sheet is open */
 .wafab{position:fixed;right:16px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:31;width:56px;height:56px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 6px 18px rgba(0,0,0,.25);transition:transform .18s ease-out}
 .wafab svg{width:31px;height:31px;fill:#fff}
-.bar:not([hidden]) ~ .wafab{bottom:calc(88px + env(safe-area-inset-bottom))}
+.bar:not([hidden]) ~ .wafab{bottom:calc(12px + env(safe-area-inset-bottom))}
 body.lock .wafab{visibility:hidden}
 .tst[hidden]{display:none}
 /* customer reviews */
@@ -456,8 +484,8 @@ body.lock .wafab{visibility:hidden}
 }
 /* this sprig grows from the bottom edge of the header */
 @media(min-width:1200px){.art-s{display:block;width:104px;bottom:0;right:calc(max(0px,50% - 620px) + 398px)}}
-@media(min-width:1200px){.top .wrap{display:flex;align-items:center;gap:14px}.search{flex:0 0 280px}.tabs{flex:1}}
-@media(min-width:1200px) and (max-width:1299px){.top .wrap{gap:10px}.search{flex-basis:262px}.tabs{gap:6px}.tab{gap:6px;padding-right:11px;font-size:15px}}
+@media(min-width:1200px){.top .wrap{display:flex;align-items:center;gap:14px}.search{flex:0 0 310px}.tabs{flex:1}}
+@media(min-width:1200px) and (max-width:1299px){.top .wrap{gap:10px}.search{flex-basis:292px}.tabs{gap:6px}.tab{gap:6px;padding-right:11px;font-size:15px}}
 @media(min-width:1500px){.art-t{right:calc(50% - 680px + 310px)}.art-s{right:calc(50% - 680px + 398px)}.art-b{right:calc(50% - 680px + 146px)}}
 @media(min-width:1500px){.wrap{max-width:1360px}.grid{grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}}
 @media(prefers-reduced-motion:no-preference){.sheet{animation:up .18s ease-out}@keyframes up{from{transform:translateY(30px);opacity:.6}}}
@@ -755,7 +783,8 @@ fieldset.cocard .payopts{clear:both;padding-top:10px}
 .donebox h4{margin:24px 0 0;font-size:25px;line-height:1.25;font-weight:700}
 .donesub{margin:4px 0 0;color:var(--leaf);font-size:16px;font-weight:600}
 .doneid{margin:18px auto 0;max-width:290px;padding:10px 14px 12px;border:1.5px dashed var(--dash);border-radius:14px;background:var(--brandsoft);color:var(--mute);font-size:13.5px}
-.doneid:empty{display:none}
+.doneid:empty,#payAgain[hidden]{display:none}
+#payAgain{margin-top:12px;color:var(--mute);font-weight:500}
 .doneid b{display:block;color:var(--ink);font-size:21px;font-weight:700;letter-spacing:.03em}
 .wabtn{display:flex;align-items:center;justify-content:center;gap:9px;min-height:48px;margin-top:20px;border:1px solid #147d43;border-radius:12px;color:#147d43;font-weight:600;text-decoration:none}
 .wabtn svg{width:21px;height:21px;fill:currentColor}
@@ -878,8 +907,9 @@ body.co-on>*:not(.co){visibility:hidden}
 <div class="bar" id="bar" hidden>
   <div class="wrap">
     <button class="cartbtn" id="openCart" type="button">
-      <span role="status"><strong id="barCount"></strong><small id="barTotal"></small></span>
-      <span class="go">View cart</span>
+      <span class="cpics" id="barPics" aria-hidden="true"></span>
+      <span class="ctx"><strong>View cart</strong><small id="barCount" role="status"></small></span>
+      <span class="cgo" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M9.5 5.5 16 12l-6.5 6.5"/></svg></span>
     </button>
   </div>
 </div>
@@ -1039,7 +1069,7 @@ body.co-on>*:not(.co){visibility:hidden}
       </section>
       <!-- step 3: pay by UPI, then "I have paid" sends the order on WhatsApp -->
       <section class="cs" data-step="3" hidden>
-        <p class="nudge ok" id="sentNote" hidden>You have already sent this order. Pay only if you have not paid yet.</p>
+        <p class="nudge ok" id="sentNote" hidden>We have your order. Pay here only if you have not paid yet.</p>
         <div class="cocard upi" id="upiPay" hidden>
           <h4 class="ch"><span>Pay <span id="payAmt"></span></span></h4>
           <p class="note" id="payFor"></p>
@@ -1075,6 +1105,7 @@ body.co-on>*:not(.co){visibility:hidden}
           <h4 id="doneHead">Thank you</h4>
           <p class="donesub">Your order has been placed</p>
           <p class="doneid" id="doneId"></p>
+          <button type="button" class="link" id="payAgain" hidden></button>
         </div>
         <div class="cocard gift" id="gift" hidden></div>
       </section>
@@ -2039,7 +2070,7 @@ function drawTabs() {
   const all = [{ id: "all", name: "All", icon: "mixed" }].concat(CATS);
   $("tabs").innerHTML = all.map(c => {
     const n = c.id === "all" ? PRODUCTS.length : PRODUCTS.filter(p => p.cat === c.id).length;
-    return '<button class="tab' + (tab === c.id ? ' on' : '') + '" type="button" data-tab="' + c.id + '" aria-pressed="' + (tab === c.id) + '">' + iconSVG(c.icon) + esc(c.name) + ' <span class="n">' + n + '</span></button>';
+    return '<button class="tab' + (tab === c.id ? ' on' : '') + '" type="button" data-tab="' + c.id + '" aria-pressed="' + (tab === c.id) + '">' + iconSVG(c.icon) + esc(c.name.replace(" and ", " & ")) + ' <span class="n">' + n + '</span></button>';
   }).join("");
 }
 
@@ -2149,11 +2180,16 @@ function summary() {
   for (const [k, n] of Object.entries(cart)) { const { o } = OPT[k]; items += n; if (o.price) total += o.price * n; else onReq++; }
   return { items, total, onReq, lines: Object.keys(cart).length };
 }
+let barHas = "", barN = 0;   // the pictures and the number of items that the pill shows
 function drawBar() {
-  const s = summary();
+  const s = summary(), ps = [], btn = $("openCart");
   $("bar").hidden = !s.items;
   $("barCount").textContent = s.items + (s.items === 1 ? " item" : " items");
-  $("barTotal").textContent = (s.total ? inr(s.total) : "") + (s.onReq ? (s.total ? " + " : "") + s.onReq + " on request" : "");
+  for (const k of Object.keys(cart).reverse()) if (ps.length < 3 && !ps.includes(OPT[k].p)) ps.unshift(OPT[k].p);   // the last three products, the newest in front
+  const has = ps.map(p => p.name).join("|");
+  if (has !== barHas) $("barPics").innerHTML = ps.map(p => '<span>' + (p.photo ? '<img src="' + esc(p.photo) + '" alt="" data-i="' + p.i + '">' : iconSVG(p.icon)) + '</span>').join("");
+  if (barN && s.items > barN && btn.animate && !(window.matchMedia && matchMedia("(prefers-reduced-motion:reduce)").matches)) btn.animate([{ transform: "scale(1)" }, { transform: "scale(1.06)" }, { transform: "scale(1)" }], { duration: 260, easing: "ease-out" });
+  barHas = has; barN = s.items;
   fabSoon();
 }
 
@@ -2510,7 +2546,7 @@ const istParts = () => { const d = new Date(Date.now() + 330 * 60000), p = n => 
 const localId = () => { const t = istParts(); return "RST-" + t.day + "-T" + t.time; };
 const sameOrder = t => String(t).replace(/^Date: .*$/m, "");
 function savedOid() { try { return JSON.parse(tabStore.get(OID_KEY) || "null") || {}; } catch (e) { return {}; } }
-function savedId(body) {   // the same order sent again keeps its ID: on the same day, and for three hours when the payment runs past midnight
+function savedId(body) {   // an order that is not finished keeps its ID while nothing in it changes: on the same day, and for three hours when the payment runs past midnight
   const o = savedOid();
   return o.id && sameOrder(o.body) === sameOrder(body) && (o.day === istParts().day || Date.now() - o.t < 3 * 3600e3) ? o.id : "";
 }
@@ -2607,8 +2643,8 @@ const waLink = t => "https://wa.me/" + SHOP.phone + "?text=" + encodeURIComponen
    button (and a swipe to the right) goes back one step.
    ================================================================ */
 let step = 0;   // 0 = checkout closed
-let sent = "";  // order ID that was already sent on WhatsApp
-let paying = false;   // the customer went to a UPI app from the Payment screen
+let sent = "";  // ID of the order that was sent on WhatsApp, as long as it is still on the screen (see endOrder)
+let paying = false;   // the customer opened a UPI app, copied the UPI ID or saved the QR code on the Payment screen
 let tapped = false;   // with "Pay with UPI", so the screen also says what to do if the app refused
 const STEP_TITLE = ["", "Your cart", "Delivery details", "Payment", "Order placed"];
 const curId = () => { const t = buildText(); return t ? savedId(t) : ""; };
@@ -2645,7 +2681,8 @@ function setStep(n) {
 }
 /* each step has its own history entry: { rstCo: step, d: how many entries above the shop page } */
 const coDepth = () => { const s = history.state || {}; return s.rstCo ? s.d || s.rstCo : 0; };
-function coPush(n) { try { history.pushState({ rstCo: n, d: coDepth() + 1 }, ""); } catch (e) {} }
+let coAt = 0;   // coDepth() of the step on the screen; a smaller one means that the customer went back
+function coPush(n) { try { history.pushState({ rstCo: n, d: coDepth() + 1 }, ""); } catch (e) {} coAt = coDepth(); }
 function showCo(on) { $("co").hidden = !on; document.body.classList.toggle("co-on", on); }
 function openCo() {
   if (!Object.keys(cart).length) return;
@@ -2655,8 +2692,15 @@ function openCo() {
 }
 function goStep(n) { coPush(setStep(n)); }   // forward to step n
 function backStep() { if (coDepth()) history.back(); else closeCo(); }
+/* A sent order is finished. When the customer leaves it, with the button or by going back, its cart and its ID go too:
+   whatever is ordered next, even exactly the same items, is a new order with its own ID and has to be paid. */
+function endOrder() {
+  cart = {}; save(); promo = null; termsOpen = ""; $("pcode").value = ""; setPmsg("");
+  sent = ""; paying = tapped = false; $("cnote").value = "";
+  tabStore.del(OID_KEY); keep.del(SENT_KEY); drawGrid();
+}
 function hideCo() {
-  showCo(false); step = 0; coStore(); drawBar();
+  showCo(false); step = 0; if (sent) endOrder(); coStore(); drawBar();
   if (pendingCat) { const t = pendingCat; pendingCat = ""; takeCatalogue(t); }
   if (lastFocus && document.contains(lastFocus)) lastFocus.focus({ preventScroll: true });
 }
@@ -2670,16 +2714,16 @@ function drawCta() {
   if (!step) return;
   const t = buildText(), id = t ? savedId(t) : "", b = bill(), upi = useUpi(b), s = summary();
   const next = $("coNext"), send = $("send");
-  const ask = step === 3 && upi && !!id, again = ask && sent === id;
+  const ask = step === 3 && upi && !!id;
   next.hidden = step === 3; send.hidden = step !== 3; next.classList.toggle("quiet", step === 4);
   send.classList.toggle("quiet", ask && !paying);
-  $("sendTx").textContent = again ? "Send order again" : ask ? "I have paid" : "Send order on WhatsApp"; $("sendSub").textContent = again ? "on WhatsApp" : ask ? "Send order on WhatsApp" : "";
-  $("copyRow").hidden = ask && !paying && !again;
+  $("sendTx").textContent = ask ? "I have paid" : "Send order on WhatsApp"; $("sendSub").textContent = ask ? "Send order on WhatsApp" : "";
+  $("copyRow").hidden = ask && !paying;
   $("coSub").textContent = step === 1 ? s.items + (s.items === 1 ? " item" : " items") : step === 3 && id ? "Order ID " + id : "";
   $("ctaL").innerHTML = (step <= 2 || ask) && b.amount ? '<small>' + (b.payLater ? "To pay, delivery extra" : "To pay") + '</small><b>' + esc(inr(b.amount)) + '</b>' : "";
   $("ctaR").textContent = step === 1 ? "Proceed" : step === 4 ? "Start a new order" : busyNext ? "One moment…" : upi ? "Proceed to pay with UPI" : "Proceed";
   if (step === 3) drawPayStep(t, id, b, upi);
-  if (step === 4) drawDone(id);
+  if (step === 4) drawDone(id, b, upi);
   coStore();
 }
 function drawPayStep(t, id, b, upi) {
@@ -2728,7 +2772,7 @@ $("payLink").addEventListener("click", payTapped);
 $("payList").addEventListener("click", e => { if (e.target.closest("a")) payTapped(); else if (e.target.closest("button")) $("copyUpi").click(); });   // "Another app": the UPI ID is copied, to be paid from that app
 $("payPick").addEventListener("click", () => { const on = $("payApps").hidden; $("payApps").hidden = !on; $("payPick").setAttribute("aria-expanded", String(on)); });
 const PAID_MSG = "Paid? Tap “I have paid” to send us your order on WhatsApp.";
-document.addEventListener("visibilitychange", () => { if (document.visibilityState !== "visible") return; if (paying && step === 3) { drawCta(); if (sent !== curId()) $("msg").textContent = PAID_MSG; } tellPaid(); });
+document.addEventListener("visibilitychange", () => { if (document.visibilityState !== "visible") return; if (paying && step === 3) { drawCta(); $("msg").textContent = PAID_MSG; } tellPaid(); });
 /* UPI QR code laid out around the shop's almond. ALMOND_EDGE is the outline of the almond and its
    leaf with a small margin; the squares of the code that would touch it are left out, so the code
    runs around the almond and nothing is pasted over it. The code uses error correction H, which
@@ -2795,12 +2839,15 @@ $("copyUpi").addEventListener("click", async () => {
   if (ok) { b.textContent = "Copied"; setTimeout(() => { b.textContent = "Copy"; }, 2500); }
   b.focus({ preventScroll: true });
 });
-function drawDone(id) {
+function drawDone(id, b, upi) {
   const f = form();
   $("doneHead").textContent = "Thank you" + (f.payName ? ", " + f.payName.split(/\s+/)[0] : "") + "!";
   $("doneId").innerHTML = id ? 'Your order ID <b>' + esc(id) + '</b>' : "";
+  /* "I have paid" was tapped without opening a UPI app, copying the UPI ID or saving the QR code: a way back to the payment */
+  $("payAgain").hidden = !(id && upi && !paying); $("payAgain").textContent = "Not paid yet? Pay " + inr(b.amount);
   drawGift();
 }
+$("payAgain").addEventListener("click", () => goStep(3));
 function drawGift() {   // the coupon for the next order, when the shop gives one: the code and Copy; everything else is under the terms
   const g = savedOid().gift;
   $("gift").hidden = !g; if (!g) return;
@@ -2814,16 +2861,11 @@ $("gift").addEventListener("click", async e => {
   if (t) { const open = $("giftBox").hidden; $("giftBox").hidden = !open; t.setAttribute("aria-expanded", String(open)); if (open) $("gift").scrollIntoView({ block: "nearest" }); }
   if (b && g && await copyText(g.code)) b.textContent = "Copied";
 });
-function newOrder() {   // after the Done screen: empty cart, back to the shop
-  cart = {}; save(); promo = null; termsOpen = ""; $("pcode").value = ""; setPmsg("");
-  sent = ""; paying = tapped = false; $("cnote").value = ""; 
-  tabStore.del(OID_KEY); try { localStorage.removeItem(SENT_KEY); } catch (e) {}
-  closeCo(); drawGrid(); drawBar(); window.scrollTo(0, 0);
-}
-let busyNext = false;
+function newOrder() { endOrder(); closeCo(); drawBar(); window.scrollTo(0, 0); }   // the button on the Done screen
+let busyNext = false, doneAt = 0;   // doneAt: when the Done screen came up
 $("coNext").addEventListener("click", async () => {
   if (step === 1) { goStep(2); return; }
-  if (step === 4) { newOrder(); return; }
+  if (step === 4) { if (Date.now() - doneAt > 700) newOrder(); return; }   // the second tap of a double tap on "I have paid" lands here
   if (step !== 2 || busyNext) return;
   if (!guard()) return;
   saSaveNow();
@@ -2902,9 +2944,10 @@ $("openCart").addEventListener("click", openCo);
 
 /* option sheet and checkout: Android back button, swipe down to close the sheet, swipe right to go back a step */
 window.addEventListener("popstate", () => {
-  const st = history.state || {}, cur = st.rstSheet;
+  const st = history.state || {}, cur = st.rstSheet, back = coDepth() < coAt; coAt = coDepth();
   for (const id of VEILS) if (hist[id] && cur !== id) { hist[id] = false; if (!$(id).hidden) hide(id); }
   if (st.rstCo) {
+    if (sent && back && st.rstCo < 4) { closeCo(); return; }   // from a sent order straight to the shop, not back through its steps
     if ($("co").hidden) { if (!Object.keys(cart).length) return; showCo(true); step = 0; }   // the browser's Forward button
     const got = setStep(st.rstCo); if (got !== st.rstCo) { try { history.replaceState({ rstCo: got, d: st.d || st.rstCo }, ""); } catch (e) {} }
   } else if (!$("co").hidden) hideCo();
@@ -3311,7 +3354,7 @@ $("send").addEventListener("click", e => {
   if (!id || !guard(e)) { e.preventDefault(); if (!id) setStep(2); return; }
   const b = bill(), f = form();
   $("send").href = waLink(buildText(id));   // the tap opens WhatsApp with the order; this page moves on to Done
-  const first = sent !== id; sent = id; paying = tapped = false;
+  const first = sent !== id; sent = id; tapped = false;   // "paying" stays, for the Done screen
   keep.set(SENT_KEY, JSON.stringify(cart));
   if (!TEST) {
     if (first) keep.set(LAST_KEY, JSON.stringify({ id, t: Date.now(), name: f.payName, phone: f.payPhone }));
@@ -3319,7 +3362,7 @@ $("send").addEventListener("click", e => {
     if (savedOid().gift) addCoupon(savedOid().gift);
     paidNote(id, b);
   }
-  goStep(4);
+  doneAt = Date.now(); goStep(4);
 });
 $("copy").addEventListener("click", async () => {
   if (!guard() || busy) return;
@@ -3342,26 +3385,31 @@ $("clear").addEventListener("click", () => {
 });
 
 /* Page loaded again in the same tab: put back the details typed and the promo, and reopen the
-   checkout at the step where it was. Page opened afresh with a cart that was already sent on
-   WhatsApp: start with an empty cart, so the same order is not placed twice by mistake. */
+   checkout at the step where it was. A cart that was already sent on WhatsApp comes back only with
+   its own Done or Payment screen; otherwise the shop starts with an empty cart, so the same order
+   is not placed twice by mistake. */
 (() => {
   const st = history.state || {}, back = st.d || st.rstCo || (st.rstSheet || st.rstCart ? 1 : 0); let s = null;
   try { s = JSON.parse(tabStore.get(CO_KEY) || "null"); } catch (e) {}
   if (!s || !s.f || Date.now() - s.t > 12 * 3600e3) s = null;
-  if (!s) { try { if (localStorage.getItem(SENT_KEY) === JSON.stringify(cart)) { cart = {}; save(); } localStorage.removeItem(SENT_KEY); } catch (e) {} }
-  else {
+  if (s) {
     for (const k of KEPT) $(k).value = String(s.f[k] || "");
     who = s.who === "other" ? "other" : "me"; drawWho();
     saCur = saGet(s.sa) ? s.sa : ""; if (saCur && !saSame(saGet(saCur))) saEdit(saGet(saCur));
     sent = String(s.sent || ""); paying = s.paying === true; tapped = s.tapped === true;
     promo = s.promo && (findPromo(s.promo) || s.own) || null;
   }
+  if (!(sent && s.step >= 3 && curId() === sent)) {   // no sent order to show again
+    let was = null; try { was = localStorage.getItem(SENT_KEY); } catch (e) {}
+    if (was && was === JSON.stringify(cart)) { cart = {}; save(); promo = null; $("cnote").value = ""; tabStore.del(OID_KEY); }
+    sent = ""; keep.del(SENT_KEY);
+  }
   setReviews(fromSheet.reviews); drawTicker(); drawTabs(); drawGrid(); drawBar(); drawReviews(); drawAsk(); tellPaid();
   const want = s && Object.keys(cart).length ? s.step : 0;
   if (want && (st.rstCo || want >= 3)) {
     showCo(true); step = 0;
     if (!st.rstCo) for (let k = 1; k <= want; k++) coPush(k);
-    const got = setStep(want); try { history.replaceState({ rstCo: got, d: coDepth() || want }, ""); } catch (e) {}
+    const got = setStep(want); try { history.replaceState({ rstCo: got, d: coDepth() || want }, ""); } catch (e) {} coAt = coDepth();
     if (got === 3 && paying) $("msg").textContent = PAID_MSG;
     if (got === 1) checkCoupons();
     drawFar();
